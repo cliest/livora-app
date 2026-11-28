@@ -30,8 +30,10 @@ import {
 import { api } from "../lib/api.js";
 import { escapeHtml } from "../lib/html.js";
 
-const PROOF = [
-  ["Mon–Sat", "Open six days a week"],
+// The hero's four quick facts. The first follows the opening hours in site
+// settings, so it is never out of date when staff change them.
+const proofFacts = (settings) => [
+  settings.open247 ? ["24/7", "Open day and night"] : ["Open", settings.hoursSummary],
   ["Medical", "& dental, one clinic"],
   ["On site", "Lab tests & pharmacy"],
   ["4", "Ways to pay"],
@@ -200,9 +202,11 @@ export default function Home() {
               and dentist, <span className="text-cyan">in one place.</span>
             </h1>
             <p className="text-haze-200 text-[1.2rem] max-w-[540px]">
-              Livora is a medical and dental clinic in Livingstone. Consultations,
-              nursing care, laboratory tests, a pharmacy and full dentistry, all
-              under one roof, for the whole family.
+              <strong className="text-white">Livora Medical and Dental Care</strong>{" "}
+              is a medical and dental clinic in Livingstone
+              {settings.open247 ? ", open 24 hours a day, every day" : ""}.
+              Consultations, nursing care, laboratory tests, a pharmacy and full
+              dentistry, all under one roof, for the whole family.
             </p>
             <div className="flex flex-wrap gap-s2 mt-s4">
               <Link to="/book" className="btn btn--primary btn--lg">
@@ -217,7 +221,7 @@ export default function Home() {
               </a>
             </div>
             <div className="flex flex-wrap gap-s4 mt-s5 pt-s4 border-t border-white/[.18]">
-              {PROOF.map(([n, l]) => (
+              {proofFacts(settings).map(([n, l]) => (
                 <div key={l}>
                   <strong className="block text-[1.55rem] font-extrabold text-white leading-[1.2]">
                     {n}
@@ -235,7 +239,9 @@ export default function Home() {
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-s3">
             {[
-              [IconClock, "Opening hours", settings.hoursSummary],
+              settings.open247
+                ? [IconClock, "Open 24/7", "Every day, including holidays"]
+                : [IconClock, "Opening hours", settings.hoursSummary],
               [IconShield, "Easy payment", "Cash, card & mobile money"],
               [IconLab, "Tests on site", "Malaria, glucose, Hb & more"],
               [IconBolt, "Prices up front", "Told before we begin"],
