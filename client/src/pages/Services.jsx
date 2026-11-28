@@ -3,6 +3,8 @@ import PageHero from '../components/ui/PageHero.jsx';
 import ServiceRow from '../components/ui/ServiceRow.jsx';
 import EmergencyBand from '../components/ui/EmergencyBand.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
+import SectionNav from '../components/ui/SectionNav.jsx';
+import SectionHead from '../components/ui/SectionHead.jsx';
 import {
   IconStethoscope,
   IconFirstAid,
@@ -17,17 +19,45 @@ import {
   IconCrown,
 } from '../components/ui/icons.jsx';
 
-const JUMP_LINKS = [
-  ['#general-medical', 'General medical'],
-  ['#nursing', 'Nursing'],
-  ['#laboratory', 'Laboratory'],
-  ['#maternal-child', 'Mother & child'],
-  ['#chronic-care', 'Chronic care'],
-  ['#preventive', 'Medicals & screening'],
-  ['#pharmacy', 'Pharmacy'],
-  ['#specialists', 'Specialists'],
-  ['#dental', 'Dental'],
+const NAV_GROUPS = [
+  {
+    label: 'Medical',
+    links: [
+      ['general-medical', 'Consultations'],
+      ['nursing', 'Nursing'],
+      ['laboratory', 'Lab tests'],
+      ['maternal-child', 'Mother & child'],
+      ['chronic-care', 'Chronic care'],
+      ['preventive', 'Medicals'],
+      ['pharmacy', 'Pharmacy'],
+      ['specialists', 'Specialists'],
+      ['reports-corporate', 'Reports'],
+    ],
+  },
+  {
+    label: 'Dental',
+    links: [
+      ['dental', 'Check-ups'],
+      ['dental-advanced', 'Crowns & braces'],
+    ],
+  },
 ];
+
+// Which booking-form service each section's "Book" button pre-selects.
+const BOOK_SERVICE = {
+  'general-medical': 'general-consultation',
+  nursing: 'nursing-care',
+  laboratory: 'lab-test',
+  'maternal-child': 'maternal-care',
+  'chronic-care': 'chronic-care',
+  preventive: 'health-screening',
+  pharmacy: 'follow-up',
+  specialists: 'specialist',
+  'reports-corporate': 'medical-report',
+  dental: 'checkup',
+};
+
+const FIRST_DENTAL = 'dental';
 
 // The medical sections follow the clinic's own service list. Every section
 // uses an icon panel rather than a photo, for a consistent look.
@@ -192,6 +222,17 @@ const SERVICES = [
   },
 ];
 
+// Divides the page into its medical and dental halves.
+function GroupHeading({ id, eyebrow, title, lead }) {
+  return (
+    <section id={id} className="bg-ink pt-s6 pb-s5 scroll-mt-[60px]">
+      <div className="container">
+        <SectionHead eyebrow={eyebrow} title={title} lead={lead} light className="!mb-0" />
+      </div>
+    </section>
+  );
+}
+
 export default function Services() {
   return (
     <>
@@ -207,17 +248,36 @@ export default function Services() {
         title="Medical and dental care,<br>under one roof"
         lead="Consultations, nursing, laboratory tests, a pharmacy, visiting specialists and dentistry, all in one place, with one team and one set of records."
       >
-        <div className="flex flex-wrap gap-2 mt-s4">
-          {JUMP_LINKS.map(([href, label], i) => (
-            <a key={href} href={href} className={`btn btn--sm ${i === 0 ? 'btn--white' : 'btn--ghost-light'}`}>
-              {label}
-            </a>
-          ))}
+        <div className="flex flex-wrap gap-s2 mt-s4">
+          <a href="#medical-services" className="btn btn--white">
+            Medical services
+          </a>
+          <a href="#dental-services" className="btn btn--ghost-light">
+            Dental services
+          </a>
         </div>
       </PageHero>
 
+      <SectionNav groups={NAV_GROUPS} label="Services on this page" />
+
+      <GroupHeading
+        id="medical-services"
+        eyebrow="Medical services"
+        title="Everyday health, tests<br>and ongoing care"
+        lead="Nine areas of care, from a first consultation to the tests, nursing and medicines that go with it."
+      />
       {SERVICES.map((s) => (
-        <ServiceRow key={s.id} {...s} />
+        <div key={s.id}>
+          {s.id === FIRST_DENTAL && (
+            <GroupHeading
+              id="dental-services"
+              eyebrow="Dental services"
+              title="Full dentistry,<br>as it has always been"
+              lead="Check-ups, repairs, replacements and straighter teeth, from the dental team Livora started with."
+            />
+          )}
+          <ServiceRow {...s} bookService={BOOK_SERVICE[s.id]} />
+        </div>
       ))}
 
       <section className="py-s6">

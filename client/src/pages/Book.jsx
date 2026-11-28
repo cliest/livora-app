@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import Seo from '../components/Seo.jsx';
@@ -15,6 +15,7 @@ import { reportServiceError } from '../lib/serviceErrors.js';
 import { IconClock } from '../components/ui/icons.jsx';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
 import { buildBookingWhatsAppMessage, buildWhatsAppUrl } from '../lib/whatsapp.js';
+import { isServiceKey } from '../lib/services.js';
 
 const PATIENT_OPTIONS = [
   ['new', 'This would be my first visit'],
@@ -23,6 +24,10 @@ const PATIENT_OPTIONS = [
 
 export default function Book() {
   const navigate = useNavigate();
+  // Service pages link here as /book?service=lab-test, so the visitor
+  // doesn't have to find their service again in the list.
+  const [searchParams] = useSearchParams();
+  const presetService = searchParams.get('service');
   const settings = useSiteSettings();
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -39,6 +44,7 @@ export default function Book() {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(bookingFormSchema),
+    defaultValues: { service: isServiceKey(presetService) ? presetService : '' },
   });
 
   // The visitor's local date (en-CA formats as YYYY-MM-DD); the server

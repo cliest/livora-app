@@ -14,6 +14,7 @@ import {
   clearChallengeCookie,
 } from '../lib/auth.js';
 import { generateSecret, verifyTotp, otpauthUri, encryptSecret, decryptSecret } from '../lib/totp.js';
+import { DEPARTMENTS, departmentOf } from '../lib/services.js';
 
 export const adminRouter = createRouter();
 
@@ -172,14 +173,17 @@ adminRouter.get('/me', requireAdmin, async (req, res) => {
 
 // GET /api/admin/summary — quick counts for the dashboard header
 adminRouter.get('/summary', requireAdmin, async (req, res) => {
-  const [pendingBookings, pendingMessages, todaysBookings] = await Promise.all([
+  const [pendingBookings, pendingByService, pendingMessages, todaysBookings] = await Promise.all([
     prisma.bookingRequest.count({ where: { status: 'PENDING' } }),
+    prisma.bookingRequest.groupBy({ by: ['service'], where: { status: 'PENDING' }, _count: { _all: true } }),
     prisma.contactMessage.count({ where: { status: 'PENDING' } }),
     prisma.bookingRequest.count({
       where: { preferredDate: { gte: new Date(new Date().toDateString()) } },
     }),
   ]);
-  res.json({ ok: true, pendingBookings, pendingMessages, todaysBookings });
+  const pendingByDepartment = Object.fromEntries(DEPARTMENTS.map((d) => [d, 0]));
+  for (const row of pendingByService) pendingByDepartment[departmentOf(row.service)] += row._count._all;
+  res.json({ ok: true, pendingBookings, pendingByDepartment, pendingMessages, todaysBookings });
 });
 
 // --- Admin user management --------------------------------------------

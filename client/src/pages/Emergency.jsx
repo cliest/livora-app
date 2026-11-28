@@ -196,7 +196,7 @@ export default function Emergency() {
               <Link to="/pricing" className="btn btn--primary">
                 Full price list
               </Link>
-              <Link to="/book" className="btn btn--outline">
+              <Link to="/book?service=emergency" className="btn btn--outline">
                 Book an appointment
               </Link>
             </div>

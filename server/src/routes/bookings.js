@@ -10,7 +10,7 @@ import {
   PATIENT_MAP,
 } from '../lib/validation.js';
 import { ACTIVE_STATUSES, slotHoursForDate, slotLabel, clinicNow, isPastSlot, slotLockKey } from '../lib/slots.js';
-import { SERVICE_LABEL } from '../lib/services.js';
+import { SERVICE_LABEL, DEPARTMENTS, departmentOf, servicesInDepartment } from '../lib/services.js';
 import { getOrCreateSettings } from '../lib/settings.js';
 
 export const bookingsRouter = createRouter();
@@ -108,8 +108,10 @@ bookingsRouter.post('/', async (req, res) => {
       });
     });
 
+    const department = departmentOf(SERVICE_MAP[d.service]);
+    const kind = { medical: 'medical ', dental: 'dental ' }[department] ?? '';
     notifyClinic({
-      subject: `${urgent ? '🚨 URGENT ' : ''}New booking request — ${d.fullName}`,
+      subject: `${urgent ? '🚨 URGENT ' : ''}New ${kind}booking request — ${d.fullName}`,
       replyTo: d.email || undefined,
       text: [
         `New appointment request from the website.`,
@@ -117,6 +119,7 @@ bookingsRouter.post('/', async (req, res) => {
         `Name: ${d.fullName}`,
         `Phone: ${d.phone}`,
         `Email: ${d.email || '(not given)'}`,
+        `Department: ${department.charAt(0).toUpperCase()}${department.slice(1)}`,
         `Service: ${SERVICE_LABEL[SERVICE_MAP[d.service]]}`,
         `Preferred date: ${d.preferredDate}`,
         `Preferred time: ${slotLabel(d.slotHour)}`,
@@ -136,12 +139,13 @@ bookingsRouter.post('/', async (req, res) => {
 
 // GET /api/bookings — admin only, listing for the dashboard
 bookingsRouter.get('/', requireAdmin, async (req, res) => {
-  const { status, from, to, q, page = '1', pageSize = '25' } = req.query;
+  const { status, department, from, to, q, page = '1', pageSize = '25' } = req.query;
   const take = Math.min(Number(pageSize) || 25, 100);
   const skip = (Math.max(Number(page) || 1, 1) - 1) * take;
 
   const where = {
     ...(status ? { status: String(status).toUpperCase() } : {}),
+    ...(DEPARTMENTS.includes(department) ? { service: { in: servicesInDepartment(department) } } : {}),
     ...(from || to
       ? {
           preferredDate: {

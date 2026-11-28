@@ -47,7 +47,7 @@ function ItemForm({ initial, onCancel, onSubmit, submitting, error }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="bg-sand rounded-lg p-3 flex flex-col gap-2">
       <div className="grid grid-cols-2 gap-2">
-        <TextField label="Treatment" name="name" register={register} error={errors.name} required />
+        <TextField label="Service or treatment" name="name" register={register} error={errors.name} required />
         <TextField label="Price" name="price" register={register} error={errors.price} required placeholder="from K350" />
       </div>
       <div className="flex flex-wrap gap-s3">
@@ -57,7 +57,7 @@ function ItemForm({ initial, onCancel, onSubmit, submitting, error }) {
         </label>
         <label className="flex items-center gap-2 text-[0.84rem] font-medium text-ink">
           <input type="checkbox" {...register('isEmergency')} className="w-4 h-4 accent-cyan" />
-          Emergency (shows on Emergency page)
+          Urgent (shows on the Urgent Care page)
         </label>
       </div>
       {error && <p className="text-[0.82rem] font-semibold text-coral-600">{error}</p>}
@@ -104,7 +104,7 @@ export default function AdminPrices() {
 
   return (
     <div>
-      <Seo title="Prices | Livora Admin" description="Manage the treatment price list." path="/prices" noindex />
+      <Seo title="Prices | Livora Admin" description="Manage the price list." path="/prices" noindex />
       <div className="flex items-center justify-between mb-s3">
         <h1 className="text-[1.6rem]">Prices</h1>
         {!addingCategory && (
@@ -206,7 +206,7 @@ export default function AdminPrices() {
                         <span className="text-[0.92rem] font-semibold text-ink">{item.name}</span>
                         {(item.isPopular || item.isEmergency) && (
                           <span className="ml-2 text-[0.7rem] font-bold uppercase text-cyan-700">
-                            {[item.isPopular && 'Popular', item.isEmergency && 'Emergency'].filter(Boolean).join(' · ')}
+                            {[item.isPopular && 'Popular', item.isEmergency && 'Urgent'].filter(Boolean).join(' · ')}
                           </span>
                         )}
                       </div>

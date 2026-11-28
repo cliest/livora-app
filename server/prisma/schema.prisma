@@ -73,6 +73,7 @@ enum ContactSubject {
   TREATMENT
   PRICES
   NHIMA       // legacy, no longer offered on the contact form
+  RESULTS     // test results or a prescription (added with the general clinic)
   RECORDS
   FEEDBACK
   OTHER

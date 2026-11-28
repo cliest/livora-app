@@ -36,7 +36,7 @@ export default function Privacy() {
             <li>Full name and phone number (required)</li>
             <li>Email address (optional)</li>
             <li>Whether you&rsquo;re a new or returning patient</li>
-            <li>The treatment you&rsquo;re requesting, and your preferred date and time</li>
+            <li>The service you&rsquo;re requesting (medical or dental), and your preferred date and time</li>
             <li>Anything you choose to tell us in the free-text message — this can include symptoms or health
               information you volunteer</li>
           </ul>

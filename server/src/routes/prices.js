@@ -21,7 +21,7 @@ const categorySchema = z.object({
 
 const itemSchema = z.object({
   categoryId: z.string().trim().min(1),
-  name: z.string().trim().min(1, 'Please enter a treatment name'),
+  name: z.string().trim().min(1, 'Please enter a service or treatment name'),
   price: z.string().trim().min(1, 'Please enter a price, e.g. "from K350"'),
   isPopular: z.coerce.boolean().optional(),
   isEmergency: z.coerce.boolean().optional(),

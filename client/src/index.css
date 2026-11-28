@@ -6,9 +6,21 @@
    Base layer — ported 1:1 from the original assets/css/style.css reset.
    ========================================================================== */
 @layer base {
+  /* Room for the sticky header when jumping to an in-page anchor: 84px on
+     phones and tablets, plus the 41px top bar from lg up. */
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
+  }
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 136px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {

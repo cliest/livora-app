@@ -9,7 +9,7 @@ export const bookingFormSchema = z.object({
   phone: z.string().trim().regex(phoneRegex, 'Please enter a valid phone number'),
   email: z.string().trim().email('Please enter a valid email address').optional().or(z.literal('')),
   patientType: z.string().optional(),
-  service: z.string().min(1, 'Please choose a treatment'),
+  service: z.string().min(1, 'Please choose what you need'),
   preferredDate: z.string().min(1, 'Please choose a date'),
   slotHour: z.string({ invalid_type_error: 'Please choose a time' }).min(1, 'Please choose a time'),
   message: z.string().optional(),
@@ -29,10 +29,12 @@ export const contactFormSchema = z.object({
 // SERVICE_MAP in server/src/lib/services.js.
 export const SERVICE_GROUPS = [
   {
+    key: 'urgent',
     label: 'Urgent',
     options: [['emergency', 'Urgent: I need to be seen today']],
   },
   {
+    key: 'medical',
     label: 'General medical',
     options: [
       ['general-consultation', 'General medical consultation'],
@@ -49,6 +51,7 @@ export const SERVICE_GROUPS = [
     ],
   },
   {
+    key: 'dental',
     label: 'Dental',
     options: [
       ['checkup', 'Dental check-up & cleaning'],
@@ -64,6 +67,7 @@ export const SERVICE_GROUPS = [
     ],
   },
   {
+    key: 'other',
     label: 'Other',
     options: [['other', 'Something else / not sure']],
   },
@@ -75,6 +79,7 @@ export const SUBJECT_OPTIONS = [
   ['appointment', 'Booking an appointment'],
   ['treatment', 'A question about a service or treatment'],
   ['prices', 'Prices or payment'],
+  ['results', 'Test results or a prescription'],
   ['records', 'Records or a previous visit'],
   ['feedback', 'Feedback or a complaint'],
   ['other', 'Something else'],
@@ -112,7 +117,7 @@ export const teamMemberSchema = z.object({
 export const testimonialSchema = z.object({
   quote: z.string().trim().min(1, 'Please enter the quote'),
   name: z.string().trim().min(1, 'Please enter a name'),
-  role: z.string().trim().min(1, 'Please enter a role, e.g. "Emergency root canal"'),
+  role: z.string().trim().min(1, 'Please enter what they came in for, e.g. "Malaria test & consultation"'),
   published: z.boolean().optional(),
 });
 
@@ -136,7 +141,7 @@ export const priceCategorySchema = z.object({
 });
 
 export const priceItemSchema = z.object({
-  name: z.string().trim().min(1, 'Please enter a treatment name'),
+  name: z.string().trim().min(1, 'Please enter a service or treatment name'),
   price: z.string().trim().min(1, 'Please enter a price, e.g. "from K350"'),
   isPopular: z.boolean().optional(),
   isEmergency: z.boolean().optional(),

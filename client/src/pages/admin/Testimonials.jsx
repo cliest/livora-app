@@ -72,7 +72,7 @@ export default function AdminTestimonials() {
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-s3">
               <TextAreaField label="Quote" name="quote" register={register} error={errors.quote} required />
               <TextField label="Patient name" name="name" register={register} error={errors.name} required placeholder="e.g. Mwape C." />
-              <TextField label="Role / treatment" name="role" register={register} error={errors.role} required placeholder="e.g. Emergency root canal" />
+              <TextField label="Role / treatment" name="role" register={register} error={errors.role} required placeholder="e.g. Malaria test & consultation" />
 
               <label className="flex items-center gap-2 text-[0.88rem] font-medium text-ink">
                 <input type="checkbox" {...register('published')} className="w-[18px] h-[18px] accent-cyan" />

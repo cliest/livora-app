@@ -63,7 +63,7 @@ export default function ThankYou() {
         <div className="grid md:grid-cols-3 gap-s3">
           {[
             [IconPhone, 'Need to be seen today?', `Do not wait for the callback. Call us on ${settings.phoneDisplay} during opening hours. For anything life-threatening, go straight to a hospital.`],
-            [IconIdCard, 'Bring with you', 'Your NRC and a list of any medication you take.'],
+            [IconIdCard, 'Bring with you', 'Your NRC, a list of any medication you take, any recent test results, and your antenatal or child health card if you have one.'],
             [IconClock, 'Need to change it?', 'Call or WhatsApp us and we will move your appointment, no charge, no fuss.'],
           ].map(([Icon, title, body]) => (
             <div key={title} className="bg-white border border-line rounded-[18px] p-s4">

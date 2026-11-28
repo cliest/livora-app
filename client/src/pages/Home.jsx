@@ -396,7 +396,8 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* ============ TESTIMONIALS ============ */}
+      {/* ============ TESTIMONIALS (hidden when there are none) ============ */}
+      {(testimonialsLoading || testimonials.length > 0) && (
       <Section bg="sand">
         <SectionHead
           eyebrow="Patient stories"
@@ -446,6 +447,7 @@ export default function Home() {
           Sample reviews shown while we collect real patient testimonials.
         </p>
       </Section>
+      )}
 
       {/* ============ PRICING TEASER ============ */}
       <Section>
@@ -481,6 +483,15 @@ export default function Home() {
                 <LoadingRegion label="Loading prices">
                   <PriceRowsSkeleton />
                 </LoadingRegion>
+              )}
+              {!pricesLoading && popularPrices.length === 0 && (
+                <p className="text-[0.97rem] text-ink py-[13px] m-0">
+                  Our price list is being updated.{" "}
+                  <Link to="/pricing" className="font-semibold text-cyan-700 underline">
+                    See what is listed so far
+                  </Link>
+                  , or ask us for a price before you come in.
+                </p>
               )}
               {popularPrices.map((item) => (
                 <div

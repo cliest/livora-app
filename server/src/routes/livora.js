@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { createRouter } from '../lib/router.js';
 import { prisma, isNotFoundError } from '../lib/prisma.js';
 import { ACTIVE_STATUSES, slotLabel } from '../lib/slots.js';
-import { SERVICE_LABEL } from '../lib/services.js';
+import { SERVICE_LABEL, departmentOf } from '../lib/services.js';
 
 // The clinic's Livora system collects website bookings from here, every minute, from the clinic's main computer.
 // It reaches out to the website (so nothing at the clinic is open to the internet), with a private key that both
@@ -43,6 +43,7 @@ livoraRouter.get('/bookings', async (req, res) => {
       patientType: b.patientType, // NEW, RETURNING or null
       service: b.service,
       serviceLabel: SERVICE_LABEL[b.service] ?? b.service,
+      department: departmentOf(b.service), // urgent, medical, dental or other
       emergency: b.service === 'EMERGENCY',
       preferredDate: b.preferredDate.toISOString().slice(0, 10),
       slotHour: b.slotHour, // start hour in clinic time, or null (old bookings with a time band instead)

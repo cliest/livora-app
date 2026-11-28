@@ -7,7 +7,17 @@ import ImageCard from '../components/ui/ImageCard.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
 import { LoadingRegion, TeamMemberSkeleton, BadgeSkeleton } from '../components/ui/Skeleton.jsx';
 import { api } from '../lib/api.js';
-import { IconStethoscope, IconPriceTag, IconXray, IconClock } from '../components/ui/icons.jsx';
+import { IconStethoscope, IconPriceTag, IconXray, IconClock, IconUsers } from '../components/ui/icons.jsx';
+import EmptyState from '../components/ui/EmptyState.jsx';
+
+const initials = (name) =>
+  name
+    .replace(/^(Dr|Mr|Mrs|Ms|Sr|Nurse)\.?\s+/i, '')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase();
 
 const PROMISES = [
   { icon: IconStethoscope, title: 'We will keep your care together', body: 'Consultations, nursing, tests, a pharmacy and dentistry under one roof, with one set of records, so you are not sent from place to place.' },
@@ -108,12 +118,24 @@ export default function About() {
             ))}
           </LoadingRegion>
         )}
+        {!teamLoading && team.length === 0 && (
+          <EmptyState
+            icon={IconUsers}
+            title="Team profiles are on their way"
+            body="Our doctors, nurses and dentists will be introduced here soon."
+            className="max-w-[640px] mx-auto"
+          />
+        )}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-s3">
           {team.map((t) => (
             <article key={t.id}>
-              <div className="rounded-[18px] overflow-hidden aspect-[4/5] bg-sand mb-s3">
-                {t.photoUrl && (
+              <div className="rounded-[18px] overflow-hidden aspect-[4/5] bg-sand-deep mb-s3 flex items-center justify-center">
+                {t.photoUrl ? (
                   <img src={t.photoUrl} alt={`Portrait of ${t.name}`} className="w-full h-full object-cover" loading="lazy" />
+                ) : (
+                  <span className="text-[3rem] font-extrabold text-cyan-700/70 tracking-[0.04em]" aria-hidden="true">
+                    {initials(t.name)}
+                  </span>
                 )}
               </div>
               <p className="text-[0.8rem] font-bold uppercase tracking-[0.1em] text-cyan-700 mb-1.5">{t.role}</p>

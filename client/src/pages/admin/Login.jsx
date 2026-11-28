@@ -82,7 +82,7 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-ink px-s3 py-s5">
-      <Seo title="Staff sign-in | Livora Dental Clinic" description="Staff sign-in." noindex />
+      <Seo title="Staff sign-in | Livora" description="Staff sign-in." noindex />
       <div className="w-full max-w-[420px] bg-white rounded-[18px] p-s5 max-[480px]:p-s3 shadow-lg">
         <span className="text-[1.2rem] font-extrabold text-ink">Livora</span>
         <span className="block text-[0.75rem] uppercase tracking-[0.12em] text-cyan-700 mb-s4">Staff sign-in</span>

@@ -6,6 +6,16 @@ import { contactSchema, zodIssuesToFieldErrors, SUBJECT_MAP } from '../lib/valid
 
 export const contactRouter = createRouter();
 
+const SUBJECT_LABEL = {
+  appointment: 'Booking an appointment',
+  treatment: 'A question about a service or treatment',
+  prices: 'Prices or payment',
+  results: 'Test results or a prescription',
+  records: 'Records or a previous visit',
+  feedback: 'Feedback or a complaint',
+  other: 'Something else',
+};
+
 // POST /api/contact — public, submitted from contact.html's form
 contactRouter.post('/', async (req, res) => {
   const parsed = contactSchema.safeParse(req.body);
@@ -37,7 +47,7 @@ contactRouter.post('/', async (req, res) => {
         `Name: ${d.fullName}`,
         `Email: ${d.email}`,
         `Phone: ${d.phone || '(not given)'}`,
-        `Subject: ${d.subject}`,
+        `Subject: ${SUBJECT_LABEL[d.subject] ?? d.subject}`,
         ``,
         d.message,
       ].join('\n'),

@@ -9,6 +9,7 @@ export const SUBJECT_MAP = {
   appointment: 'APPOINTMENT',
   treatment: 'TREATMENT',
   prices: 'PRICES',
+  results: 'RESULTS',
   records: 'RECORDS',
   feedback: 'FEEDBACK',
   other: 'OTHER',

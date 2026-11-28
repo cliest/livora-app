@@ -13,7 +13,7 @@ export function buildBookingWhatsAppMessage(data) {
     '',
     `Name: ${data.fullName}`,
     `Phone: ${data.phone}`,
-    `Treatment: ${serviceLabel}`,
+    `Service: ${serviceLabel}`,
     `Preferred date: ${data.preferredDate}`,
     `Preferred time: ${timeLabel}`,
   ];

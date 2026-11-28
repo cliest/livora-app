@@ -1,5 +1,5 @@
 import { useState, Fragment } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import Seo from '../../components/Seo.jsx';
 import StatusPill from '../../components/admin/StatusPill.jsx';
 import StatusSelect from '../../components/admin/StatusSelect.jsx';
@@ -7,6 +7,9 @@ import StatusTabs from '../../components/admin/StatusTabs.jsx';
 import SearchInput from '../../components/admin/SearchInput.jsx';
 import Pagination from '../../components/admin/Pagination.jsx';
 import NotesRow from '../../components/admin/NotesRow.jsx';
+import FilterTabs from '../../components/admin/FilterTabs.jsx';
+import DepartmentPill from '../../components/admin/DepartmentPill.jsx';
+import { serviceLabel, serviceDepartment } from '../../lib/services.js';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue.js';
 import { api } from '../../admin/api.js';
 import { slotLabel } from '../../lib/slots.js';
@@ -16,15 +19,25 @@ const humanize = (v) => (v ? v.charAt(0) + v.slice(1).toLowerCase().replace(/_/g
 
 export default function AdminBookings() {
   const [status, setStatus] = useState('');
+  const [department, setDepartment] = useState('');
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebouncedValue(search);
   const [page, setPage] = useState(1);
   const [expandedId, setExpandedId] = useState(null);
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useQuery({
-    queryKey: ['admin-bookings', status, debouncedSearch, page],
-    queryFn: () => api.listBookings({ ...(status ? { status } : {}), ...(debouncedSearch ? { q: debouncedSearch } : {}), page }),
+  // keepPreviousData: while a new page, filter or search loads, the current
+  // rows stay on screen (dimmed) instead of flashing back to a skeleton.
+  const { data, isLoading, isFetching, isPlaceholderData } = useQuery({
+    queryKey: ['admin-bookings', status, department, debouncedSearch, page],
+    queryFn: () =>
+      api.listBookings({
+        ...(status ? { status } : {}),
+        ...(department ? { department } : {}),
+        ...(debouncedSearch ? { q: debouncedSearch } : {}),
+        page,
+      }),
+    placeholderData: keepPreviousData,
   });
 
   const updateStatus = useMutation({
@@ -50,6 +63,22 @@ export default function AdminBookings() {
         }}
       />
 
+      <FilterTabs
+        label="Department"
+        tabs={[
+          ['', 'All departments'],
+          ['medical', 'Medical'],
+          ['dental', 'Dental'],
+          ['urgent', 'Urgent'],
+          ['other', 'Other'],
+        ]}
+        value={department}
+        onChange={(d) => {
+          setDepartment(d);
+          setPage(1);
+        }}
+      />
+
       <StatusTabs
         value={status}
         onChange={(s) => {
@@ -58,7 +87,10 @@ export default function AdminBookings() {
         }}
       />
 
-      <div className="bg-white border border-line rounded-[18px] overflow-x-auto">
+      <div
+        className={`bg-white border border-line rounded-[18px] overflow-x-auto transition-opacity ${isFetching && isPlaceholderData ? 'opacity-60' : ''}`}
+        aria-busy={isFetching}
+      >
         <table className="w-full text-[0.88rem]">
           <thead>
             <tr className="border-b border-line text-left text-muted text-[0.78rem] uppercase tracking-[0.04em]">
@@ -86,7 +118,10 @@ export default function AdminBookings() {
                     {b.email && <span className="block text-muted font-normal text-[0.8rem]">{b.email}</span>}
                   </td>
                   <td className="px-4 py-3">{b.phone}</td>
-                  <td className="px-4 py-3">{humanize(b.service)}</td>
+                  <td className="px-4 py-3">
+                    <DepartmentPill department={serviceDepartment(b.service)} />
+                    <span className="block mt-1">{serviceLabel(b.service)}</span>
+                  </td>
                   <td className="px-4 py-3">
                     {new Date(b.preferredDate).toLocaleDateString()}
                     <span className="block text-muted text-[0.8rem]">

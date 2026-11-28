@@ -45,11 +45,14 @@ const TEAM = [
 ];
 
 const TESTIMONIALS = [
+  // Sample content, shown with a "sample reviews" note until real ones are
+  // added. Nothing here may claim out-of-hours care: the clinic keeps set
+  // opening hours (see SiteSettings.openingHours).
   {
     quote:
-      'I woke up at 2am with a molar that felt like it was on fire. I called expecting an answering machine and a human picked up. I was in the chair by 3:15 and home again before sunrise.',
+      'My son had a fever and I was worried it was malaria. They tested him there and then, explained the result, and we left with his medicine from the pharmacy. One visit instead of three.',
     name: 'Mwape C.',
-    role: 'Emergency root canal',
+    role: 'Malaria test & consultation',
   },
   {
     quote:

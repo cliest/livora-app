@@ -59,3 +59,32 @@ export const SERVICE_LABEL = {
 
   OTHER: 'Something else / not sure',
 };
+
+// Which department a ServiceType belongs to, for filtering and routing in
+// the dashboard, clinic emails and the Livora sync.
+export const DEPARTMENTS = ['urgent', 'medical', 'dental', 'other'];
+
+const DEPARTMENT_SERVICES = {
+  urgent: ['EMERGENCY'],
+  medical: [
+    'GENERAL_CONSULTATION',
+    'FOLLOW_UP',
+    'NURSING_CARE',
+    'LAB_TEST',
+    'MATERNAL_CARE',
+    'CHILD_HEALTH',
+    'CHRONIC_CARE',
+    'HEALTH_SCREENING',
+    'MEDICAL_EXAM',
+    'MEDICAL_REPORT',
+    'SPECIALIST',
+  ],
+  dental: ['CHECKUP', 'FILLING', 'ROOT_CANAL', 'CROWN_BRIDGE', 'EXTRACTION', 'IMPLANT', 'BRACES', 'WHITENING', 'CHILDREN', 'DENTURE'],
+  other: ['OTHER'],
+};
+
+export const servicesInDepartment = (department) => DEPARTMENT_SERVICES[department] ?? [];
+
+export function departmentOf(service) {
+  return DEPARTMENTS.find((d) => DEPARTMENT_SERVICES[d].includes(service)) ?? 'other';
+}

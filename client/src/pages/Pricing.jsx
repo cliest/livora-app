@@ -9,10 +9,13 @@ import Accordion from '../components/ui/Accordion.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
 import { api } from '../lib/api.js';
 import { PRICE_ICON_MAP } from '../lib/priceIcons.js';
+import EmptyState from '../components/ui/EmptyState.jsx';
+import { IconPriceTag } from '../components/ui/icons.jsx';
+import { useSiteSettings } from '../hooks/useSiteSettings.js';
 
 const FAQS = [
   { q: 'Why are some prices “from”?', a: 'Because no two patients need exactly the same thing. A small filling and a deep one, or a single test and a full screening, take different amounts of time and material. The starting price tells you the realistic floor; the price confirmed after your examination tells you the actual number, and that number does not move.' },
-  { q: 'Will you tell me the price before you start?', a: 'Always. Nobody at Livora begins a treatment you have not been told the price of and agreed to. If we discover something mid-treatment that changes the plan, we stop, explain it, and let you decide before continuing.' },
+  { q: 'Will you tell me the price before you start?', a: 'Always. Nobody at Livora starts a test, procedure or treatment you have not been told the price of and agreed to. If we discover something mid-treatment that changes the plan, we stop, explain it, and let you decide before continuing.' },
   { q: 'Can I pay in instalments?', a: 'For larger treatments, such as braces, implants or major dental work, yes. We will agree a schedule with you before treatment begins. Ask at reception or mention it when you book.' },
   { q: 'Do you still accept NHIMA?', a: 'No. Livora no longer accepts NHIMA, including for urgent visits. Every treatment is paid for directly by cash, card or mobile money, and larger treatments can be split into instalments. Your written quote shows the full amount you will pay before anything begins.' },
   { q: 'Can I pay in US dollars?', a: 'Our prices are set in Kwacha. If you need a USD equivalent for an insurer or employer, ask and we will provide one at the prevailing rate on the day of your quote.' },
@@ -26,6 +29,7 @@ const PAYMENTS = [
 ];
 
 export default function Pricing() {
+  const settings = useSiteSettings();
   const { data: categories = [], isLoading } = useQuery({
     queryKey: ['prices'],
     queryFn: async () => (await api.getPrices()).categories,
@@ -42,13 +46,22 @@ export default function Pricing() {
       <PageHero image="/img/livora-consultation-room.jpg" crumb="Pricing" title="Prices you see<br>before you sit down" lead="Prices are in Zambian Kwacha, and many are starting prices. Your exact price is confirmed after your examination, and it does not change once you have agreed to it. For anything not listed, ask us." />
 
       <Section>
-        <SectionHead eyebrow="Treatment prices" title="What treatment costs<br>at Livora" />
+        <SectionHead eyebrow="Prices" title="What care costs<br>at Livora" lead="Medical and dental prices in Kwacha. If what you need is not listed, call or message us and we will tell you before you come in." />
         {isLoading ? (
           <LoadingRegion label="Loading prices" className="grid md:grid-cols-2 gap-s3">
             {[0, 1, 2, 3].map((i) => (
               <PriceBlockSkeleton key={i} />
             ))}
           </LoadingRegion>
+        ) : categories.length === 0 ? (
+          <EmptyState
+            icon={IconPriceTag}
+            title="Our price list is being updated"
+            body="Call or message us and we will tell you what your visit will cost before you come in."
+            actionLabel={`Call ${settings.phoneDisplay}`}
+            actionHref={settings.telHref}
+            className="max-w-[640px] mx-auto"
+          />
         ) : (
           <div className="grid md:grid-cols-2 gap-s3">
             {categories.map((c) => (
@@ -63,9 +76,9 @@ export default function Pricing() {
           </div>
         )}
         <p className="text-center text-[0.85rem] text-muted mt-s5 max-w-[780px] mx-auto">
-          All prices are in Zambian Kwacha (ZMW) and are starting prices, shown as a guide only. Treatment
-          complexity varies, so your final quote is confirmed in writing after examination. Approximate USD
-          equivalents can be provided on request.
+          All prices are in Zambian Kwacha (ZMW) and many are starting prices, shown as a guide only. What you
+          need can vary, so your final price is confirmed after examination, before anything begins. Approximate
+          USD equivalents can be provided on request.
         </p>
       </Section>
 
@@ -75,11 +88,11 @@ export default function Pricing() {
             <span className="eyebrow">Payment</span>
             <h2>Simple ways to pay</h2>
             <p className="lead text-muted">
-              Pay at reception the way that suits you. Your total is agreed in writing before treatment starts, so
-              there is nothing to work out on the day.
+              Pay at reception the way that suits you. Your total is agreed before anything starts, so there is
+              nothing to work out on the day.
             </p>
             <ul className="checklist">
-              <li>Your quote is confirmed <strong>before</strong> treatment, not after</li>
+              <li>Your price is confirmed <strong>before</strong> anything starts, not after</li>
               <li>The same payment options apply to urgent visits</li>
               <li>Larger treatments can be split into agreed instalments</li>
               <li>A receipt is issued for every payment</li>

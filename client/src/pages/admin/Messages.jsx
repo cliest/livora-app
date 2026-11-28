@@ -1,5 +1,5 @@
 import { useState, Fragment } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import Seo from '../../components/Seo.jsx';
 import StatusPill from '../../components/admin/StatusPill.jsx';
 import StatusSelect from '../../components/admin/StatusSelect.jsx';
@@ -10,8 +10,13 @@ import NotesRow from '../../components/admin/NotesRow.jsx';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue.js';
 import { api } from '../../admin/api.js';
 import { TableRowsSkeleton } from '../../components/ui/Skeleton.jsx';
+import { SUBJECT_OPTIONS } from '../../lib/formSchemas.js';
 
 const humanize = (v) => (v ? v.charAt(0) + v.slice(1).toLowerCase().replace(/_/g, ' ') : '—');
+
+// Subject values come back as e.g. "RESULTS"; show the wording the visitor chose.
+const SUBJECT_LABELS = Object.fromEntries(SUBJECT_OPTIONS.map(([key, label]) => [key.toUpperCase(), label]));
+const subjectLabel = (v) => SUBJECT_LABELS[v] ?? humanize(v);
 
 export default function AdminMessages() {
   const [status, setStatus] = useState('');
@@ -21,9 +26,10 @@ export default function AdminMessages() {
   const [expandedId, setExpandedId] = useState(null);
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isFetching, isPlaceholderData } = useQuery({
     queryKey: ['admin-messages', status, debouncedSearch, page],
     queryFn: () => api.listMessages({ ...(status ? { status } : {}), ...(debouncedSearch ? { q: debouncedSearch } : {}), page }),
+    placeholderData: keepPreviousData,
   });
 
   const updateStatus = useMutation({
@@ -57,7 +63,7 @@ export default function AdminMessages() {
         }}
       />
 
-      <div className="bg-white border border-line rounded-[18px] overflow-x-auto">
+      <div className={`bg-white border border-line rounded-[18px] overflow-x-auto transition-opacity ${isFetching && isPlaceholderData ? 'opacity-60' : ''}`} aria-busy={isFetching}>
         <table className="w-full text-[0.88rem]">
           <thead>
             <tr className="border-b border-line text-left text-muted text-[0.78rem] uppercase tracking-[0.04em]">
@@ -84,7 +90,7 @@ export default function AdminMessages() {
                     <span className="block text-muted font-normal text-[0.8rem]">{m.email}</span>
                     {m.phone && <span className="block text-muted font-normal text-[0.8rem]">{m.phone}</span>}
                   </td>
-                  <td className="px-4 py-3">{humanize(m.subject)}</td>
+                  <td className="px-4 py-3">{subjectLabel(m.subject)}</td>
                   <td className="px-4 py-3 max-w-[320px]">
                     <span className="line-clamp-2 text-muted">{m.message}</span>
                   </td>
