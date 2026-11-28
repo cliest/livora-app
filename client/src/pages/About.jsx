@@ -66,7 +66,7 @@ export default function About() {
         image="/img/livora-reception-area.jpg"
         crumb="About"
         title="Care without the runaround"
-        lead="Livora is built around a simple belief: good care should be explained in language you understand, priced before it starts, and available under one roof."
+        lead="Livora Medical and Dental Care is built around a simple belief: good care should be explained in language you understand, priced before it starts, and available under one roof."
       />
 
       {/* Our story */}

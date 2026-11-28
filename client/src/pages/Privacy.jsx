@@ -27,7 +27,7 @@ export default function Privacy() {
         <div className="max-w-[780px] mx-auto legal-content">
           <h2>Who we are</h2>
           <p>
-            Livora (&ldquo;we&rdquo;, &ldquo;us&rdquo;) operates this website
+            Livora Medical and Dental Care (&ldquo;Livora&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates this website
             and the medical and dental clinic it describes, based at {settings.addressLine1}, {settings.addressLine2}. This
             policy covers the website at livoradentalclinic.com — it does not cover information we collect from
             you in person at reception, which is handled under our in-clinic patient records process.

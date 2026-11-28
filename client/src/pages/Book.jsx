@@ -139,7 +139,7 @@ export default function Book() {
             </ul>
             <h1 className="text-white mb-s3">Book your appointment</h1>
             <p className="text-haze-400 text-[1.2rem]">
-              Fill this in and we will call you back to confirm, usually within the hour during opening hours, and
+              Fill this in and we will call you back to confirm, usually within the hour{settings.open247 ? '' : ' during opening hours'}, and
               straight away if it is urgent. If you would rather just talk to someone, call{' '}
               <a href={settings.telHref} className="text-white underline">
                 {settings.phoneDisplay}
@@ -226,7 +226,7 @@ export default function Book() {
                 <PhoneIcon className="w-[27px] h-[27px]" />
               </span>
               <h3 className="text-white">Would rather just call?</h3>
-              <p className="text-haze-600">A real person answers during opening hours. No menus, no call-back queue.</p>
+              <p className="text-haze-600">A real person answers {settings.whenOpen}. No menus, no call-back queue.</p>
               <div className="flex flex-col gap-s2 mt-s3">
                 <a href={settings.telHref} className="btn btn--primary btn--block">
                   {settings.phoneDisplay}
@@ -241,7 +241,7 @@ export default function Book() {
               <h3>What happens next</h3>
               <div className="flex flex-col gap-s3 mt-s3">
                 {[
-                  ['We call you back', 'Usually within the hour during opening hours, and straight away if you have said it is urgent.'],
+                  ['We call you back', `Usually within the hour${settings.open247 ? '' : ' during opening hours'}, and straight away if you have said it is urgent.`],
                   ['We confirm your slot', 'We agree a time that actually works for you and send a confirmation by SMS or WhatsApp.'],
                   ['You come in', 'Bring your NRC. Arrive ten minutes early for a first visit.'],
                 ].map(([t, b], i) => (

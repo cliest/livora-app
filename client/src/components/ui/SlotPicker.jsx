@@ -2,6 +2,24 @@ import { Skeleton } from './Skeleton.jsx';
 
 const STATUS_TEXT = { available: 'Available', taken: 'Booked', past: 'Passed' };
 
+// Parts of the day, in the order they happen on the chosen date, so a 24-hour
+// day of slots is easy to scan. "Early hours" are the start of that date
+// (00:00–06:00), not the night after it. A day with slots in only one part
+// (e.g. 08:00–12:00) shows them without headings.
+const PARTS_OF_DAY = [
+  { label: 'Early hours (after midnight)', from: 0, to: 6 },
+  { label: 'Morning', from: 6, to: 12 },
+  { label: 'Afternoon', from: 12, to: 18 },
+  { label: 'Evening', from: 18, to: 24 },
+];
+
+function groupSlots(slots) {
+  const groups = PARTS_OF_DAY.map((p) => ({ ...p, slots: slots.filter((s) => s.hour >= p.from && s.hour < p.to) })).filter(
+    (g) => g.slots.length
+  );
+  return groups.length > 1 ? groups : [{ label: null, slots }];
+}
+
 // Radio group of the day's one-hour slots, greyed out when already booked
 // or passed. `slots` (and `closed`, for a day the clinic is shut) come from
 // GET /api/bookings/availability, which follows the opening hours set in the
@@ -29,25 +47,34 @@ export default function SlotPicker({ name, register, error, date, slots, closed,
       )}
 
       {date && slots && (
-        <div className="grid grid-cols-3 max-[640px]:grid-cols-2 gap-[10px]">
-          {slots.map((slot) => {
-            const disabled = !isSelectable(slot);
-            return (
-              <label key={slot.hour} className={`relative ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}>
-                <input type="radio" value={String(slot.hour)} disabled={disabled} className="peer sr-only" {...register(name)} />
-                <span
-                  className={`block px-3 py-[10px] text-center border-[1.5px] transition-all peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-cyan ${
-                    disabled
-                      ? 'bg-sand border-transparent text-muted opacity-60'
-                      : 'bg-sand border-transparent text-ink hover:border-cyan peer-checked:bg-cyan peer-checked:text-white peer-checked:border-cyan'
-                  }`}
-                >
-                  <span className={`block text-[0.92rem] font-semibold ${disabled ? 'line-through' : ''}`}>{slot.label}</span>
-                  <span className="block text-[0.75rem] font-medium opacity-80">{STATUS_TEXT[slot.status]}</span>
-                </span>
-              </label>
-            );
-          })}
+        <div className="flex flex-col gap-s2">
+          {groupSlots(slots).map((group) => (
+            <div key={group.label ?? 'all'}>
+              {group.label && (
+                <p className="text-[0.78rem] font-bold uppercase tracking-[0.06em] text-muted mb-[6px]">{group.label}</p>
+              )}
+              <div className="grid grid-cols-3 max-[640px]:grid-cols-2 gap-[10px]">
+                {group.slots.map((slot) => {
+                  const disabled = !isSelectable(slot);
+                  return (
+                    <label key={slot.hour} className={`relative ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}>
+                      <input type="radio" value={String(slot.hour)} disabled={disabled} className="peer sr-only" {...register(name)} />
+                      <span
+                        className={`block px-3 py-[10px] text-center border-[1.5px] transition-all peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-cyan ${
+                          disabled
+                            ? 'bg-sand border-transparent text-muted opacity-60'
+                            : 'bg-sand border-transparent text-ink hover:border-cyan peer-checked:bg-cyan peer-checked:text-white peer-checked:border-cyan'
+                        }`}
+                      >
+                        <span className={`block text-[0.92rem] font-semibold ${disabled ? 'line-through' : ''}`}>{slot.label}</span>
+                        <span className="block text-[0.75rem] font-medium opacity-80">{STATUS_TEXT[slot.status]}</span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       )}
 

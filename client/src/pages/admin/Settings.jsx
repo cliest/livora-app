@@ -86,8 +86,10 @@ export default function AdminSettings() {
         <fieldset className="col-span-2 border-t border-line pt-s3 mt-s1">
           <legend className="text-[1.05rem] font-bold text-ink pr-2">Opening hours</legend>
           <p className="text-[0.85rem] text-muted mb-s2">
-            Shown across the site, and online bookings are only offered in these hours (one-hour slots). Public
-            holidays aren&rsquo;t set here: the site tells visitors the clinic is closed on them.
+            Shown across the site, and online bookings are only offered in these hours (one-hour slots). Tick
+            &ldquo;24 hours&rdquo; for a day the clinic never closes. When every day is 24 hours the site says
+            &ldquo;Open 24 hours, 7 days a week&rdquo;; otherwise it also tells visitors the clinic is closed on public
+            holidays.
           </p>
           <OpeningHoursEditor value={openingHours} onChange={setOpeningHours} />
         </fieldset>

@@ -1,6 +1,7 @@
 // Structured data (schema.org JSON-LD) for search engines: lets Google show
 // the clinic's hours, phone and address in results, and FAQ answers.
 // prerender.mjs bakes these into each page's static HTML.
+import { isOpen247 } from '../lib/hours.js';
 
 // JSON inside <script> ends at the first "</script>", so "<" (and the two
 // characters that break JavaScript strings) are written as \u escapes. That
@@ -48,6 +49,8 @@ const DAY_URLS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
   (d) => `https://schema.org/${d}`
 );
 const time = (h) => `${String(h % 24).padStart(2, '0')}:00`;
+// Google's convention for "open all day" is 00:00 to 23:59.
+const closingTime = (h) => (h === 24 ? '23:59' : time(h));
 
 // The clinic itself, from the live site settings (useSiteSettings()).
 export function clinicSchema(settings) {
@@ -56,7 +59,7 @@ export function clinicSchema(settings) {
   settings.openingHours.forEach((hours, day) => {
     if (!hours) return;
     const key = `${hours.open}-${hours.close}`;
-    if (!byHours.has(key)) byHours.set(key, { opens: time(hours.open), closes: time(hours.close), days: [] });
+    if (!byHours.has(key)) byHours.set(key, { opens: time(hours.open), closes: closingTime(hours.close), days: [] });
     byHours.get(key).days.push(DAY_URLS[day]);
   });
 
@@ -65,9 +68,9 @@ export function clinicSchema(settings) {
     '@context': 'https://schema.org',
     '@type': ['MedicalClinic', 'Dentist'],
     '@id': `${SITE}/#clinic`,
-    name: 'Livora',
-    description:
-      'A general medical and dental clinic in Livingstone, Zambia: consultations, nursing care, laboratory tests, maternal and child health, a pharmacy and dentistry.',
+    name: 'Livora Medical and Dental Care',
+    alternateName: 'Livora',
+    description: `A general medical and dental clinic in Livingstone, Zambia${isOpen247(settings.openingHours) ? ', open 24 hours a day, 7 days a week' : ''}: consultations, nursing care, laboratory tests, maternal and child health, a pharmacy and dentistry.`,
     url: `${SITE}/`,
     logo: `${SITE}/logo/livora-logo.svg`,
     image: `${SITE}/img/livora-reception-area.jpg`,

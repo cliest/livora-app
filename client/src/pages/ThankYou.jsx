@@ -33,8 +33,10 @@ export default function ThankYou() {
             we have your request
           </h1>
           <p className="lead text-muted mt-s3">
-            A member of the Livora team will call you back to confirm your appointment. During opening hours that is
-            usually within the hour. If you sent this while we are closed, we will call you when we open.
+            A member of the Livora team will call you back to confirm your appointment.{' '}
+            {settings.open247
+              ? 'That is usually within the hour.'
+              : 'During opening hours that is usually within the hour. If you sent this while we are closed, we will call you when we open.'}
           </p>
           {waMessage && (
             <div className="mt-s4">
@@ -66,7 +68,7 @@ export default function ThankYou() {
         </div>
         <div className="grid md:grid-cols-3 gap-s3">
           {[
-            [IconPhone, 'Need to be seen today?', `Do not wait for the callback. Call us on ${settings.phoneDisplay} during opening hours. For anything life-threatening, go straight to a hospital.`],
+            [IconPhone, 'Need to be seen today?', `Do not wait for the callback. Call us on ${settings.phoneDisplay} ${settings.whenOpen}. For anything life-threatening, go straight to a hospital.`],
             [IconIdCard, 'Bring with you', 'Your NRC, a list of any medication you take, any recent test results, and your antenatal or child health card if you have one.'],
             [IconClock, 'Need to change it?', 'Call or WhatsApp us and we will move your appointment, no charge, no fuss.'],
           ].map(([Icon, title, body]) => (

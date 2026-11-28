@@ -30,7 +30,7 @@ export async function notifyClinic({ subject, text, html, replyTo }) {
 
   try {
     await transporter.sendMail({
-      from: `"Livora — Website" <${SMTP_USER}>`,
+      from: `"Livora Medical and Dental Care — Website" <${SMTP_USER}>`,
       to: CLINIC_NOTIFY_EMAIL || SMTP_USER,
       replyTo,
       subject,

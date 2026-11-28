@@ -48,14 +48,15 @@ export default function Footer() {
           <div className="w-full lg:basis-[34%] lg:flex-1">
             <img
               src="/logo/livora-logo-stacked.svg"
-              alt="Livora"
+              alt="Livora Medical and Dental Care"
               width={130}
               height={124}
               className="h-11 w-auto mb-s3"
             />
             <p className="text-[15px] leading-[1.7]">
-              A general medical and dental clinic in Livingstone, Zambia. Consultations, nursing care,
-              laboratory tests, a pharmacy and dentistry, all under one roof.
+              <strong className="text-white">Livora Medical and Dental Care</strong> is a general medical and
+              dental clinic in Livingstone, Zambia{settings.open247 ? ', open 24 hours a day' : ''}. Consultations, nursing care, laboratory
+              tests, a pharmacy and dentistry, all under one roof.
             </p>
             <div className="flex gap-[10px] mt-s3">
               {socials.map((s) =>
@@ -153,14 +154,14 @@ export default function Footer() {
                     <strong className="text-white">{row.days}</strong> {row.hours}
                   </span>
                 ))}
-                <span className="block">Closed on public holidays</span>
+                <span className="block">{settings.open247 ? 'Including public holidays' : 'Closed on public holidays'}</span>
               </span>
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-s2 mt-s6 pt-s3 border-t border-white/10 text-[0.86rem]">
-          <p>&copy; {new Date().getFullYear()} Livora. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Livora Medical and Dental Care. All rights reserved.</p>
           <nav className="flex flex-wrap gap-s3" aria-label="Footer navigation">
             <Link to="/services" className="text-haze-600 hover:text-cyan">Services</Link>
             <Link to="/pricing" className="text-haze-600 hover:text-cyan">Pricing</Link>

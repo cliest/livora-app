@@ -25,7 +25,7 @@ export default function Seo({ title, description, path = '/', image = DEFAULT_IM
       <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 
       <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Livora" />
+      <meta property="og:site_name" content="Livora Medical and Dental Care" />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />

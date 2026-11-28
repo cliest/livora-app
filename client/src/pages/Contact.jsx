@@ -61,15 +61,15 @@ export default function Contact() {
         image="/img/livora-reception-area.jpg"
         crumb="Contact"
         title="Get in touch"
-        lead={`Call, message or come in during opening hours: ${escapeHtml(settings.hoursSummary)}.`}
+        lead={settings.open247 ? 'Call, message or come in any time, day or night: we are open 24 hours, 7 days a week.' : `Call, message or come in during opening hours: ${escapeHtml(settings.hoursSummary)}.`}
       />
 
       {/* Three contact methods */}
       <Section>
         <div className="grid md:grid-cols-3 gap-s3">
           {[
-            [IconPhone, 'Call us', 'Answered during opening hours. This is the fastest way to reach us.', settings.phoneDisplay, settings.telHref],
-            [IconWhatsapp, 'WhatsApp', 'A quick message for non-urgent questions, any time. We reply during opening hours.', `wa.me/${settings.phoneDial.replace(/[^\d]/g, '')}`, settings.waHref],
+            [IconPhone, 'Call us', `Answered ${settings.whenOpen}. This is the fastest way to reach us.`, settings.phoneDisplay, settings.telHref],
+            [IconWhatsapp, 'WhatsApp', `A quick message for non-urgent questions, any time. We reply ${settings.open247 ? 'as soon as we can' : 'during opening hours'}.`, `wa.me/${settings.phoneDial.replace(/[^\d]/g, '')}`, settings.waHref],
             [IconMail, 'Email', 'For enquiries, records requests, invoices and anything that is not urgent.', settings.email, `mailto:${settings.email}`],
           ].map(([Icon, title, body, value, href]) => (
             <div key={title} className="bg-white border border-line rounded-[18px] p-s4 hover:shadow-card hover:-translate-y-1 transition-all">

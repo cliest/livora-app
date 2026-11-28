@@ -53,7 +53,7 @@ export default function Header() {
         >
           <img
             src="/logo/livora-logo.svg"
-            alt="Livora logo"
+            alt="Livora Medical and Dental Care"
             className="h-[46px] w-auto"
             width={128}
             height={46}

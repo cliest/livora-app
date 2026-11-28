@@ -17,8 +17,8 @@ export default function CtaBand() {
               at Livora today
             </h2>
             <p className="lead mt-s3 text-haze-500">
-              Tell us what you need and when suits you. During opening hours we usually call back to confirm within
-              the hour, and straight away if it is urgent.
+              Tell us what you need and when suits you. {settings.open247 ? 'We' : 'During opening hours we'} usually
+              call back to confirm within the hour, and straight away if it is urgent.
             </p>
           </div>
           <div className="flex-1 min-w-[260px]">

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api.js';
-import { DEFAULT_OPENING_HOURS, hoursRows, hoursSummary, normaliseHours } from '../lib/hours.js';
+import { DEFAULT_OPENING_HOURS, hoursRows, hoursSummary, isOpen247, normaliseHours } from '../lib/hours.js';
 
 // Today's real values, used as placeholderData so every page renders
 // correct-looking contact details immediately instead of flashing empty
@@ -32,12 +32,17 @@ export function useSiteSettings() {
   // data is undefined, and every header/footer/call button would crash.
   const data = fetched ?? DEFAULT_SETTINGS;
   const openingHours = normaliseHours(data.openingHours);
+  const open247 = isOpen247(openingHours);
 
   return {
     ...data,
     openingHours,
     hoursRows: hoursRows(openingHours),
     hoursSummary: hoursSummary(openingHours),
+    // Open around the clock every day. `whenOpen` finishes sentences such as
+    // "Call us …": "any time, day or night" or "during opening hours".
+    open247,
+    whenOpen: open247 ? 'any time, day or night' : 'during opening hours',
     telHref: `tel:${data.phoneDial.replace(/[^\d+]/g, '')}`,
     waHref: `https://wa.me/${data.phoneDial.replace(/[^\d]/g, '')}`,
   };

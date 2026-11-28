@@ -186,9 +186,10 @@ model SiteSettings {
   instagramUrl String?
   tiktokUrl    String?
   // Weekly opening hours, Sunday first: 7 entries, each { "open": 8,
-  // "close": 17 } (whole hours, clinic time) or null for closed. Drives the
-  // hours shown on the site and which booking slots are offered.
-  openingHours Json     @default("[null,{\"open\":8,\"close\":17},{\"open\":8,\"close\":17},{\"open\":8,\"close\":17},{\"open\":8,\"close\":17},{\"open\":8,\"close\":17},{\"open\":8,\"close\":13}]")
+  // "close": 17 } (whole hours, clinic time; 24 = midnight) or null for
+  // closed. Drives the hours shown on the site and which booking slots are
+  // offered. Default: open 24 hours every day (00:00-24:00).
+  openingHours Json     @default("[{\"open\":0,\"close\":24},{\"open\":0,\"close\":24},{\"open\":0,\"close\":24},{\"open\":0,\"close\":24},{\"open\":0,\"close\":24},{\"open\":0,\"close\":24},{\"open\":0,\"close\":24}]")
   updatedAt    DateTime @updatedAt
 
   @@map("site_settings")

@@ -82,7 +82,7 @@ export default function ServiceErrorModal({ staff = false }) {
             <a href={settings.telHref} className="font-bold underline whitespace-nowrap">
               {settings.phoneDisplay}
             </a>
-            {" "}during opening hours ({settings.hoursSummary}).
+            {" "}{settings.open247 ? "any time, day or night" : `during opening hours (${settings.hoursSummary})`}.
           </p>
         )}
 

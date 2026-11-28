@@ -1,6 +1,7 @@
 // Services page (/services): every medical and dental service, in sections
 // with a sticky in-page menu, each with a button that books that service.
 import Seo from '../components/Seo.jsx';
+import { useSiteSettings } from '../hooks/useSiteSettings.js';
 import PageHero from '../components/ui/PageHero.jsx';
 import ServiceRow from '../components/ui/ServiceRow.jsx';
 import EmergencyBand from '../components/ui/EmergencyBand.jsx';
@@ -236,6 +237,7 @@ function GroupHeading({ id, eyebrow, title, lead }) {
 }
 
 export default function Services() {
+  const settings = useSiteSettings();
   return (
     <>
       <Seo
@@ -287,7 +289,7 @@ export default function Services() {
           <EmergencyBand
             eyebrow="Urgent care"
             title="Need to be seen today?"
-            body="A fever that may be malaria, a wound that needs dressing, a minor injury or a painful tooth. Call us during opening hours and we will tell you the earliest time we can see you. For anything life-threatening, go straight to the nearest hospital."
+            body={`A fever that may be malaria, a wound that needs dressing, a minor injury or a painful tooth. Call us ${settings.whenOpen} and we will tell you the earliest time we can see you. For anything life-threatening, go straight to the nearest hospital.`}
             secondaryLabel="Urgent care"
             secondaryHref="/emergency"
             wrap={false}

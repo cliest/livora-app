@@ -158,7 +158,7 @@ export default function Home() {
     q: "What are your opening hours?",
     a: [
       ...settings.hoursRows.map((r) => `${escapeHtml(r.days)}: ${escapeHtml(r.hours)}`),
-      "Public holidays: Closed",
+      settings.open247 ? "Public holidays: Open, as every day" : "Public holidays: Closed",
     ].join("<br>"),
   };
   // Each popular item carries its category's department, so the homepage can
@@ -172,7 +172,7 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Livora | Medical & Dental Clinic in Livingstone, Zambia"
+        title="Livora Medical and Dental Care | Livingstone, Zambia"
         description="Medical and dental clinic in Livingstone, Zambia: doctor consultations, lab tests, nursing care, child health, a pharmacy and dentistry under one roof."
         path="/"
       />
@@ -314,7 +314,7 @@ export default function Home() {
               </h2>
               <p className="text-white/[.93] text-[1.16rem] leading-[1.75]">
                 A fever that may be malaria, a wound that needs dressing, a
-                minor injury or a painful tooth. Call us during opening hours.
+                minor injury or a painful tooth. Call us {settings.whenOpen}.
                 For anything life-threatening, go straight to the nearest
                 hospital.
               </p>
@@ -538,7 +538,7 @@ export default function Home() {
               <a href={settings.telHref} className="underline">
                 {settings.phoneDisplay}
               </a>{" "}
-              during opening hours ({settings.hoursSummary}).
+              {settings.open247 ? "any time, day or night" : `during opening hours (${settings.hoursSummary})`}.
             </p>
             <Link to="/contact" className="btn btn--primary mt-s4">
               Ask us a question
@@ -561,9 +561,9 @@ export default function Home() {
               at Livora today
             </h2>
             <p className="lead mt-s3 text-haze-500">
-              Tell us what you need and when suits you. During opening hours we
-              usually call back to confirm within the hour, and straight away if
-              it is urgent.
+              Tell us what you need and when suits you.{" "}
+              {settings.open247 ? "We" : "During opening hours we"} usually call
+              back to confirm within the hour, and straight away if it is urgent.
             </p>
           </div>
           <div className="flex-1 min-w-[260px]">

@@ -78,7 +78,7 @@ export default function Emergency() {
     },
     {
       q: 'I think I have malaria. What should I do?',
-      a: 'Come in or call during opening hours, and we can test you here. Go straight to a hospital instead if the person is very drowsy or confused, has fits, has trouble breathing, or cannot keep fluids down.',
+      a: `Come in or call ${settings.whenOpen}, and we can test you here. Go straight to a hospital instead if the person is very drowsy or confused, has fits, has trouble breathing, or cannot keep fluids down.`,
     },
     {
       q: 'Will you see my child the same day?',
@@ -94,7 +94,7 @@ export default function Emergency() {
     <>
       <Seo
         title="Urgent Care in Livingstone | Same-Day Visits | Livora"
-        description="Same-day care at Livora in Livingstone for fevers and suspected malaria, wounds, minor injuries, unwell children and toothache. Call in opening hours."
+        description={`Same-day care at Livora in Livingstone for fevers and suspected malaria, wounds, minor injuries, unwell children and toothache. ${settings.open247 ? 'Open 24/7.' : 'Call in opening hours.'}`}
         path="/emergency"
       />
 
@@ -102,7 +102,7 @@ export default function Emergency() {
         image="/img/patient-smiling-portrait.jpg"
         crumb="Urgent care"
         title="Need to be seen<br>today?"
-        lead={`If you are unwell or hurt and it cannot wait for a routine appointment, call us during opening hours (${escapeHtml(settings.hoursSummary)}) and we will tell you the earliest time we can see you.`}
+        lead={`If you are unwell or hurt and it cannot wait for a routine appointment, call us ${settings.open247 ? 'any time, day or night' : `during opening hours (${escapeHtml(settings.hoursSummary)})`} and we will tell you the earliest time we can see you.`}
       >
         <div className="flex flex-wrap gap-s2 mt-s4">
           <a href={settings.telHref} className="btn btn--coral btn--lg">
@@ -140,7 +140,7 @@ export default function Emergency() {
         <SectionHead
           eyebrow="What we can help with today"
           title="Same-day care for<br>things that can’t wait"
-          lead="If one of these describes you, call us during opening hours rather than waiting for a routine appointment."
+          lead={`If one of these describes you, call us ${settings.whenOpen} rather than waiting for a routine appointment.`}
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-s3">
           {SAME_DAY.map((c) => (
@@ -171,7 +171,7 @@ export default function Emergency() {
                 treat early. If your face or jaw is swelling, or you have a fever with it, do not wait: go to a
                 hospital if we are closed.
               </p>
-              <p className="text-haze-500 text-[0.9rem] mb-0">Opening hours: {settings.hoursSummary}</p>
+              <p className="text-haze-500 text-[0.9rem] mb-0">{settings.open247 ? settings.hoursSummary : `Opening hours: ${settings.hoursSummary}`}</p>
               <a href={settings.telHref} className="btn btn--coral mt-s3">
                 <PhoneIcon />
                 Call {settings.phoneDisplay}

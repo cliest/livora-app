@@ -2,16 +2,11 @@ import { z } from 'zod';
 
 // Weekly opening hours, as stored in SiteSettings.openingHours: seven entries,
 // Sunday first (matching Date#getUTCDay), each { open, close } in whole clinic
-// hours (close is exclusive: 17 means "until 17:00") or null when closed.
-export const DEFAULT_OPENING_HOURS = [
-  null,
-  { open: 8, close: 17 },
-  { open: 8, close: 17 },
-  { open: 8, close: 17 },
-  { open: 8, close: 17 },
-  { open: 8, close: 17 },
-  { open: 8, close: 13 },
-];
+// hours (close is exclusive: 17 means "until 17:00", 24 means midnight) or
+// null when closed. Livora is open 24 hours, 7 days a week (since 28 November
+// 2026), so the default is { open: 0, close: 24 } every day: 24 booking slots.
+const ALL_DAY = { open: 0, close: 24 };
+export const DEFAULT_OPENING_HOURS = [ALL_DAY, ALL_DAY, ALL_DAY, ALL_DAY, ALL_DAY, ALL_DAY, ALL_DAY];
 
 const daySchema = z
   .object({
