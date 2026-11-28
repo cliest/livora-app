@@ -77,8 +77,11 @@ only ever talks to `localhost:5173`.
   so none of it is in the public site's JavaScript. Served at a private
   address behind an Nginx password, then a sign-in with password +
   authenticator code; 5 failed attempts lock an account for 15 minutes and
-  email the clinic. If nobody can sign in to reset a lost phone, run
-  `node scripts/reset-2fa.js <email>` in `server/`.
+  email the clinic. If nobody can sign in to help, run these as the livora
+  user in `server/` on the VPS (they change only that admin account):
+  `node scripts/reset-password.js` (lists accounts) /
+  `node scripts/reset-password.js <email>` for a forgotten password, and
+  `node scripts/reset-2fa.js <email>` for a lost phone.
   - **Bookings** / **Messages**: filter by status, update status inline.
   - **Site settings**: phone, email, address and socials — one editable
     record the whole public site reads from (header, footer, contact page,
