@@ -1,3 +1,5 @@
+// Dashboard: Overview. Counts of pending and upcoming work, whether the clinic
+// is open now, and shortcuts to the content pages.
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import Seo from '../../components/Seo.jsx';

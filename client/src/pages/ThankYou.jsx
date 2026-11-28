@@ -1,3 +1,5 @@
+// Thank-you page (/thank-you), shown after a booking or message is sent: what
+// happens next, a one-tap WhatsApp copy of the booking, and useful tips.
 import { Link, useLocation } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import Section from '../components/ui/Section.jsx';
@@ -20,6 +22,7 @@ export default function ThankYou() {
         noindex
       />
 
+      {/* Confirmation, with a one-tap WhatsApp copy of the booking */}
       <Section size="default">
         <div className="max-w-[860px] mx-auto text-center">
           <span className="inline-flex items-center justify-center w-[82px] h-[82px] rounded-[24px] bg-cyan text-white mx-auto mb-s2">
@@ -55,6 +58,7 @@ export default function ThankYou() {
         </div>
       </Section>
 
+      {/* Useful things while you wait */}
       <Section bg="sand" size="sm">
         <div className="max-w-[720px] mx-auto text-center mb-s6">
           <span className="eyebrow justify-center">While you wait</span>

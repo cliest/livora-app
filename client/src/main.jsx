@@ -1,3 +1,6 @@
+// Entry point of the public website: sets up data fetching (React Query),
+// routing, scroll-to-top on navigation and the network/server error modal,
+// then renders the app. The staff dashboard has its own entry (admin/main.jsx).
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';

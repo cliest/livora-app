@@ -15,7 +15,47 @@ export const SUBJECT_MAP = {
   other: 'OTHER',
 };
 
-const phoneRegex = /^[+\d][\d\s()-]{8,20}$/;
+export const phoneRegex = /^[+\d][\d\s()-]{8,20}$/;
+
+// --- Shared field rules --------------------------------------------------
+// Each returns a plain zod string, so callers can chain .min() and friends.
+
+// Text that ends up in an email subject or a one-line display (names,
+// titles): no control characters, so a line break in a name can't forge
+// email headers.
+export const singleLine = (max) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    // oxlint-disable-next-line no-control-regex -- matching control characters is the point
+    .regex(/^[^\u0000-\u001F\u007F]*$/, 'Please remove line breaks and special characters');
+
+// Free text such as messages and bios: line breaks and tabs are fine, other
+// control characters are not.
+export const multiLine = (max) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    // oxlint-disable-next-line no-control-regex -- matching control characters is the point
+    .regex(/^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]*$/, 'Please remove special characters');
+
+// A link shown on the public site (social profiles): http(s) only, so a
+// stored link can never be `javascript:` code.
+export const webUrl = z
+  .string()
+  .trim()
+  .max(500)
+  .regex(/^https?:\/\/[^\s"'<>]+$/i, 'Please enter a link starting with https://');
+
+// An image shown on the public site: one we uploaded (/uploads/…), one that
+// ships with the site (/img/…), or an https image elsewhere.
+export const imageUrl = z
+  .string()
+  .trim()
+  .max(500)
+  .regex(/^(\/(uploads|img)\/[\w-]+\.(jpe?g|png|webp|svg)|https:\/\/[^\s"'<>]+)$/i, 'Please upload an image, or use an https:// image link');
 
 // Strict YYYY-MM-DD (what <input type="date"> sends), and a real calendar
 // date, so it can be compared as a string and used as a lock key.
@@ -28,9 +68,9 @@ export const isoDate = z
   }, 'Please choose a valid date');
 
 export const bookingSchema = z.object({
-  fullName: z.string().trim().min(2, 'Please enter your full name').max(120),
+  fullName: singleLine(120).min(2, 'Please enter your full name'),
   phone: z.string().trim().regex(phoneRegex, 'Please enter a valid phone number'),
-  email: z.string().trim().email('Please enter a valid email address').optional().or(z.literal('')),
+  email: z.string().trim().max(254).email('Please enter a valid email address').optional().or(z.literal('')),
   patientType: z.enum(Object.keys(PATIENT_MAP)).optional().or(z.literal('')),
   service: z.enum(Object.keys(SERVICE_MAP), { errorMap: () => ({ message: 'Please choose what you need' }) }),
   preferredDate: isoDate,
@@ -43,16 +83,16 @@ export const bookingSchema = z.object({
       .min(0, 'Please choose a time')
       .max(23, 'Please choose a time')
   ),
-  message: z.string().trim().max(2000).optional().or(z.literal('')),
+  message: multiLine(2000).optional().or(z.literal('')),
   consentGiven: z.coerce.boolean().refine((v) => v === true, 'Please agree so we can contact you'),
 });
 
 export const contactSchema = z.object({
-  fullName: z.string().trim().min(2, 'Please enter your name').max(120),
-  email: z.string().trim().email('Please enter a valid email address'),
+  fullName: singleLine(120).min(2, 'Please enter your name'),
+  email: z.string().trim().max(254).email('Please enter a valid email address'),
   phone: z.string().trim().regex(phoneRegex).optional().or(z.literal('')),
   subject: z.enum(Object.keys(SUBJECT_MAP), { errorMap: () => ({ message: 'Please choose a subject' }) }),
-  message: z.string().trim().min(5, 'Please write a short message').max(4000),
+  message: multiLine(4000).min(5, 'Please write a short message'),
   consentGiven: z.coerce.boolean().refine((v) => v === true, 'Please agree so we can reply to you'),
 });
 

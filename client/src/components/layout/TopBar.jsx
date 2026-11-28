@@ -1,3 +1,5 @@
+// Thin dark bar above the header (desktop only): whether the clinic is open
+// right now, its location, email and phone number.
 import { useSiteSettings } from '../../hooks/useSiteSettings.js';
 import { openStatus } from '../../lib/hours.js';
 

@@ -63,6 +63,9 @@ contactRouter.post('/', async (req, res) => {
 // GET /api/contact — admin listing
 contactRouter.get('/', requireAdmin, async (req, res) => {
   const { status, q, page = '1', pageSize = '25' } = req.query;
+  if (status && !['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED'].includes(String(status).toUpperCase())) {
+    return res.status(422).json({ ok: false, error: 'Unknown status filter' });
+  }
   const take = Math.min(Number(pageSize) || 25, 100);
   const skip = (Math.max(Number(page) || 1, 1) - 1) * take;
 
@@ -71,9 +74,9 @@ contactRouter.get('/', requireAdmin, async (req, res) => {
     ...(q
       ? {
           OR: [
-            { fullName: { contains: String(q), mode: 'insensitive' } },
-            { email: { contains: String(q), mode: 'insensitive' } },
-            { phone: { contains: String(q), mode: 'insensitive' } },
+            { fullName: { contains: String(q).slice(0, 100), mode: 'insensitive' } },
+            { email: { contains: String(q).slice(0, 100), mode: 'insensitive' } },
+            { phone: { contains: String(q).slice(0, 100), mode: 'insensitive' } },
           ],
         }
       : {}),
@@ -86,11 +89,15 @@ contactRouter.get('/', requireAdmin, async (req, res) => {
   res.json({ ok: true, items, total, page: Number(page), pageSize: take });
 });
 
+// PATCH /api/contact/:id — admin: change a message's status or staff notes
 contactRouter.patch('/:id', requireAdmin, async (req, res) => {
   const { status, staffNotes } = req.body;
   const VALID = ['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED'];
   if (status && !VALID.includes(status)) {
     return res.status(422).json({ ok: false, error: 'Invalid status' });
+  }
+  if (staffNotes !== undefined && staffNotes !== null && (typeof staffNotes !== 'string' || staffNotes.length > 4000)) {
+    return res.status(422).json({ ok: false, error: 'Notes must be text of at most 4,000 characters' });
   }
   try {
     const updated = await prisma.contactMessage.update({

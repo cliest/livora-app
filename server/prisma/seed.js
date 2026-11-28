@@ -1,9 +1,11 @@
-// Creates (or updates) the clinic's first admin dashboard login.
+// Creates the clinic's first admin dashboard login, plus starter content
+// (site settings, team, testimonials, price list) for an empty database.
 // Run with: node prisma/seed.js
 //
-// Change ADMIN_EMAIL / ADMIN_PASSWORD below before running in production,
-// or better, set them via environment variables so the password never sits
-// in a committed file.
+// The admin login comes from SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD in
+// server/.env. In production a real password (10+ characters) is required.
+// Re-running the seed only changes an existing account's password when
+// SEED_ADMIN_PASSWORD is set, so it can never quietly reset it to a default.
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import { PrismaClient } from '../generated/client/index.js';
@@ -11,7 +13,13 @@ import { PrismaClient } from '../generated/client/index.js';
 const prisma = new PrismaClient();
 
 const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL || 'admin@livoradentalclinic.com';
-const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || 'ChangeMe123!';
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || '';
+const DEV_DEFAULT_PASSWORD = 'ChangeMe123!'; // local development only
+
+if (process.env.NODE_ENV === 'production' && (ADMIN_PASSWORD.length < 10 || ADMIN_PASSWORD === 'CHANGE_ME')) {
+  console.error('[seed] Set SEED_ADMIN_PASSWORD in server/.env to a strong password (10+ characters) before seeding in production.');
+  process.exit(1);
+}
 
 const TEAM = [
   {
@@ -155,17 +163,21 @@ const PRICE_CATEGORIES = [
 ];
 
 async function main() {
-  const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
+  const email = ADMIN_EMAIL.toLowerCase();
+  const existing = await prisma.adminUser.findUnique({ where: { email } });
 
-  const admin = await prisma.adminUser.upsert({
-    where: { email: ADMIN_EMAIL.toLowerCase() },
-    update: { passwordHash },
-    create: { email: ADMIN_EMAIL.toLowerCase(), passwordHash, name: 'Clinic Admin' },
-  });
-
-  console.log(`Admin ready: ${admin.email}`);
-  if (!process.env.SEED_ADMIN_PASSWORD) {
-    console.log(`⚠️  Using the default password. Set SEED_ADMIN_PASSWORD before re-seeding in production.`);
+  if (existing && !ADMIN_PASSWORD) {
+    console.log(`Admin ${email} already exists; password left unchanged.`);
+  } else {
+    const passwordHash = await bcrypt.hash(ADMIN_PASSWORD || DEV_DEFAULT_PASSWORD, 12);
+    const admin = await prisma.adminUser.upsert({
+      where: { email },
+      // A new password also ends the account's existing sessions.
+      update: { passwordHash, sessionVersion: { increment: 1 } },
+      create: { email, passwordHash, name: 'Clinic Admin' },
+    });
+    console.log(`Admin ready: ${admin.email}`);
+    if (!ADMIN_PASSWORD) console.log('⚠️  Using the local development password. Never do this in production.');
   }
 
   await prisma.siteSettings.upsert({ where: { id: 'settings' }, update: {}, create: { id: 'settings' } });

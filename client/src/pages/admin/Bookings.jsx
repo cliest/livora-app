@@ -1,3 +1,5 @@
+// Dashboard: Bookings. Every appointment request from the website, filterable
+// by department and status, searchable, with status changes and staff notes.
 import { useState, Fragment } from 'react';
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import Seo from '../../components/Seo.jsx';
@@ -55,6 +57,7 @@ export default function AdminBookings() {
       <Seo title="Bookings | Livora Admin" description="Manage booking requests." path="/bookings" noindex />
       <h1 className="text-[1.6rem] mb-s3">Bookings</h1>
 
+      {/* Filters: search, department and status */}
       <SearchInput
         value={search}
         onChange={(v) => {
@@ -91,6 +94,7 @@ export default function AdminBookings() {
         className={`bg-white border border-line rounded-[18px] overflow-x-auto transition-opacity ${isFetching && isPlaceholderData ? 'opacity-60' : ''}`}
         aria-busy={isFetching}
       >
+        {/* One row per booking; staff notes open underneath */}
         <table className="w-full text-[0.88rem]">
           <thead>
             <tr className="border-b border-line text-left text-muted text-[0.78rem] uppercase tracking-[0.04em]">

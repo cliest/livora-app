@@ -1,3 +1,4 @@
+// Five gold stars shown on each testimonial card.
 import { IconStar } from './icons.jsx';
 
 export default function StarRating({ count = 5 }) {

@@ -38,6 +38,7 @@ export default function AdminUsers() {
     defaultValues: EMPTY_CREATE,
   });
 
+  // Refetch the account list after any change.
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['admin-users'] });
 
   const createMutation = useMutation({ mutationFn: api.createAdminUser, onSuccess: invalidate });
@@ -56,17 +57,20 @@ export default function AdminUsers() {
     }
   };
 
+  // Load an account into the form (name and, optionally, a new password).
   const startEdit = (user) => {
     setEditingId(user.id);
     setFormError('');
     reset({ name: user.name || '', password: '' });
   };
+  // Clear the form back to adding a new account.
   const startAdd = () => {
     setEditingId(null);
     setFormError('');
     reset(EMPTY_CREATE);
   };
 
+  // Create an account, or update the one being edited.
   const onSubmit = async (data) => {
     setFormError('');
     try {
@@ -83,6 +87,7 @@ export default function AdminUsers() {
     }
   };
 
+  // Remove an account after a confirmation prompt (you cannot remove your own).
   const handleDelete = (user) => {
     if (confirm(`Remove ${user.name || user.email}'s admin access?`)) deleteMutation.mutate(user.id);
   };
@@ -97,6 +102,7 @@ export default function AdminUsers() {
       </p>
 
       <div className="flex flex-wrap gap-s4">
+        {/* Add / edit form */}
         <div className="flex-1 min-w-[320px]">
           <div className="bg-white border border-line rounded-[18px] p-s4">
             <h2 className="text-[1.1rem] mb-s3">{editingId ? 'Edit user' : 'Add a user'}</h2>
@@ -135,6 +141,7 @@ export default function AdminUsers() {
           </div>
         </div>
 
+        {/* Existing accounts, with their two-step and lock status */}
         <div className="flex-[1.3] min-w-[320px]">
           <div className="flex flex-col gap-s2">
             {isLoading && <CardListSkeleton />}

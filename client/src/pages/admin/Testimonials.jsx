@@ -1,3 +1,5 @@
+// Dashboard: Testimonials. Add, edit, publish/unpublish and remove the patient
+// quotes shown on the home page.
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -27,6 +29,7 @@ export default function AdminTestimonials() {
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(testimonialSchema), defaultValues: EMPTY });
 
+  // Refetch the lists (dashboard and public site) after any change to testimonials.
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ['admin-testimonials'] });
     queryClient.invalidateQueries({ queryKey: ['testimonials'] });
@@ -36,15 +39,18 @@ export default function AdminTestimonials() {
   const updateMutation = useMutation({ mutationFn: ({ id, payload }) => api.updateTestimonial(id, payload), onSuccess: invalidate });
   const deleteMutation = useMutation({ mutationFn: api.deleteTestimonial, onSuccess: invalidate });
 
+  // Load an existing testimonial into the form for editing.
   const startEdit = (t) => {
     setEditingId(t.id);
     reset({ quote: t.quote, name: t.name, role: t.role, published: t.published });
   };
+  // Clear the form back to adding a new one.
   const startAdd = () => {
     setEditingId(null);
     reset(EMPTY);
   };
 
+  // Create, or update the one being edited; errors show above the save button.
   const onSubmit = async (data) => {
     setFormError('');
     try {
@@ -56,6 +62,7 @@ export default function AdminTestimonials() {
     }
   };
 
+  // Delete after a confirmation prompt.
   const handleDelete = (id) => {
     if (confirm('Remove this testimonial from the site?')) deleteMutation.mutate(id);
   };
@@ -66,6 +73,7 @@ export default function AdminTestimonials() {
       <h1 className="text-[1.6rem] mb-s4">Testimonials</h1>
 
       <div className="flex flex-wrap gap-s4">
+        {/* Add / edit form */}
         <div className="flex-1 min-w-[320px]">
           <div className="bg-white border border-line rounded-[18px] p-s4">
             <h2 className="text-[1.1rem] mb-s3">{editingId ? 'Edit testimonial' : 'Add a testimonial'}</h2>
@@ -99,6 +107,7 @@ export default function AdminTestimonials() {
           </div>
         </div>
 
+        {/* Existing testimonials */}
         <div className="flex-[1.3] min-w-[320px]">
           <div className="flex flex-col gap-s2">
             {isLoading && <CardListSkeleton />}

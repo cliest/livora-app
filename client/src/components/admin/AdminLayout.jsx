@@ -1,3 +1,5 @@
+// Staff dashboard shell: the dark sidebar with navigation and log-out, and the
+// main area each dashboard page renders into.
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { api } from '../../admin/api.js';

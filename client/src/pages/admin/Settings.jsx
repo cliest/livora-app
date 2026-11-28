@@ -1,3 +1,5 @@
+// Dashboard: Site settings. Contact details, social links and the weekly
+// opening hours that the whole public site and the booking slots use.
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';

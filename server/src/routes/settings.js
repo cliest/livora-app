@@ -4,18 +4,21 @@ import { prisma } from '../lib/prisma.js';
 import { requireAdmin } from '../lib/auth.js';
 import { getOrCreateSettings, SETTINGS_ID } from '../lib/settings.js';
 import { openingHoursSchema } from '../lib/hours.js';
+import { singleLine, webUrl, phoneRegex } from '../lib/validation.js';
 
 export const settingsRouter = createRouter();
 
 const settingsSchema = z.object({
-  phoneDisplay: z.string().trim().min(1),
-  phoneDial: z.string().trim().min(1),
-  email: z.string().trim().email(),
-  addressLine1: z.string().trim().min(1),
-  addressLine2: z.string().trim().min(1),
-  facebookUrl: z.string().trim().url().optional().or(z.literal('')),
-  instagramUrl: z.string().trim().url().optional().or(z.literal('')),
-  tiktokUrl: z.string().trim().url().optional().or(z.literal('')),
+  // Shown on every page and used in tel:/wa.me links, so held to the same
+  // phone format as the forms: digits, spaces, + ( ) - only.
+  phoneDisplay: z.string().trim().regex(phoneRegex),
+  phoneDial: z.string().trim().regex(phoneRegex),
+  email: z.string().trim().max(254).email(),
+  addressLine1: singleLine(160).min(1),
+  addressLine2: singleLine(160).min(1),
+  facebookUrl: webUrl.optional().or(z.literal('')),
+  instagramUrl: webUrl.optional().or(z.literal('')),
+  tiktokUrl: webUrl.optional().or(z.literal('')),
   openingHours: openingHoursSchema,
 });
 

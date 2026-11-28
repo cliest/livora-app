@@ -1,3 +1,6 @@
+// Staff dashboard API under /api/admin: two-step sign-in (password, then an
+// authenticator code) with per-account lockout, sign-out, the session check,
+// the overview counts, and managing admin accounts.
 import { createRouter } from '../lib/router.js';
 import bcrypt from 'bcryptjs';
 import QRCode from 'qrcode';
@@ -15,6 +18,7 @@ import {
 } from '../lib/auth.js';
 import { generateSecret, verifyTotp, otpauthUri, encryptSecret, decryptSecret } from '../lib/totp.js';
 import { DEPARTMENTS, departmentOf } from '../lib/services.js';
+import { singleLine } from '../lib/validation.js';
 
 export const adminRouter = createRouter();
 
@@ -200,15 +204,22 @@ const ADMIN_SELECT = {
   lockedUntil: true,
 };
 
+// bcrypt only uses the first 72 bytes of a password, so longer ones are
+// refused rather than silently truncated.
+const passwordField = z
+  .string()
+  .min(10, 'Password must be at least 10 characters')
+  .max(72, 'Password must be at most 72 characters');
+
 const createUserSchema = z.object({
-  email: z.string().trim().email(),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
-  name: z.string().trim().min(1, 'Please enter a name'),
+  email: z.string().trim().email().max(254),
+  password: passwordField,
+  name: singleLine(120).min(1, 'Please enter a name'),
 });
 
 const updateUserSchema = z.object({
-  name: z.string().trim().min(1).optional(),
-  password: z.string().min(8, 'Password must be at least 8 characters').optional().or(z.literal('')),
+  name: singleLine(120).min(1).optional(),
+  password: passwordField.optional().or(z.literal('')),
 });
 
 // GET /api/admin/users
@@ -245,11 +256,20 @@ adminRouter.patch('/users/:id', requireAdmin, async (req, res) => {
   const { name, password } = parsed.data;
   const data = {
     ...(name !== undefined ? { name } : {}),
-    ...(password ? { passwordHash: await bcrypt.hash(password, 12) } : {}),
+    // A new password ends every session the account already has.
+    ...(password ? { passwordHash: await bcrypt.hash(password, 12), sessionVersion: { increment: 1 } } : {}),
   };
   try {
-    const user = await prisma.adminUser.update({ where: { id: req.params.id }, data, select: ADMIN_SELECT });
-    res.json({ ok: true, user });
+    const user = await prisma.adminUser.update({
+      where: { id: req.params.id },
+      data,
+      select: { ...ADMIN_SELECT, sessionVersion: true },
+    });
+    // Changing your own password shouldn't sign you out of this tab: issue a
+    // fresh session carrying the new version.
+    if (password && req.params.id === req.admin.sub) setAuthCookie(res, signAdminToken(user));
+    const { sessionVersion: _internal, ...publicUser } = user; // never sent to the browser
+    res.json({ ok: true, user: publicUser });
   } catch (err) {
     if (!isNotFoundError(err)) throw err;
     res.status(404).json({ ok: false, error: 'Admin user not found' });
@@ -262,7 +282,16 @@ adminRouter.post('/users/:id/reset-2fa', requireAdmin, async (req, res) => {
   try {
     const user = await prisma.adminUser.update({
       where: { id: req.params.id },
-      data: { totpSecret: null, totpEnabledAt: null, totpLastStep: null, failedLoginCount: 0, lockedUntil: null },
+      // Also ends the account's sessions: whoever had the old authenticator
+      // shouldn't stay signed in.
+      data: {
+        totpSecret: null,
+        totpEnabledAt: null,
+        totpLastStep: null,
+        failedLoginCount: 0,
+        lockedUntil: null,
+        sessionVersion: { increment: 1 },
+      },
       select: ADMIN_SELECT,
     });
     notifyClinic({

@@ -100,6 +100,7 @@ export default function AdminPrices() {
   const updateItem = useMutation({ mutationFn: ({ id, payload }) => api.updatePriceItem(id, payload), onSuccess: invalidate });
   const deleteItem = useMutation({ mutationFn: api.deletePriceItem, onSuccess: invalidate });
 
+  // Deleting a category also deletes every price in it.
   const handleDeleteCategory = (id) => {
     if (confirm('Delete this category and all its prices?')) deleteCategory.mutate(id);
   };

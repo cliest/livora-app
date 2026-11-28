@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 // the API's usual port; override with API_PROXY_TARGET in client/.env.local
 // when 4000 is taken locally (e.g. by the clinic's Livora system) and the
 // API runs on another PORT.
-const apiTarget = (mode) => loadEnv(mode, process.cwd(), '').API_PROXY_TARGET || 'http://localhost:4000';
+// 127.0.0.1, not localhost: in production the API listens on 127.0.0.1 only,
+// and Node may resolve localhost to the IPv6 address (::1) first.
+const apiTarget = (mode) => loadEnv(mode, process.cwd(), '').API_PROXY_TARGET || 'http://127.0.0.1:4000';
 
 // The staff dashboard is its own entry (admin.html), so none of its code or
 // routes are in the bundle public visitors download. In production Nginx

@@ -155,6 +155,9 @@ model AdminUser {
   name         String?
   createdAt    DateTime @default(now())
   lastLoginAt  DateTime?
+  // Raised to end every existing session of this account (password change,
+  // 2FA reset); sessions carry the value they were issued with.
+  sessionVersion Int    @default(0)
 
   // Two-factor sign-in (see src/lib/totp.js). Every account must set it up
   // on its first sign-in; the secret is stored encrypted.

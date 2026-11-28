@@ -1,3 +1,4 @@
+// "Page not found" page, shown for any address that doesn't exist.
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import Section from '../components/ui/Section.jsx';

@@ -26,6 +26,7 @@ livoraRouter.use((req, res, next) => {
   next();
 });
 
+// GET /api/integrations/livora/bookings — Livora sync: bookings not collected yet (see the top of this file)
 livoraRouter.get('/bookings', async (req, res) => {
   const rows = await prisma.bookingRequest.findMany({
     where: { sentToLivoraAt: null, status: { in: ACTIVE_STATUSES } },
@@ -55,6 +56,7 @@ livoraRouter.get('/bookings', async (req, res) => {
   });
 });
 
+// POST /api/integrations/livora/bookings/:id/received — Livora sync: mark a booking as collected
 livoraRouter.post('/bookings/:id/received', async (req, res) => {
   const livoraRef = typeof req.body?.livoraRef === 'string' ? req.body.livoraRef.slice(0, 100) : null;
   try {

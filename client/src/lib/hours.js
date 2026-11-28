@@ -19,8 +19,13 @@ const CLINIC_TIME_ZONE = 'Africa/Lusaka';
 const pad = (n) => String(n).padStart(2, '0');
 export const formatHour = (h) => `${pad(h % 24)}:00`;
 
+const isHour = (h) => Number.isInteger(h) && h >= 0 && h <= 24;
+const isDay = (d) => d === null || (typeof d === 'object' && isHour(d.open) && isHour(d.close) && d.open < d.close);
+
+// Anything that isn't a well-formed week (7 days of whole hours, or null for
+// closed) falls back to the defaults rather than reaching the page.
 export function normaliseHours(value) {
-  return Array.isArray(value) && value.length === 7 ? value : DEFAULT_OPENING_HOURS;
+  return Array.isArray(value) && value.length === 7 && value.every(isDay) ? value : DEFAULT_OPENING_HOURS;
 }
 
 // Consecutive days with the same hours, Monday first:

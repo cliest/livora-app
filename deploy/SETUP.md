@@ -132,8 +132,9 @@ sudo systemctl status livora-api   # should show "active (running)"
 
 ## 9. Nginx + SSL
 
-Do "Staff dashboard: private address and password gate" (below) first: the
-site config includes its snippet, so `nginx -t` fails until it exists.
+Do "Staff dashboard: private address and password gate" and "Browser
+security headers" (below) first: the site config includes both snippets, so
+`nginx -t` fails until they exist.
 
 ```bash
 sudo cp /var/www/livora-app/deploy/nginx.conf /etc/nginx/sites-available/livoradentalclinic.com
@@ -154,6 +155,41 @@ admin login will silently stop working), then:
 ```bash
 sudo systemctl restart livora-api
 ```
+
+### Browser security headers
+
+`deploy/nginx-security-headers.conf` adds the headers that tell browsers how
+to protect visitors: a Content-Security-Policy (only our own scripts run),
+HSTS (always HTTPS), no framing of the site, and no sniffing of file types.
+
+```bash
+sudo mkdir -p /etc/nginx/snippets
+sudo cp /var/www/livora-app/deploy/nginx-security-headers.conf /etc/nginx/snippets/livora-security-headers.conf
+```
+
+**If the site is already live**, also update the site config. Back it up,
+add the include next to the dashboard one, and swap the two `add_header
+Cache-Control` lines for `expires` (an `add_header` inside a location stops
+that location inheriting the security headers):
+
+```bash
+sudo cp /etc/nginx/sites-available/livoradentalclinic.com ~/nginx-site-backup.conf
+sudo sed -i '/include snippets\/livora-admin.conf;/a\    include snippets/livora-security-headers.conf;' /etc/nginx/sites-available/livoradentalclinic.com
+sudo sed -i 's|add_header Cache-Control "public, max-age=31536000, immutable";|expires 1y;|; s|add_header Cache-Control "no-cache";|expires -1;|' /etc/nginx/sites-available/livoradentalclinic.com
+grep -n "livora-security-headers\|expires" /etc/nginx/sites-available/livoradentalclinic.com
+```
+
+Then re-install the dashboard snippet (it now includes the headers too, and
+allows 5 MB photo uploads) with your private address, test and reload:
+
+```bash
+sudo cp /var/www/livora-app/deploy/nginx-admin.conf /etc/nginx/snippets/livora-admin.conf
+sudo sed -i 's#/ADMIN_PATH#/staff-yourcode#' /etc/nginx/snippets/livora-admin.conf   # your address
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+If `nginx -t` fails, restore the backup:
+`sudo cp ~/nginx-site-backup.conf /etc/nginx/sites-available/livoradentalclinic.com`.
 
 ### Staff dashboard: private address and password gate
 

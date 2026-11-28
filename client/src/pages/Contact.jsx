@@ -1,3 +1,5 @@
+// Contact page (/contact): phone, WhatsApp and email options, the message
+// form, opening hours and the clinic's address.
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
@@ -12,6 +14,7 @@ import { reportServiceError } from '../lib/serviceErrors.js';
 import { IconPhone, IconClock, IconMapPin, IconMail, IconWhatsapp } from '../components/ui/icons.jsx';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
 import HoursTable from '../components/ui/HoursTable.jsx';
+import { escapeHtml } from '../lib/html.js';
 
 export default function Contact() {
   const navigate = useNavigate();
@@ -26,6 +29,7 @@ export default function Contact() {
     formState: { errors },
   } = useForm({ resolver: zodResolver(contactFormSchema) });
 
+  // Sends the message. Field errors show on the form; network and server failures open the error modal.
   const onSubmit = async (data) => {
     setServerError('');
     setSubmitting(true);
@@ -52,11 +56,12 @@ export default function Contact() {
         path="/contact"
       />
 
+      {/* Page banner */}
       <PageHero
         image="/img/livora-reception-area.jpg"
         crumb="Contact"
         title="Get in touch"
-        lead={`Call, message or come in during opening hours: ${settings.hoursSummary}.`}
+        lead={`Call, message or come in during opening hours: ${escapeHtml(settings.hoursSummary)}.`}
       />
 
       {/* Three contact methods */}

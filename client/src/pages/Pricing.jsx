@@ -1,3 +1,5 @@
+// Pricing page (/pricing): the price list from the dashboard, split into
+// medical and dental, then ways to pay and money FAQs.
 import { useQuery } from '@tanstack/react-query';
 import Seo from '../components/Seo.jsx';
 import Section from '../components/ui/Section.jsx';
@@ -85,8 +87,10 @@ export default function Pricing() {
         path="/pricing"
       />
 
+      {/* Page banner */}
       <PageHero image="/img/livora-consultation-room.jpg" crumb="Pricing" title="Prices you see<br>before you sit down" lead="Prices are in Zambian Kwacha, and many are starting prices. Your exact price is confirmed after your examination, and it does not change once you have agreed to it. For anything not listed, ask us." />
 
+      {/* Price list: medical and dental groups (skeletons while loading) */}
       <Section>
         <SectionHead eyebrow="Prices" title="What care costs<br>at Livora" lead="Medical and dental prices in Kwacha. If what you need is not listed, call or message us and we will tell you before you come in." />
         <div className="flex flex-wrap justify-center gap-s2 -mt-s3 mb-s5">
@@ -134,6 +138,7 @@ export default function Pricing() {
         </p>
       </Section>
 
+      {/* Ways to pay */}
       <Section bg="sand" id="payment">
         <div className="flex flex-wrap items-center gap-s5">
           <div className="flex-1 min-w-[320px]">
@@ -163,6 +168,7 @@ export default function Pricing() {
         </div>
       </Section>
 
+      {/* Money questions */}
       <Section>
         <div className="max-w-[860px] mx-auto">
           <SectionHead eyebrow="Money questions" title="Frequently asked" />

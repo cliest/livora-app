@@ -47,6 +47,7 @@ export default function AdminMessages() {
       <Seo title="Messages | Livora Admin" description="Manage contact messages." path="/messages" noindex />
       <h1 className="text-[1.6rem] mb-s3">Messages</h1>
 
+      {/* Filters: search and status */}
       <SearchInput
         value={search}
         onChange={(v) => {
@@ -64,6 +65,7 @@ export default function AdminMessages() {
       />
 
       <div className={`bg-white border border-line rounded-[18px] overflow-x-auto transition-opacity ${isFetching && isPlaceholderData ? 'opacity-60' : ''}`} aria-busy={isFetching}>
+        {/* One row per message; staff notes open underneath */}
         <table className="w-full text-[0.88rem]">
           <thead>
             <tr className="border-b border-line text-left text-muted text-[0.78rem] uppercase tracking-[0.04em]">

@@ -18,7 +18,15 @@ if (!email) {
 try {
   const user = await prisma.adminUser.update({
     where: { email },
-    data: { totpSecret: null, totpEnabledAt: null, totpLastStep: null, failedLoginCount: 0, lockedUntil: null },
+    // Also ends the account's existing sessions.
+    data: {
+      totpSecret: null,
+      totpEnabledAt: null,
+      totpLastStep: null,
+      failedLoginCount: 0,
+      lockedUntil: null,
+      sessionVersion: { increment: 1 },
+    },
   });
   console.log(`Two-factor reset for ${user.email}. They will set it up again on their next sign-in.`);
 } catch (err) {

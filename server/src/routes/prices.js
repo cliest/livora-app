@@ -2,6 +2,7 @@ import { createRouter } from '../lib/router.js';
 import { z } from 'zod';
 import { prisma, isNotFoundError, isForeignKeyError } from '../lib/prisma.js';
 import { requireAdmin } from '../lib/auth.js';
+import { singleLine, multiLine } from '../lib/validation.js';
 
 // Public router: mounted at /api/prices — GET only.
 export const pricesRouter = createRouter();
@@ -13,17 +14,17 @@ export const pricesAdminRouter = createRouter();
 const ICONS = ['SHIELD', 'TOOTH', 'SPARKLE', 'BRACES', 'CROWN', 'BOLT', 'STETHOSCOPE', 'LAB', 'HEART', 'PILL'];
 
 const categorySchema = z.object({
-  title: z.string().trim().min(1, 'Please enter a title'),
+  title: singleLine(120).min(1, 'Please enter a title'),
   icon: z.enum(ICONS),
   department: z.enum(['MEDICAL', 'DENTAL']).optional(),
-  note: z.string().trim().optional().or(z.literal('')),
+  note: multiLine(600).optional().or(z.literal('')),
   sortOrder: z.coerce.number().int().optional(),
 });
 
 const itemSchema = z.object({
-  categoryId: z.string().trim().min(1),
-  name: z.string().trim().min(1, 'Please enter a service or treatment name'),
-  price: z.string().trim().min(1, 'Please enter a price, e.g. "from K350"'),
+  categoryId: z.string().trim().min(1).max(40),
+  name: singleLine(160).min(1, 'Please enter a service or treatment name'),
+  price: singleLine(60).min(1, 'Please enter a price, e.g. "from K350"'),
   isPopular: z.coerce.boolean().optional(),
   isEmergency: z.coerce.boolean().optional(),
   sortOrder: z.coerce.number().int().optional(),
@@ -37,10 +38,12 @@ async function listCategories() {
   });
 }
 
+// GET /api/prices — public: every category with its prices, medical first (the dashboard reads this too)
 pricesRouter.get('/', async (req, res) => {
   res.json({ ok: true, categories: await listCategories() });
 });
 
+// POST /api/admin/prices/categories — admin: add a price category
 pricesAdminRouter.post('/categories', requireAdmin, async (req, res) => {
   const parsed = categorySchema.safeParse(req.body);
   if (!parsed.success) return res.status(422).json({ ok: false, error: 'Please check the form for errors.' });
@@ -50,6 +53,7 @@ pricesAdminRouter.post('/categories', requireAdmin, async (req, res) => {
   res.status(201).json({ ok: true, category });
 });
 
+// PATCH /api/admin/prices/categories/:id — admin: edit a price category
 pricesAdminRouter.patch('/categories/:id', requireAdmin, async (req, res) => {
   const parsed = categorySchema.partial().safeParse(req.body);
   if (!parsed.success) return res.status(422).json({ ok: false, error: 'Please check the form for errors.' });
@@ -64,6 +68,7 @@ pricesAdminRouter.patch('/categories/:id', requireAdmin, async (req, res) => {
   }
 });
 
+// DELETE /api/admin/prices/categories/:id — admin: delete a category and all its prices
 pricesAdminRouter.delete('/categories/:id', requireAdmin, async (req, res) => {
   try {
     await prisma.priceCategory.delete({ where: { id: req.params.id } });
@@ -74,6 +79,7 @@ pricesAdminRouter.delete('/categories/:id', requireAdmin, async (req, res) => {
   }
 });
 
+// POST /api/admin/prices/items — admin: add a price to a category
 pricesAdminRouter.post('/items', requireAdmin, async (req, res) => {
   const parsed = itemSchema.safeParse(req.body);
   if (!parsed.success) return res.status(422).json({ ok: false, error: 'Please check the form for errors.' });
@@ -86,6 +92,7 @@ pricesAdminRouter.post('/items', requireAdmin, async (req, res) => {
   }
 });
 
+// PATCH /api/admin/prices/items/:id — admin: edit a price
 pricesAdminRouter.patch('/items/:id', requireAdmin, async (req, res) => {
   const parsed = itemSchema.partial().safeParse(req.body);
   if (!parsed.success) return res.status(422).json({ ok: false, error: 'Please check the form for errors.' });
@@ -98,6 +105,7 @@ pricesAdminRouter.patch('/items/:id', requireAdmin, async (req, res) => {
   }
 });
 
+// DELETE /api/admin/prices/items/:id — admin: delete a price
 pricesAdminRouter.delete('/items/:id', requireAdmin, async (req, res) => {
   try {
     await prisma.priceItem.delete({ where: { id: req.params.id } });

@@ -13,6 +13,7 @@ import PhoneIcon from '../components/layout/PhoneIcon.jsx';
 import { IconLab, IconFirstAid, IconStethoscope, IconHeart, IconKid, IconTooth } from '../components/ui/icons.jsx';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
 import { api } from '../lib/api.js';
+import { escapeHtml } from '../lib/html.js';
 
 // Kept at /emergency so existing links keep working; the page is now about
 // same-day urgent care at the clinic, not out-of-hours emergencies.
@@ -69,7 +70,7 @@ export default function Emergency() {
   const faqs = [
     {
       q: 'Do I need an appointment for urgent care?',
-      a: `No, but please call ${settings.phoneDisplay} first if you can. It lets us prepare for you and tell you the earliest time we can see you. If you come in without calling, we will see you as soon as we can.`,
+      a: `No, but please call ${escapeHtml(settings.phoneDisplay)} first if you can. It lets us prepare for you and tell you the earliest time we can see you. If you come in without calling, we will see you as soon as we can.`,
     },
     {
       q: 'What if it happens when you are closed?',
@@ -101,7 +102,7 @@ export default function Emergency() {
         image="/img/patient-smiling-portrait.jpg"
         crumb="Urgent care"
         title="Need to be seen<br>today?"
-        lead={`If you are unwell or hurt and it cannot wait for a routine appointment, call us during opening hours (${settings.hoursSummary}) and we will tell you the earliest time we can see you.`}
+        lead={`If you are unwell or hurt and it cannot wait for a routine appointment, call us during opening hours (${escapeHtml(settings.hoursSummary)}) and we will tell you the earliest time we can see you.`}
       >
         <div className="flex flex-wrap gap-s2 mt-s4">
           <a href={settings.telHref} className="btn btn--coral btn--lg">

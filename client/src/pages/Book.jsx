@@ -1,3 +1,6 @@
+// Booking page (/book): the appointment request form with live time-slot
+// availability, the WhatsApp follow-up, and a side panel with contact details,
+// next steps and opening hours.
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
@@ -85,6 +88,7 @@ export default function Book() {
     // as a user-gesture-triggered tab rather than a blocked popup; we point
     // it at the pre-filled WhatsApp message once the booking has saved.
     const waWindow = window.open('', '_blank');
+    if (waWindow) waWindow.opener = null;
     try {
       await api.submitBooking(data);
       const waMessage = buildBookingWhatsAppMessage(data);

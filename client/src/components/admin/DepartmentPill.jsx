@@ -1,3 +1,5 @@
+// Small coloured tag showing a booking's department (Urgent, Medical, Dental,
+// Other) in the dashboard.
 import { DEPARTMENT_LABELS } from '../../lib/services.js';
 
 const STYLES = {

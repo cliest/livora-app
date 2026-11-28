@@ -1,3 +1,5 @@
+// A numbered step (number box, title, text), used for "what happens next"
+// style sequences.
 export default function Step({ n, title, body, dark = false }) {
   return (
     <div className="flex gap-s3">

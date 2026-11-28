@@ -1,3 +1,5 @@
+// Dashboard: Accreditations. Add, edit and remove the
+// registration and accreditation badges shown on the About page.
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -33,6 +35,7 @@ export default function AdminAccreditations() {
 
   const badgeUrl = watch('badgeUrl');
 
+  // Refetch the lists (dashboard and public site) after any change to accreditations.
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ['admin-accreditations'] });
     queryClient.invalidateQueries({ queryKey: ['accreditations'] }); // public About page feed
@@ -42,15 +45,18 @@ export default function AdminAccreditations() {
   const updateMutation = useMutation({ mutationFn: ({ id, payload }) => api.updateAccreditation(id, payload), onSuccess: invalidate });
   const deleteMutation = useMutation({ mutationFn: api.deleteAccreditation, onSuccess: invalidate });
 
+  // Load an existing accreditation into the form for editing.
   const startEdit = (item) => {
     setEditingId(item.id);
     reset({ title: item.title, badgeUrl: item.badgeUrl || '', published: item.published });
   };
+  // Clear the form back to adding a new one.
   const startAdd = () => {
     setEditingId(null);
     reset(EMPTY);
   };
 
+  // Create, or update the one being edited; errors show above the save button.
   const onSubmit = async (data) => {
     setFormError('');
     try {
@@ -62,6 +68,7 @@ export default function AdminAccreditations() {
     }
   };
 
+  // Upload the chosen badge image first, then put its address into the form.
   const handleBadgeChange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -78,6 +85,7 @@ export default function AdminAccreditations() {
     }
   };
 
+  // Delete after a confirmation prompt.
   const handleDelete = (id) => {
     if (confirm('Remove this accreditation from the About page?')) deleteMutation.mutate(id);
   };
@@ -91,6 +99,7 @@ export default function AdminAccreditations() {
       </p>
 
       <div className="flex flex-wrap gap-s4">
+        {/* Add / edit form */}
         <div className="flex-1 min-w-[320px]">
           <div className="bg-white border border-line rounded-[18px] p-s4">
             <h2 className="text-[1.1rem] mb-s3">{editingId ? 'Edit accreditation' : 'Add an accreditation'}</h2>
@@ -133,6 +142,7 @@ export default function AdminAccreditations() {
           </div>
         </div>
 
+        {/* Existing accreditations */}
         <div className="flex-[1.3] min-w-[320px]">
           <div className="flex flex-col gap-s2">
             {isLoading && <CardListSkeleton />}

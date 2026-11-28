@@ -1,3 +1,6 @@
+// Expandable question-and-answer list used for the FAQ sections. Answers are
+// HTML strings: they must be written in code, or escaped with lib/html.js if
+// they include anything from the database.
 import { useState, useRef, useLayoutEffect } from 'react';
 
 export default function Accordion({ items }) {

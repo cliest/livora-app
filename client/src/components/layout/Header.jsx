@@ -1,3 +1,5 @@
+// Public site header: logo, main navigation, call / book buttons, and the
+// slide-down menu on phones and tablets. Sticks to the top of the page.
 import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import TopBar from "./TopBar.jsx";

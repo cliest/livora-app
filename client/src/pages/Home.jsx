@@ -1,3 +1,6 @@
+// Home page (/): hero, why patients choose Livora, services overview, urgent
+// care band, about teaser, how the clinic looks after patients,
+// testimonials, popular prices, FAQs and a final booking prompt.
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Seo from "../components/Seo.jsx";
@@ -25,6 +28,7 @@ import {
   TestimonialSkeleton,
 } from "../components/ui/Skeleton.jsx";
 import { api } from "../lib/api.js";
+import { escapeHtml } from "../lib/html.js";
 
 const PROOF = [
   ["Mon–Sat", "Open six days a week"],
@@ -153,7 +157,7 @@ export default function Home() {
   const hoursFaq = {
     q: "What are your opening hours?",
     a: [
-      ...settings.hoursRows.map((r) => `${r.days}: ${r.hours}`),
+      ...settings.hoursRows.map((r) => `${escapeHtml(r.days)}: ${escapeHtml(r.hours)}`),
       "Public holidays: Closed",
     ].join("<br>"),
   };

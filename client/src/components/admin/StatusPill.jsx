@@ -1,3 +1,5 @@
+// Coloured status tag (Pending, Confirmed, Completed, Cancelled) for bookings
+// and messages in the dashboard.
 const STYLES = {
   PENDING: 'bg-coral/[.16] text-coral-600',
   CONFIRMED: 'bg-cyan/[.16] text-cyan-700',

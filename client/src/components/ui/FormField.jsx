@@ -60,23 +60,6 @@ export function TextAreaField({ label, name, register, error, full = true, ...pr
   );
 }
 
-export function PillGroup({ label, name, register, options }) {
-  return (
-    <div className="col-span-2 max-[640px]:col-span-1">
-      <span className="block text-[0.85rem] font-bold text-ink mb-[7px]">{label}</span>
-      <div className="flex flex-wrap gap-[10px]">
-        {options.map(([value, text]) => (
-          <label key={value} className="relative cursor-pointer">
-            <input type="radio" value={value} className="peer sr-only" {...register(name)} />
-            <span className="block px-5 py-3 rounded-none bg-sand border-[1.5px] border-transparent text-[0.9rem] font-semibold text-ink peer-checked:bg-cyan peer-checked:text-white peer-checked:border-cyan hover:border-cyan transition-all">
-              {text}
-            </span>
-          </label>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function ConsentCheckbox({ name, register, error, children }) {
   return (

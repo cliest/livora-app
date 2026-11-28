@@ -1,3 +1,5 @@
+// Page frame for every public page: header, the page itself, footer, and the
+// call / book bar fixed to the bottom of the screen on phones.
 import { Outlet } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';

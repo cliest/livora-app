@@ -1,3 +1,5 @@
+// Dashboard: Team. Add, edit, publish/unpublish and remove the team profiles
+// shown on the About page, including photo upload.
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -30,6 +32,7 @@ export default function AdminTeam() {
 
   const photoUrl = watch('photoUrl');
 
+  // Refetch the lists (dashboard and public site) after any change to team members.
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ['admin-team'] });
     queryClient.invalidateQueries({ queryKey: ['team'] }); // public About page feed
@@ -39,16 +42,19 @@ export default function AdminTeam() {
   const updateMutation = useMutation({ mutationFn: ({ id, payload }) => api.updateTeamMember(id, payload), onSuccess: invalidate });
   const deleteMutation = useMutation({ mutationFn: api.deleteTeamMember, onSuccess: invalidate });
 
+  // Load an existing team member into the form for editing.
   const startEdit = (member) => {
     setEditingId(member.id);
     reset({ name: member.name, role: member.role, bio: member.bio, credentials: member.credentials, photoUrl: member.photoUrl || '', published: member.published });
   };
 
+  // Clear the form back to adding a new one.
   const startAdd = () => {
     setEditingId(null);
     reset(EMPTY);
   };
 
+  // Create, or update the one being edited; errors show above the save button.
   const onSubmit = async (data) => {
     setFormError('');
     try {
@@ -63,6 +69,7 @@ export default function AdminTeam() {
     }
   };
 
+  // Upload the chosen photo first, then put its address into the form.
   const handlePhotoChange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -79,6 +86,7 @@ export default function AdminTeam() {
     }
   };
 
+  // Delete after a confirmation prompt.
   const handleDelete = (id) => {
     if (confirm('Remove this team member from the site?')) deleteMutation.mutate(id);
   };

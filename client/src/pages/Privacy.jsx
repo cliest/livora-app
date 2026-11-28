@@ -1,3 +1,5 @@
+// Privacy policy page (/privacy): what the website collects, why, who can see
+// it, how long it is kept, and visitors' rights.
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import Section from '../components/ui/Section.jsx';
@@ -17,8 +19,10 @@ export default function Privacy() {
         path="/privacy"
       />
 
+      {/* Page banner */}
       <PageHero image="/img/livora-reception-area.jpg" crumb="Privacy Policy" title="Privacy policy" lead={`Last updated ${LAST_UPDATED}. This explains what we collect through this website, why, and what you can do about it.`} />
 
+      {/* The policy */}
       <Section>
         <div className="max-w-[780px] mx-auto legal-content">
           <h2>Who we are</h2>

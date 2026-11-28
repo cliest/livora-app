@@ -1,3 +1,4 @@
+// Dropdown that changes a booking's or message's status from its table row.
 const STATUSES = ['PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED'];
 
 export default function StatusSelect({ value, onChange, disabled }) {

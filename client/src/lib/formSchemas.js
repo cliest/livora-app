@@ -92,10 +92,23 @@ export const adminLoginSchema = z.object({
   password: z.string().min(1, 'Please enter your password'),
 });
 
-const urlOrEmpty = z.string().trim().url('Please enter a valid URL').optional().or(z.literal(''));
+// Mirrors webUrl / imageUrl in server/src/lib/validation.js: links must be
+// http(s), images must be ours (/uploads, /img) or https.
+const urlOrEmpty = z
+  .string()
+  .trim()
+  .regex(/^https?:\/\/[^\s"'<>]+$/i, 'Please enter a link starting with https://')
+  .optional()
+  .or(z.literal(''));
+const imageUrlOrEmpty = z
+  .string()
+  .trim()
+  .regex(/^(\/(uploads|img)\/[\w-]+\.(jpe?g|png|webp|svg)|https:\/\/[^\s"'<>]+)$/i, 'Please upload an image, or use an https:// image link')
+  .optional()
+  .or(z.literal(''));
 
 export const siteSettingsSchema = z.object({
-  phoneDisplay: z.string().trim().min(1, 'Please enter a phone number to display'),
+  phoneDisplay: z.string().trim().regex(phoneRegex, 'Use digits, spaces, + ( ) and - only'),
   phoneDial: z.string().trim().regex(phoneRegex, 'Please enter a valid phone number'),
   email: z.string().trim().email('Please enter a valid email address'),
   addressLine1: z.string().trim().min(1, 'Please enter the first address line'),
@@ -110,7 +123,7 @@ export const teamMemberSchema = z.object({
   role: z.string().trim().min(1, 'Please enter a role'),
   bio: z.string().trim().min(1, 'Please enter a short bio'),
   credentials: z.string().trim().min(1, 'Please enter credentials'),
-  photoUrl: z.string().trim().optional().or(z.literal('')),
+  photoUrl: imageUrlOrEmpty,
   published: z.boolean().optional(),
 });
 
@@ -155,17 +168,17 @@ export const priceItemSchema = z.object({
 
 export const accreditationSchema = z.object({
   title: z.string().trim().min(1, 'Please enter a title, e.g. "HPCZ Registered Facility"'),
-  badgeUrl: z.string().trim().optional().or(z.literal('')),
+  badgeUrl: imageUrlOrEmpty,
   published: z.boolean().optional(),
 });
 
 export const createAdminUserSchema = z.object({
   name: z.string().trim().min(1, 'Please enter a name'),
   email: z.string().trim().email('Please enter a valid email address'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
+  password: z.string().min(10, 'Password must be at least 10 characters').max(72, 'Password must be at most 72 characters'),
 });
 
 export const updateAdminUserSchema = z.object({
   name: z.string().trim().min(1, 'Please enter a name'),
-  password: z.string().min(8, 'Password must be at least 8 characters').optional().or(z.literal('')),
+  password: z.string().min(10, 'Password must be at least 10 characters').max(72, 'Password must be at most 72 characters').optional().or(z.literal('')),
 });

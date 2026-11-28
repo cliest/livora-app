@@ -1,3 +1,4 @@
+// Dark "book your appointment" band shown near the bottom of most pages.
 import { Link } from 'react-router-dom';
 import { useSiteSettings } from '../../hooks/useSiteSettings.js';
 

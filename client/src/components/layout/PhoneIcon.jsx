@@ -1,3 +1,4 @@
+// Telephone icon used in call buttons and contact details.
 export default function PhoneIcon({ className = 'w-[18px] h-[18px]' }) {
   return (
     <svg

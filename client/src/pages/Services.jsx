@@ -1,3 +1,5 @@
+// Services page (/services): every medical and dental service, in sections
+// with a sticky in-page menu, each with a button that books that service.
 import Seo from '../components/Seo.jsx';
 import PageHero from '../components/ui/PageHero.jsx';
 import ServiceRow from '../components/ui/ServiceRow.jsx';

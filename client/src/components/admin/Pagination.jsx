@@ -1,3 +1,5 @@
+// Previous / next page controls under the dashboard's Bookings and Messages
+// tables.
 export default function Pagination({ page, pageSize, total, onPageChange }) {
   const totalPages = Math.max(Math.ceil(total / pageSize), 1);
   if (totalPages <= 1) return null;

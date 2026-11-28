@@ -15,6 +15,8 @@ import { getOrCreateSettings } from '../lib/settings.js';
 
 export const bookingsRouter = createRouter();
 
+const BOOKING_STATUSES = ['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED'];
+
 const SLOT_TAKEN_MESSAGE = 'Sorry, someone has just booked that time. Please choose another.';
 
 class SlotTakenError extends Error {}
@@ -140,6 +142,15 @@ bookingsRouter.post('/', async (req, res) => {
 // GET /api/bookings — admin only, listing for the dashboard
 bookingsRouter.get('/', requireAdmin, async (req, res) => {
   const { status, department, from, to, q, page = '1', pageSize = '25' } = req.query;
+  if (status && !BOOKING_STATUSES.includes(String(status).toUpperCase())) {
+    return res.status(422).json({ ok: false, error: 'Unknown status filter' });
+  }
+  if (department && !DEPARTMENTS.includes(department)) {
+    return res.status(422).json({ ok: false, error: 'Unknown department filter' });
+  }
+  if ((from && !isoDate.safeParse(from).success) || (to && !isoDate.safeParse(to).success)) {
+    return res.status(422).json({ ok: false, error: 'Dates must be YYYY-MM-DD' });
+  }
   const take = Math.min(Number(pageSize) || 25, 100);
   const skip = (Math.max(Number(page) || 1, 1) - 1) * take;
 
@@ -157,9 +168,9 @@ bookingsRouter.get('/', requireAdmin, async (req, res) => {
     ...(q
       ? {
           OR: [
-            { fullName: { contains: String(q), mode: 'insensitive' } },
-            { phone: { contains: String(q), mode: 'insensitive' } },
-            { email: { contains: String(q), mode: 'insensitive' } },
+            { fullName: { contains: String(q).slice(0, 100), mode: 'insensitive' } },
+            { phone: { contains: String(q).slice(0, 100), mode: 'insensitive' } },
+            { email: { contains: String(q).slice(0, 100), mode: 'insensitive' } },
           ],
         }
       : {}),
@@ -179,6 +190,9 @@ bookingsRouter.patch('/:id', requireAdmin, async (req, res) => {
   const VALID = ['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED'];
   if (status && !VALID.includes(status)) {
     return res.status(422).json({ ok: false, error: 'Invalid status' });
+  }
+  if (staffNotes !== undefined && staffNotes !== null && (typeof staffNotes !== 'string' || staffNotes.length > 4000)) {
+    return res.status(422).json({ ok: false, error: 'Notes must be text of at most 4,000 characters' });
   }
   try {
     const updated = await prisma.bookingRequest.update({

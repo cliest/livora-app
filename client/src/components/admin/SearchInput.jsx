@@ -1,3 +1,5 @@
+// Search box above the dashboard's Bookings and Messages tables (searches
+// name, phone and email on the server).
 export default function SearchInput({ value, onChange, placeholder = 'Search by name, phone or email…' }) {
   return (
     <div className="relative mb-s3 max-w-[360px]">

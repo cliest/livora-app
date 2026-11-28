@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { config } from './config.js';
 
 // Time-based one-time passwords (RFC 6238) — the 6-digit codes shown by
 // Google Authenticator, Microsoft Authenticator, Authy, etc. Implemented on
@@ -89,7 +90,7 @@ export function otpauthUri(secret, accountName) {
 // (scripts/reset-2fa.js) and set up again.
 const KEY = crypto
   .createHash('sha256')
-  .update(`livora-totp:${process.env.TOTP_ENCRYPTION_KEY || process.env.JWT_SECRET || 'dev-only-secret-change-in-.env'}`)
+  .update(`livora-totp:${config.totpKey || config.jwtSecret}`)
   .digest();
 
 export function encryptSecret(plain) {

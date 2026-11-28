@@ -1,3 +1,5 @@
+// Status filter buttons (All, Pending, Confirmed…) above the dashboard's
+// Bookings and Messages tables.
 const TABS = [
   ['', 'All'],
   ['PENDING', 'Pending'],

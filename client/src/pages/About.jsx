@@ -1,3 +1,5 @@
+// About page (/about): the clinic's story, what it promises patients, the team
+// and accreditations (both from the dashboard), facilities and a photo gallery.
 import { useQuery } from '@tanstack/react-query';
 import Seo from '../components/Seo.jsx';
 import Section from '../components/ui/Section.jsx';

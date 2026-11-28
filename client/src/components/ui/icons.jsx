@@ -37,24 +37,9 @@ export const IconBolt = (p) => (
   </svg>
 );
 
-export const IconCamera = (p) => (
-  <svg {...base} {...p}>
-    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-    <circle cx="12" cy="12" r="3" />
-  </svg>
-);
-
 export const IconTooth = (p) => (
   <svg {...base} {...p}>
     <path d="M12 3c2.5 0 3 1.5 4.5 1.5S20 3.6 20 7c0 5-1.6 14-3.5 14S15 16 12 16s-2.6 5-4.5 5S4 12 4 7c0-3.4 2-2.5 3.5-2.5S9.5 3 12 3Z" />
-  </svg>
-);
-
-export const IconRootCanal = (p) => (
-  <svg {...base} {...p}>
-    <path d="M12 2v20" />
-    <path d="M8 6h8" />
-    <path d="M9 22c0-4-2-6-2-10a5 5 0 0 1 10 0c0 4-2 6-2 10" />
   </svg>
 );
 
@@ -63,14 +48,6 @@ export const IconCrown = (p) => (
     <path d="M3 12h18" />
     <path d="M5 12V8a7 7 0 0 1 14 0v4" />
     <path d="M7 12v4a5 5 0 0 0 10 0v-4" />
-  </svg>
-);
-
-export const IconImplant = (p) => (
-  <svg {...base} {...p}>
-    <path d="M12 2v8" />
-    <path d="M8 6h8" />
-    <path d="M9 10h6l-1 12h-4L9 10Z" />
   </svg>
 );
 
