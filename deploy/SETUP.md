@@ -238,11 +238,18 @@ Then `sudo nginx -t && sudo systemctl reload nginx`.
 
 ## 10. Daily database backups (only if Postgres is self-hosted here — skip for a managed DB)
 
+As **root** (the script dumps the database as the `postgres` user, which
+only root can switch to):
+
 ```bash
 crontab -e
 # add:
 0 3 * * * /var/www/livora-app/deploy/backup-db.sh >> /var/log/livora-backup.log 2>&1
 ```
+
+Check it the next morning: `tail -n 3 /var/log/livora-backup.log` should
+say `Backed up to ... (NNK)`, and `ls -lh /var/backups/livora-db/` should
+list files well over 20 bytes (a 20-byte file is an empty dump).
 
 ## 11. Smoke test
 
