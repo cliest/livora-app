@@ -7,13 +7,13 @@ import ImageCard from '../components/ui/ImageCard.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
 import { LoadingRegion, TeamMemberSkeleton, BadgeSkeleton } from '../components/ui/Skeleton.jsx';
 import { api } from '../lib/api.js';
-import { IconStethoscope, IconPriceTag } from '../components/ui/icons.jsx';
+import { IconStethoscope, IconPriceTag, IconXray, IconClock } from '../components/ui/icons.jsx';
 
 const PROMISES = [
   { icon: IconStethoscope, title: 'We will keep your care together', body: 'Consultations, nursing, tests, a pharmacy and dentistry under one roof, with one set of records, so you are not sent from place to place.' },
   { icon: IconPriceTag, title: 'We will tell you the price first', body: 'You know what treatment costs before it starts. If anything changes, we pause and talk to you before continuing.' },
-  { image: '/img/digital-dental-xray.jpg', alt: 'A dentist reviewing digital X-ray images', title: 'We will explain what we find', body: 'Test results, X-rays and what they mean, explained in plain language before you decide anything.' },
-  { image: '/img/child-checkup-parent.jpg', alt: 'A mother with her daughter during a check-up', title: 'We will not rush you', body: 'Appointments have room for your questions. Tell us if you are nervous and we will take more time and go at your pace.' },
+  { icon: IconXray, title: 'We will explain what we find', body: 'Test results, X-rays and what they mean, explained in plain language before you decide anything.' },
+  { icon: IconClock, title: 'We will not rush you', body: 'Appointments have room for your questions. Tell us if you are nervous and we will take more time and go at your pace.' },
 ];
 
 const TECH_IMAGES = [

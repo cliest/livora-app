@@ -10,7 +10,7 @@ import PriceBlock from '../components/ui/PriceBlock.jsx';
 import Accordion from '../components/ui/Accordion.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
 import PhoneIcon from '../components/layout/PhoneIcon.jsx';
-import { IconBolt, IconLab, IconFirstAid, IconStethoscope, IconHeart, IconKid } from '../components/ui/icons.jsx';
+import { IconBolt, IconLab, IconFirstAid, IconStethoscope, IconHeart, IconKid, IconTooth } from '../components/ui/icons.jsx';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
 import { api } from '../lib/api.js';
 
@@ -33,7 +33,7 @@ const SAME_DAY = [
   { icon: IconStethoscope, title: 'Feeling unwell', body: 'Coughs, sore throats, stomach upsets and other common illnesses that are making you miserable and are not getting better.' },
   { icon: IconKid, title: 'A child who is unwell', body: 'Tell us your child’s age and what is wrong when you call, so we can see them as soon as possible.' },
   { icon: IconHeart, title: 'Blood pressure or blood sugar worries', body: 'A reading that worries you, or symptoms you think are linked to diabetes or high blood pressure. We check, explain and advise.' },
-  { image: '/img/toothache-jaw-pain.jpg', alt: 'A man holding his jaw in pain from a toothache', title: 'Toothache or a dental injury', body: 'Severe toothache, a broken or knocked-out tooth, a lost filling or facial swelling. Our dentists keep time for urgent cases.' },
+  { icon: IconTooth, title: 'Toothache or a dental injury', body: 'Severe toothache, a broken or knocked-out tooth, a lost filling or facial swelling. Our dentists keep time for urgent cases.' },
 ];
 
 const TOOTHACHE_STEPS = [

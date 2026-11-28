@@ -15,6 +15,8 @@ import {
   IconPriceTag,
   IconStethoscope,
   IconPill,
+  IconTooth,
+  IconXray,
 } from "../components/ui/icons.jsx";
 import { useSiteSettings } from "../hooks/useSiteSettings.js";
 import {
@@ -77,8 +79,7 @@ const SERVICE_CARDS = [
     linkHref: "/services#laboratory",
   },
   {
-    image: "/img/dental-cleaning-treatment.jpg",
-    alt: "A dental hygienist cleaning a patient's teeth",
+    icon: IconTooth,
     title: "Dental Care",
     body: "Full dentistry, from a routine check-up to crowns, implants and braces.",
     items: [
@@ -104,14 +105,12 @@ const CARE_CARDS = [
     body: "Collect your prescription before you leave, with a clear explanation of what it is for and how to take it.",
   },
   {
-    image: "/img/digital-dental-xray.jpg",
-    alt: "A dentist reviewing digital dental X-ray images",
+    icon: IconXray,
     title: "Digital dental X-ray",
     body: "Lower radiation than film, and the image is on screen in seconds so we can show you exactly what we are looking at.",
   },
   {
-    image: "/img/sterilised-instruments.jpg",
-    alt: "A row of sterilised instruments ready for use",
+    icon: IconShield,
     title: "Strict sterilisation",
     body: "Autoclaved instruments, sealed pouches and single-use items where required. Infection control is checked and logged.",
   },

@@ -13,6 +13,8 @@ import {
   IconPill,
   IconUsers,
   IconDocument,
+  IconTooth,
+  IconCrown,
 } from '../components/ui/icons.jsx';
 
 const JUMP_LINKS = [
@@ -27,9 +29,8 @@ const JUMP_LINKS = [
   ['#dental', 'Dental'],
 ];
 
-// The medical sections follow the clinic's own service list. They use icon
-// panels rather than photos until the clinic has photos of its medical
-// services: the existing photo library is all dentistry.
+// The medical sections follow the clinic's own service list. Every section
+// uses an icon panel rather than a photo, for a consistent look.
 const SERVICES = [
   {
     id: 'general-medical',
@@ -171,8 +172,7 @@ const SERVICES = [
       '<strong>Extractions</strong>, including wisdom teeth',
       '<strong>Children’s dentistry</strong>, from the first teeth onwards',
     ],
-    image: '/img/dental-cleaning-treatment.jpg',
-    alt: 'A dental hygienist performing a professional scaling and polishing',
+    icon: IconTooth,
     reverse: true,
     sand: true,
   },
@@ -188,8 +188,7 @@ const SERVICES = [
       '<strong>Braces and clear aligners</strong>, with our visiting orthodontic specialist',
       '<strong>Teeth whitening and veneers</strong>',
     ],
-    image: '/img/orthodontics-braces-treatment.jpg',
-    alt: "Orthodontic braces fitted to straighten a patient's teeth",
+    icon: IconCrown,
   },
 ];
 
