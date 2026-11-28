@@ -2,10 +2,10 @@ import { createRouter } from '../lib/router.js';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma.js';
 import { requireAdmin } from '../lib/auth.js';
+import { getOrCreateSettings, SETTINGS_ID } from '../lib/settings.js';
+import { openingHoursSchema } from '../lib/hours.js';
 
 export const settingsRouter = createRouter();
-
-const SETTINGS_ID = 'settings';
 
 const settingsSchema = z.object({
   phoneDisplay: z.string().trim().min(1),
@@ -16,15 +16,8 @@ const settingsSchema = z.object({
   facebookUrl: z.string().trim().url().optional().or(z.literal('')),
   instagramUrl: z.string().trim().url().optional().or(z.literal('')),
   tiktokUrl: z.string().trim().url().optional().or(z.literal('')),
+  openingHours: openingHoursSchema,
 });
-
-async function getOrCreateSettings() {
-  return prisma.siteSettings.upsert({
-    where: { id: SETTINGS_ID },
-    update: {},
-    create: { id: SETTINGS_ID },
-  });
-}
 
 // GET /api/settings — public, read by every page that shows contact details
 settingsRouter.get('/', async (req, res) => {

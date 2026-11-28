@@ -1,15 +1,17 @@
 import { useSiteSettings } from '../../hooks/useSiteSettings.js';
+import { openStatus } from '../../lib/hours.js';
 
 export default function TopBar() {
   const settings = useSiteSettings();
+  const status = openStatus(settings.openingHours);
 
   return (
     <div className="hidden lg:block bg-ink text-[13px] py-[10px]">
       <div className="container flex items-center justify-between gap-s3 flex-wrap">
         <div className="flex items-center gap-s3 flex-wrap">
-          <span className="inline-flex items-center gap-[7px] text-haze-500">
-            <span className="pulse-dot" />
-            Open 24 hours &mdash; every day
+          <span className="inline-flex items-center gap-[7px] text-haze-500" title={settings.hoursSummary}>
+            {status.open ? <span className="pulse-dot" /> : <span className="w-2 h-2 bg-haze-700 flex-none" aria-hidden="true" />}
+            {status.label}
           </span>
           <span className="hidden md:inline-flex items-center gap-[7px] text-haze-500">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-[14px] h-[14px] text-cyan" aria-hidden="true">

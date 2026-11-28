@@ -14,8 +14,8 @@ export default function ThankYou() {
   return (
     <>
       <Seo
-        title="Thank You | Livora Dental Clinic"
-        description="Thank you for contacting Livora Dental Clinic. We will call you back to confirm your appointment."
+        title="Thank You | Livora"
+        description="Thank you for contacting Livora. We will call you back to confirm your appointment."
         path="/thank-you"
         noindex
       />
@@ -30,8 +30,8 @@ export default function ThankYou() {
             we have your request
           </h1>
           <p className="lead text-muted mt-s3">
-            A member of the Livora team will call you back to confirm your appointment. During the day that is
-            usually within the hour; overnight it may be a little longer, unless you flagged an emergency.
+            A member of the Livora team will call you back to confirm your appointment. During opening hours that is
+            usually within the hour. If you sent this while we are closed, we will call you when we open.
           </p>
           {waMessage && (
             <div className="mt-s4">
@@ -62,9 +62,9 @@ export default function ThankYou() {
         </div>
         <div className="grid md:grid-cols-3 gap-s3">
           {[
-            [IconPhone, 'In pain now?', `Do not wait for the callback. Call us on ${settings.phoneDisplay} and come straight in, we are open.`],
+            [IconPhone, 'Need to be seen today?', `Do not wait for the callback. Call us on ${settings.phoneDisplay} during opening hours. For anything life-threatening, go straight to a hospital.`],
             [IconIdCard, 'Bring with you', 'Your NRC and a list of any medication you take.'],
-            [IconClock, 'Need to change it?', 'Call or WhatsApp us any time and we will move your appointment, no charge, no fuss.'],
+            [IconClock, 'Need to change it?', 'Call or WhatsApp us and we will move your appointment, no charge, no fuss.'],
           ].map(([Icon, title, body]) => (
             <div key={title} className="bg-white border border-line rounded-[18px] p-s4">
               <span className="inline-flex items-center justify-center w-[58px] h-[58px] rounded-2xl bg-sand-deep text-cyan-700 mb-s3">

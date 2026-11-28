@@ -7,8 +7,9 @@ import Seo from '../components/Seo.jsx';
 import Section from '../components/ui/Section.jsx';
 import PhoneIcon from '../components/layout/PhoneIcon.jsx';
 import SlotPicker from '../components/ui/SlotPicker.jsx';
+import HoursTable from '../components/ui/HoursTable.jsx';
 import { TextField, SelectField, TextAreaField, ConsentCheckbox } from '../components/ui/FormField.jsx';
-import { bookingFormSchema, SERVICE_OPTIONS } from '../lib/formSchemas.js';
+import { bookingFormSchema, SERVICE_GROUPS } from '../lib/formSchemas.js';
 import { api, ApiError, inlineErrorMessage } from '../lib/api.js';
 import { reportServiceError } from '../lib/serviceErrors.js';
 import { IconClock } from '../components/ui/icons.jsx';
@@ -101,8 +102,8 @@ export default function Book() {
   return (
     <>
       <Seo
-        title="Book a Dental Appointment in Livingstone | Livora Dental Clinic"
-        description="Book your dental appointment at Livora Dental Clinic in Livingstone. Open 24/7."
+        title="Book an Appointment in Livingstone | Livora"
+        description="Book a medical or dental appointment at Livora in Livingstone: consultations, tests, nursing care, maternal and child health and dentistry."
         path="/book"
       />
 
@@ -110,7 +111,7 @@ export default function Book() {
       <section className="relative bg-ink text-white overflow-hidden isolate">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-[.38]"
-          style={{ backgroundImage: "url('/img/livora-dental-suite.jpg')" }}
+          style={{ backgroundImage: "url('/img/patient-smiling-portrait.jpg')" }}
         />
         <div
           className="absolute inset-0 z-[1]"
@@ -128,12 +129,12 @@ export default function Book() {
             </ul>
             <h1 className="text-white mb-s3">Book your appointment</h1>
             <p className="text-haze-400 text-[1.2rem]">
-              Fill this in and we will call you back to confirm, usually within the hour, and immediately if it is
-              urgent. If you would rather just talk to someone, call{' '}
+              Fill this in and we will call you back to confirm, usually within the hour during opening hours, and
+              straight away if it is urgent. If you would rather just talk to someone, call{' '}
               <a href={settings.telHref} className="text-white underline">
                 {settings.phoneDisplay}
-              </a>{' '}
-              at any hour.
+              </a>
+              .
             </p>
           </div>
         </div>
@@ -157,7 +158,7 @@ export default function Book() {
                 <TextField label="Email address" name="email" register={register} error={errors.email} type="email" placeholder="you@example.com" />
                 <SelectField label="Have you been to Livora before?" name="patientType" register={register} error={errors.patientType} options={PATIENT_OPTIONS} />
 
-                <SelectField label="What do you need?" name="service" register={register} error={errors.service} options={SERVICE_OPTIONS} required full />
+                <SelectField label="What do you need?" name="service" register={register} error={errors.service} groups={SERVICE_GROUPS} required full />
 
                 <TextField label="Preferred date" name="preferredDate" register={register} error={errors.preferredDate} required type="date" min={today} />
 
@@ -167,6 +168,7 @@ export default function Book() {
                   error={errors.slotHour}
                   date={date}
                   slots={slots}
+                  closed={availability?.closed}
                   loading={slotsLoading}
                   allowTaken={isEmergency}
                 />
@@ -176,11 +178,11 @@ export default function Book() {
                   name="message"
                   register={register}
                   error={errors.message}
-                  placeholder="Tell us about your symptoms, any medication you take, or anything that makes dental visits difficult for you. Nervous patients — say so here and we will give you a longer appointment."
+                  placeholder="Tell us about your symptoms, any medication you take, or anything that makes appointments difficult for you. Nervous patients: say so here and we will give you more time."
                 />
 
                 <ConsentCheckbox name="consentGiven" register={register} error={errors.consentGiven}>
-                  I agree that Livora Dental Clinic may contact me by phone, SMS or WhatsApp about this appointment
+                  I agree that Livora may contact me by phone, SMS or WhatsApp about this appointment
                   request, per the <Link to="/privacy" className="underline">privacy policy</Link>.{' '}
                   <span className="text-coral-600">*</span>
                 </ConsentCheckbox>
@@ -196,11 +198,11 @@ export default function Book() {
                     {submitting ? 'Sending…' : 'Request Appointment'}
                   </button>
                   <p className="text-[0.85rem] text-muted mt-s2">
-                    In severe pain? Do not wait for a callback — call{' '}
+                    Need to be seen today? Do not wait for a callback: call{' '}
                     <a href={settings.telHref} className="underline">
                       {settings.phoneDisplay}
-                    </a>{' '}
-                    and come straight in.
+                    </a>
+                    . For anything life-threatening, go straight to the nearest hospital.
                   </p>
                 </div>
               </form>
@@ -214,7 +216,7 @@ export default function Book() {
                 <PhoneIcon className="w-[27px] h-[27px]" />
               </span>
               <h3 className="text-white">Would rather just call?</h3>
-              <p className="text-haze-600">Someone answers this number at every hour of the day and night. No menus, no call-back queue.</p>
+              <p className="text-haze-600">A real person answers during opening hours. No menus, no call-back queue.</p>
               <div className="flex flex-col gap-s2 mt-s3">
                 <a href={settings.telHref} className="btn btn--primary btn--block">
                   {settings.phoneDisplay}
@@ -229,7 +231,7 @@ export default function Book() {
               <h3>What happens next</h3>
               <div className="flex flex-col gap-s3 mt-s3">
                 {[
-                  ['We call you back', 'Within the hour during the day, and straight away if you have flagged an emergency.'],
+                  ['We call you back', 'Usually within the hour during opening hours, and straight away if you have said it is urgent.'],
                   ['We confirm your slot', 'We agree a time that actually works for you and send a confirmation by SMS or WhatsApp.'],
                   ['You come in', 'Bring your NRC. Arrive ten minutes early for a first visit.'],
                 ].map(([t, b], i) => (
@@ -251,17 +253,8 @@ export default function Book() {
                 <IconClock className="w-[22px] h-[22px] text-cyan" />
                 Opening hours
               </h3>
-              <p className="mb-s3">We are open continuously, there is no closing time to work around.</p>
-              <table className="w-full">
-                <tbody>
-                  {['Monday – Friday', 'Saturday', 'Sunday', 'Public holidays'].map((d) => (
-                    <tr key={d} className="border-b border-line last:border-0">
-                      <th className="py-[13px] text-left font-semibold text-ink">{d}</th>
-                      <td className="py-[13px] text-right font-bold text-cyan-700">Open 24 hours</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <p className="mb-s3">Online bookings are offered in these hours, in one-hour slots.</p>
+              <HoursTable />
             </div>
           </div>
         </div>

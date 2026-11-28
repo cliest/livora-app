@@ -10,9 +10,11 @@ import PhoneIcon from "../components/layout/PhoneIcon.jsx";
 import {
   IconClock,
   IconShield,
-  IconXray,
+  IconLab,
   IconBolt,
   IconPriceTag,
+  IconStethoscope,
+  IconPill,
 } from "../components/ui/icons.jsx";
 import { useSiteSettings } from "../hooks/useSiteSettings.js";
 import {
@@ -23,126 +25,118 @@ import {
 import { api } from "../lib/api.js";
 
 const PROOF = [
-  ["24/7", "Always open"],
+  ["Mon–Sat", "Open six days a week"],
+  ["Medical", "& dental, one clinic"],
+  ["On site", "Lab tests & pharmacy"],
   ["4", "Ways to pay"],
-  ["15+", "Treatments offered"],
-  ["Same day", "Emergency slots"],
 ];
 
 const WHY = [
   {
     n: "01",
-    title: "Closed when you need them most",
-    body: "Toothache does not keep office hours. Livora is staffed <strong>24 hours a day, 7 days a week</strong> — Christmas Day included. You call, someone answers, and you are seen.",
+    title: "Being sent from place to place",
+    body: "A consultation, a test, your prescription and your dentist, <strong>all under one roof</strong>. No being sent across town between appointments, and no starting your story over with someone new.",
   },
   {
     n: "02",
-    title: "Referring you somewhere else",
-    body: "Cleaning, root canals, implants, braces, surgery, kids' dentistry — all under one roof. No being sent across town mid-treatment, no starting your story over with a new dentist.",
+    title: "Not being told what is going on",
+    body: "We explain what we find, what we recommend and why, in plain language, and we make time for your questions before you leave.",
   },
   {
     n: "03",
     title: "A bill you did not expect",
-    body: "You get a written quote before any treatment starts. If the plan changes, we stop and talk to you first. Pay by cash, card or mobile money, and payment plans are available.",
+    body: "You are told the price before any treatment starts. If the plan changes, we stop and talk to you first. Pay by cash, card or mobile money, and payment plans are available for larger treatments.",
   },
 ];
 
 const SERVICE_CARDS = [
   {
-    image: "/img/tooth-decay-examination.jpg",
-    alt: "A bright, healthy smile being checked with a dental mirror",
-    title: "Everyday Care",
-    body: "The routine appointments that stop small problems becoming expensive ones.",
+    icon: IconStethoscope,
+    title: "Medical Care",
+    body: "Consultations and follow-ups for everyday illness, and ongoing care for the whole family.",
     items: [
-      "Check-ups &amp; examinations",
-      "Scaling &amp; polishing",
-      "Fillings",
-      "Children's dentistry",
+      "General medical consultations",
+      "Antenatal, postnatal &amp; child health",
+      "Diabetes &amp; blood pressure care",
+      "Medicals &amp; health screening",
     ],
-    linkText: "Everyday care",
-    linkHref: "/services#general",
+    linkText: "Medical services",
+    linkHref: "/services#general-medical",
+  },
+  {
+    icon: IconLab,
+    title: "Tests, Nursing & Pharmacy",
+    body: "The tests, clinical care and medicines that go with your consultation, done here.",
+    items: [
+      "Malaria, glucose, urine &amp; Hb tests",
+      "Wound dressing &amp; minor injuries",
+      "Injections &amp; blood pressure checks",
+      "Prescription dispensing",
+    ],
+    linkText: "Tests & nursing",
+    linkHref: "/services#laboratory",
   },
   {
     image: "/img/dental-cleaning-treatment.jpg",
-    alt: "A dentist repairing a damaged tooth during restorative treatment",
-    title: "Repair & Restore",
-    body: "When a tooth is damaged, infected or missing, these are the treatments that fix it.",
+    alt: "A dental hygienist cleaning a patient's teeth",
+    title: "Dental Care",
+    body: "Full dentistry, from a routine check-up to crowns, implants and braces.",
     items: [
-      "Root canal treatment",
-      "Crowns &amp; bridges",
-      "Dental implants",
-      "Extractions",
+      "Check-ups, cleaning &amp; fillings",
+      "Root canals &amp; extractions",
+      "Crowns, implants &amp; dentures",
+      "Braces, whitening &amp; children's dentistry",
     ],
-    linkText: "Repair & restore",
-    linkHref: "/services#restorative",
-  },
-  {
-    image: "/img/patient-smiling-portrait.jpg",
-    alt: "A patient smiling confidently after cosmetic dental treatment",
-    title: "Straighten & Whiten",
-    body: "Cosmetic and orthodontic work, always built on a healthy mouth first.",
-    items: [
-      "Braces &amp; clear aligners",
-      "Teeth whitening",
-      "Porcelain veneers",
-      "Smile makeovers",
-    ],
-    linkText: "Straighten & whiten",
-    linkHref: "/services#cosmetic",
+    linkText: "Dental services",
+    linkHref: "/services#dental",
   },
 ];
 
-const TECH_CARDS = [
+const CARE_CARDS = [
+  {
+    icon: IconLab,
+    title: "Tests on site",
+    body: "Malaria, blood glucose, urine, pregnancy and haemoglobin tests are done here, so results can often be discussed in the same visit.",
+  },
+  {
+    icon: IconPill,
+    title: "Pharmacy on site",
+    body: "Collect your prescription before you leave, with a clear explanation of what it is for and how to take it.",
+  },
   {
     image: "/img/digital-dental-xray.jpg",
-    alt: "Dentist reviewing digital dental X-ray images",
-    title: "Digital X-ray",
-    body: "Up to 80% less radiation than film, and the image is on screen in seconds so we can show you exactly what we are looking at.",
-  },
-  {
-    image: "/img/dentist-screen-explain.jpg",
-    alt: "A dentist showing a patient their scan on a treatment room screen",
-    title: "Intraoral Camera",
-    body: "A pen-sized camera puts your own teeth on the monitor. You see the problem yourself instead of taking our word for it.",
-  },
-  {
-    image: "/img/dental-checkup-patient.jpg",
-    alt: "A dental team carrying out gentle, carefully anaesthetised treatment",
-    title: "Painless Anaesthetic",
-    body: "Topical gel before the injection and a slow delivery technique, so the part everybody dreads is barely noticeable.",
+    alt: "A dentist reviewing digital dental X-ray images",
+    title: "Digital dental X-ray",
+    body: "Lower radiation than film, and the image is on screen in seconds so we can show you exactly what we are looking at.",
   },
   {
     image: "/img/sterilised-instruments.jpg",
-    alt: "A row of sterilised dental instruments ready for use",
-    title: "Hospital-Grade Sterilisation",
-    body: "Autoclaved instruments, sealed pouches and single-use items. Infection control is checked and logged on every shift.",
+    alt: "A row of sterilised instruments ready for use",
+    title: "Strict sterilisation",
+    body: "Autoclaved instruments, sealed pouches and single-use items where required. Infection control is checked and logged.",
   },
 ];
 
 const FAQS = [
   {
-    q: "Are you really open 24 hours?",
-    a: "Yes. Livora is staffed around the clock, seven days a week, including public holidays. There is always a qualified dentist on duty. For non-urgent treatment we will usually book you into a scheduled slot, but if you are in pain you will be seen straight away.",
+    q: "Do I need an appointment?",
+    a: "Booking online or by phone means we can give you a time and keep your wait short. If you need to be seen the same day, call us and we will tell you the earliest time we can see you.",
   },
   {
     q: "How can I pay?",
-    a: "We take cash, Visa and Mastercard, and Airtel Money or MTN Mobile Money. Larger treatments can be split into instalments agreed before we begin, and you will always have a written quote first.",
+    a: "We take cash, Visa and Mastercard, and Airtel Money or MTN Mobile Money. Larger treatments can be split into instalments agreed before we begin, and you are always told the price first.",
   },
   {
     q: "Do you still accept NHIMA?",
-    a: "No. Livora no longer accepts NHIMA, including for emergency visits. You are still welcome as a patient: you can pay by cash, card or mobile money, and larger treatments can be split into instalments. You will always get a written quote before any treatment starts.",
+    a: "No. Livora no longer accepts NHIMA. You are still welcome as a patient: you can pay by cash, card or mobile money, and you are always told the price before any treatment starts.",
   },
   {
-    q: "I am terrified of the dentist. Can you help?",
-    a: "This is more common than you think, and it is never something we rush. Tell us when you book and we will give you a longer appointment, walk you through every step before it happens, and agree a hand signal so you can stop us at any moment.",
+    q: "Do you still offer dental care?",
+    a: "Yes. Dentistry has always been part of Livora, and it still is: check-ups, cleaning, fillings, root canals, crowns, implants, dentures, braces and children's dentistry.",
   },
   {
-    q: "How often should I have a check-up?",
-    a: "For most adults, every six months. If you smoke, have gum disease, wear braces or have a history of decay, we may suggest every three to four months. Children should be seen from the time their first teeth come through.",
-  },
-  {
-    q: "What should I do about a toothache tonight?",
-    a: 'Rinse with warm salt water, take the painkiller you would normally use, and hold a cold compress against your cheek. Do not put aspirin directly on the gum — it burns the tissue. Then call us. See our <a href="/emergency" class="underline">emergency dental page</a> for more.',
+    q: "I get nervous about seeing a doctor or dentist. Can you help?",
+    a: "This is more common than you think, and it is never something we rush. Tell us when you book and we will give you more time, explain every step before it happens, and stop whenever you need us to.",
   },
 ];
 
@@ -156,6 +150,14 @@ export default function Home() {
     queryKey: ["prices"],
     queryFn: async () => (await api.getPrices()).categories,
   });
+  // Built from the live settings, so it stays right when staff change the hours.
+  const hoursFaq = {
+    q: "What are your opening hours?",
+    a: [
+      ...settings.hoursRows.map((r) => `${r.days}: ${r.hours}`),
+      "Public holidays: Closed",
+    ].join("<br>"),
+  };
   const popularPrices = priceCategories.flatMap((c) =>
     c.items.filter((i) => i.isPopular),
   );
@@ -163,8 +165,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Dentist in Livingstone | 24/7 Emergency Dental Care | Livora Dental Clinic"
-        description="Livora is a professional dental clinic in Livingstone, Zambia, open 24 hours a day. Check-ups, cleaning, fillings, implants, braces and emergency toothache care."
+        title="Livora | Medical & Dental Clinic in Livingstone, Zambia"
+        description="Livora is a medical and dental clinic in Livingstone, Zambia: general consultations, nursing care, laboratory tests, maternal and child health, a pharmacy and full dentistry, under one roof."
         path="/"
       />
 
@@ -174,7 +176,7 @@ export default function Home() {
           className="absolute inset-0 bg-cover bg-[72%_center] animate-kenburns"
           style={{ backgroundImage: "url('/img/hero-confident-smile.jpg')" }}
           role="img"
-          aria-label="A woman smiling confidently after dental treatment at Livora Dental Clinic"
+          aria-label="A smiling patient at Livora"
         />
         <div
           className="absolute inset-0 z-[1]"
@@ -185,20 +187,15 @@ export default function Home() {
         />
         <div className="container relative z-[2]">
           <div className="max-w-[660px] pt-[148px] pb-[156px] max-[1024px]:pt-[104px] max-[1024px]:pb-[112px] max-[767px]:pt-[76px] max-[767px]:pb-[84px]">
-            {/* <span className="inline-flex items-center gap-[10px] bg-white/10 border border-white/20 pl-[14px] pr-[18px] py-[9px] rounded-none text-[0.8rem] font-bold uppercase tracking-[0.06em] text-white mb-s3">
-              <span className="pulse-dot" />
-              Open 24 hours &mdash; walk in any time
-            </span> */}
             <h1 className="text-white mb-s3">
-              The dentist Livingstone
+              Your doctor, nurse
               <br />
-              can call at <span className="text-cyan">3am.</span>
+              and dentist, <span className="text-cyan">in one place.</span>
             </h1>
             <p className="text-haze-200 text-[1.2rem] max-w-[540px]">
-              Livora is a professional dental clinic built around one idea:
-              nobody should sit through the night with a toothache. Full
-              general, cosmetic and emergency dental care, every day of the
-              year.
+              Livora is a medical and dental clinic in Livingstone. Consultations,
+              nursing care, laboratory tests, a pharmacy and full dentistry, all
+              under one roof, for the whole family.
             </p>
             <div className="flex flex-wrap gap-s2 mt-s4">
               <Link to="/book" className="btn btn--primary btn--lg">
@@ -231,10 +228,10 @@ export default function Home() {
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-s3">
             {[
-              [IconClock, "Open 24 hours", "Including weekends & holidays"],
+              [IconClock, "Opening hours", settings.hoursSummary],
               [IconShield, "Easy payment", "Cash, card & mobile money"],
-              [IconXray, "Digital X-ray", "Lower dose, instant results"],
-              [IconBolt, "Prices up front", "Quoted before we begin"],
+              [IconLab, "Tests on site", "Malaria, glucose, Hb & more"],
+              [IconBolt, "Prices up front", "Told before we begin"],
             ].map(([Icon, t, s]) => (
               <div key={t} className="flex items-center gap-[14px]">
                 <Icon className="w-[26px] h-[26px] text-cyan flex-none" />
@@ -255,7 +252,7 @@ export default function Home() {
         <SectionHead
           eyebrow="Why patients choose Livora"
           title="Three things every other clinic<br>asks you to <span class='underline-brush'>put up with.</span>"
-          lead="We built Livora by looking at what frustrates people about going to the dentist in Zambia, and removing it."
+          lead="We built Livora by looking at what frustrates people about going to the clinic in Zambia, and removing it."
         />
         <div className="grid md:grid-cols-3 gap-s4">
           {WHY.map((w) => (
@@ -277,8 +274,8 @@ export default function Home() {
       <Section bg="sand">
         <SectionHead
           eyebrow="What we do"
-          title="Complete dental care,<br>all in one place"
-          lead="From a routine clean to a full smile rebuild, delivered by dentists who do this every day."
+          title="Medical and dental care,<br>all in one place"
+          lead="From a consultation and a malaria test to a dental check-up, with the same team and the same records."
         />
         <div className="grid md:grid-cols-3 gap-s3">
           {SERVICE_CARDS.map((c) => (
@@ -287,7 +284,7 @@ export default function Home() {
         </div>
         <div className="text-center mt-s5">
           <Link to="/services" className="btn btn--ink btn--lg">
-            See all 15+ treatments &amp; prices
+            See all our services
           </Link>
         </div>
       </Section>
@@ -302,16 +299,17 @@ export default function Home() {
         >
           <div className="flex flex-wrap items-center gap-s4">
             <div className="flex-1 min-w-[280px]">
-              <span className="eyebrow text-white">Dental emergency</span>
+              <span className="eyebrow text-white">Urgent care</span>
               <h2 className="text-white mb-s3">
-                In pain right now?
+                Unwell or hurt?
                 <br />
-                Do not wait until morning.
+                We can often see you today.
               </h2>
               <p className="text-white/[.93] text-[1.16rem] leading-[1.75]">
-                Severe toothache, a knocked-out tooth, a broken filling, facial
-                swelling or bleeding that will not stop. Call us and we will see
-                you today. There is always a dentist on duty at Livora.
+                A fever that may be malaria, a wound that needs dressing, a
+                minor injury or a painful tooth. Call us during opening hours.
+                For anything life-threatening, go straight to the nearest
+                hospital.
               </p>
             </div>
             <div className="flex-1 min-w-[260px]">
@@ -321,7 +319,7 @@ export default function Home() {
                   Call {settings.phoneDisplay}
                 </a>
                 <Link to="/emergency" className="btn btn--ghost-light btn--lg">
-                  What counts as an emergency?
+                  About urgent care
                 </Link>
               </div>
             </div>
@@ -336,16 +334,16 @@ export default function Home() {
             <div className="relative">
               <div className="absolute -inset-x-[22px] -bottom-[22px] w-[58%] h-[58%] rounded-[28px] bg-sand-deep -z-10 max-[1024px]:hidden" />
               <img
-                src="/img/dentist-at-work.jpg"
-                alt="A Livora dentist carrying out a check-up on a patient in the treatment room"
+                src="/img/hero-confident-smile.jpg"
+                alt="A smiling patient at Livora"
                 className="rounded-[28px] w-full"
               />
               <div className="absolute right-0 -bottom-[22px] max-[1024px]:static max-[1024px]:mt-s3 bg-white rounded-[18px] shadow-lg px-s4 py-s3 max-w-[220px]">
                 <strong className="block text-[2rem] font-extrabold text-cyan leading-[1.1]">
-                  24/7
+                  One team
                 </strong>
                 <span className="text-[0.85rem] font-semibold text-muted">
-                  A dentist on duty, every hour of every day
+                  Medical and dental care, one set of records
                 </span>
               </div>
             </div>
@@ -356,18 +354,16 @@ export default function Home() {
               A clinic that treats you like a person, not an appointment slot
             </h2>
             <p className="lead text-muted">
-              Livora Dental Clinic exists because too many people in Zambia put
-              off dental treatment until it becomes an emergency. Our answer was
-              simple: stay open, explain everything, and quote the price before
-              we pick up an instrument.
+              Livora began as a dental clinic and grew into a clinic for your
+              whole family's health. What has not changed is how we work: we
+              explain everything, we take our time with you, and you know the
+              price before we start.
             </p>
             <ul className="checklist">
               <li>
-                Qualified, registered dentists and hygienists on every shift
+                Medical consultations, nursing, tests and a pharmacy on site
               </li>
-              <li>
-                Modern equipment including digital X-ray and intraoral scanning
-              </li>
+              <li>Full dentistry, with digital dental X-ray</li>
               <li>
                 Strict sterilisation and single-use instruments where required
               </li>
@@ -389,13 +385,13 @@ export default function Home() {
       {/* ============ TECHNOLOGY ============ */}
       <Section bg="ink">
         <SectionHead
-          eyebrow="Our technology"
-          title="Better equipment means<br>less time in the chair"
-          lead="The tools we invested in are the ones that make treatment faster, more accurate and more comfortable for you."
+          eyebrow="How we look after you"
+          title="Less waiting around,<br>more care in one visit"
+          lead="What we have in place so you can be examined, tested, treated and given your medicine without being sent elsewhere."
           light
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-s3">
-          {TECH_CARDS.map((c) => (
+          {CARE_CARDS.map((c) => (
             <ImageCard key={c.title} {...c} dark />
           ))}
         </div>
@@ -463,10 +459,9 @@ export default function Home() {
               before we start
             </h2>
             <p className="lead text-muted">
-              No estimates that quietly double. Every treatment plan is written
-              down and priced in Kwacha before you agree to anything. We accept
-              cash, card and mobile money, and larger treatments can be split
-              into instalments.
+              No estimates that quietly double. You are told the price in Kwacha
+              before you agree to anything. We accept cash, card and mobile
+              money, and larger treatments can be split into instalments.
             </p>
             <div className="flex flex-wrap gap-s2 mt-s4">
               <Link to="/pricing" className="btn btn--primary">
@@ -481,7 +476,7 @@ export default function Home() {
             <div className="bg-white border border-line rounded-[18px] p-s4">
               <h3 className="flex items-center gap-3 mb-s3">
                 <IconPriceTag className="w-[22px] h-[22px] text-cyan flex-none" />
-                Popular treatments
+                Popular services
               </h3>
               {pricesLoading && (
                 <LoadingRegion label="Loading prices">
@@ -503,8 +498,8 @@ export default function Home() {
                 </div>
               ))}
               <p className="text-[0.85rem] text-muted mt-s3">
-                Prices shown in Zambian Kwacha. Your exact quote depends on your
-                examination — we confirm it in writing before treatment begins.
+                Prices shown in Zambian Kwacha. Your exact price depends on your
+                examination, and we confirm it before treatment begins.
               </p>
             </div>
           </div>
@@ -522,14 +517,14 @@ export default function Home() {
               <a href={settings.telHref} className="underline">
                 {settings.phoneDisplay}
               </a>{" "}
-              — someone is always there.
+              during opening hours ({settings.hoursSummary}).
             </p>
             <Link to="/contact" className="btn btn--primary mt-s4">
               Ask us a question
             </Link>
           </div>
           <div className="flex-[1.6] min-w-[320px]">
-            <Accordion items={FAQS} />
+            <Accordion items={[hoursFaq, ...FAQS]} />
           </div>
         </div>
       </Section>
@@ -545,8 +540,9 @@ export default function Home() {
               at Livora today
             </h2>
             <p className="lead mt-s3 text-haze-500">
-              Tell us when suits you and what you need. We will confirm by phone
-              within the hour — or immediately, if it is urgent.
+              Tell us what you need and when suits you. During opening hours we
+              usually call back to confirm within the hour, and straight away if
+              it is urgent.
             </p>
           </div>
           <div className="flex-1 min-w-[260px]">

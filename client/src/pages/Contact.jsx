@@ -11,6 +11,7 @@ import { api, ApiError, inlineErrorMessage } from '../lib/api.js';
 import { reportServiceError } from '../lib/serviceErrors.js';
 import { IconPhone, IconClock, IconMapPin, IconMail, IconWhatsapp } from '../components/ui/icons.jsx';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
+import HoursTable from '../components/ui/HoursTable.jsx';
 
 export default function Contact() {
   const navigate = useNavigate();
@@ -46,8 +47,8 @@ export default function Contact() {
   return (
     <>
       <Seo
-        title="Contact Livora Dental Clinic | Livingstone | +260 76 073 7805"
-        description="Contact Livora Dental Clinic in Livingstone, Zambia. Open 24 hours a day, every day. Call +260 76 073 7805, WhatsApp us or email info@livoradentalclinic.com."
+        title={`Contact Livora | Livingstone | ${settings.phoneDisplay}`}
+        description={`Contact Livora, a medical and dental clinic in Livingstone, Zambia. Open ${settings.hoursSummary}. Call ${settings.phoneDisplay}, WhatsApp us or email ${settings.email}.`}
         path="/contact"
       />
 
@@ -55,15 +56,15 @@ export default function Contact() {
         image="/img/livora-reception-area.jpg"
         crumb="Contact"
         title="Get in touch"
-        lead="Call, message or walk in — at any hour of any day. Livora does not close."
+        lead={`Call, message or come in during opening hours: ${settings.hoursSummary}.`}
       />
 
       {/* Three contact methods */}
       <Section>
         <div className="grid md:grid-cols-3 gap-s3">
           {[
-            [IconPhone, 'Call us', 'Answered 24 hours a day, every day. This is the fastest way to reach us.', settings.phoneDisplay, settings.telHref],
-            [IconWhatsapp, 'WhatsApp', 'Send a photo of the problem and a quick description. Useful for non-urgent questions.', `wa.me/${settings.phoneDial.replace(/[^\d]/g, '')}`, settings.waHref],
+            [IconPhone, 'Call us', 'Answered during opening hours. This is the fastest way to reach us.', settings.phoneDisplay, settings.telHref],
+            [IconWhatsapp, 'WhatsApp', 'A quick message for non-urgent questions, any time. We reply during opening hours.', `wa.me/${settings.phoneDial.replace(/[^\d]/g, '')}`, settings.waHref],
             [IconMail, 'Email', 'For enquiries, records requests, invoices and anything that is not urgent.', settings.email, `mailto:${settings.email}`],
           ].map(([Icon, title, body, value, href]) => (
             <div key={title} className="bg-white border border-line rounded-[18px] p-s4 hover:shadow-card hover:-translate-y-1 transition-all">
@@ -101,7 +102,7 @@ export default function Contact() {
                 <TextAreaField label="Your message" name="message" register={register} error={errors.message} required />
 
                 <ConsentCheckbox name="consentGiven" register={register} error={errors.consentGiven}>
-                  I agree that Livora Dental Clinic may use these details to reply to my message, per the{' '}
+                  I agree that Livora may use these details to reply to my message, per the{' '}
                   <Link to="/privacy" className="underline">privacy policy</Link>. <span className="text-coral-600">*</span>
                 </ConsentCheckbox>
 
@@ -126,17 +127,10 @@ export default function Contact() {
                 <IconClock className="w-[27px] h-[27px]" />
               </span>
               <h3>Opening hours</h3>
-              <p className="text-muted">Livora is open continuously, all year. There is always a qualified dentist on duty, not an answering service.</p>
-              <table className="w-full mt-s3">
-                <tbody>
-                  {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Public holidays'].map((d) => (
-                    <tr key={d} className="border-b border-line last:border-0">
-                      <th className="py-[13px] text-left font-semibold text-ink">{d}</th>
-                      <td className="py-[13px] text-right font-bold text-cyan-700">24 hours</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <p className="text-muted mb-s3">
+                For anything life-threatening, go to the nearest hospital emergency department.
+              </p>
+              <HoursTable />
             </div>
 
             <div className="bg-white border border-line rounded-[18px] p-s4 mt-s4">
@@ -150,8 +144,8 @@ export default function Contact() {
                 {settings.addressLine2}
               </p>
               <p className="text-muted mt-s3">
-                Parking is available on site. If you are coming in with a dental emergency, come straight to
-                reception and say so — you will not be asked to wait in the general queue.
+                Parking is available on site. If you need urgent care, tell reception when you arrive so we can see
+                you as soon as possible.
               </p>
             </div>
           </div>

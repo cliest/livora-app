@@ -3,13 +3,13 @@ import PhoneIcon from './PhoneIcon.jsx';
 import { useSiteSettings } from '../../hooks/useSiteSettings.js';
 
 const TREATMENTS = [
-  { label: 'Check-ups & Cleaning', to: '/services#general' },
-  { label: 'Fillings & Root Canals', to: '/services#restorative' },
-  { label: 'Crowns & Bridges', to: '/services#restorative' },
-  { label: 'Dental Implants', to: '/services#implants' },
-  { label: 'Braces & Aligners', to: '/services#orthodontics' },
-  { label: 'Whitening & Veneers', to: '/services#cosmetic' },
-  { label: "Children's Dentistry", to: '/services#children' },
+  { label: 'General Medical Care', to: '/services#general-medical' },
+  { label: 'Nursing & Clinical Care', to: '/services#nursing' },
+  { label: 'Laboratory Tests', to: '/services#laboratory' },
+  { label: 'Mother & Child Health', to: '/services#maternal-child' },
+  { label: 'Screening & Medicals', to: '/services#preventive' },
+  { label: 'Pharmacy', to: '/services#pharmacy' },
+  { label: 'Dental Care', to: '/services#dental' },
 ];
 
 const CLINIC_LINKS = [
@@ -17,7 +17,7 @@ const CLINIC_LINKS = [
   { label: 'Our Team', to: '/about#team' },
   { label: 'Technology', to: '/about#technology' },
   { label: 'Prices & payment', to: '/pricing' },
-  { label: '24/7 Emergency', to: '/emergency' },
+  { label: 'Urgent Care', to: '/emergency' },
   { label: 'Book Appointment', to: '/book' },
   { label: 'Contact Us', to: '/contact' },
 ];
@@ -48,14 +48,14 @@ export default function Footer() {
           <div className="w-full lg:basis-[34%] lg:flex-1">
             <img
               src="/logo/livora-logo-stacked.svg"
-              alt="Livora Dental Clinic"
+              alt="Livora"
               width={130}
               height={124}
               className="h-11 w-auto mb-s3"
             />
             <p className="text-[15px] leading-[1.7]">
-              Professional dental care in Livingstone, Zambia, open every hour of every day. General, cosmetic,
-              orthodontic and emergency dentistry under one roof.
+              A general medical and dental clinic in Livingstone, Zambia. Consultations, nursing care,
+              laboratory tests, a pharmacy and dentistry, all under one roof.
             </p>
             <div className="flex gap-[10px] mt-s3">
               {socials.map((s) =>
@@ -87,7 +87,7 @@ export default function Footer() {
 
           {/* Treatments — 20% */}
           <div className="w-1/2 sm:w-auto lg:basis-[20%] lg:flex-1">
-            <h4 className="text-[13px] font-bold uppercase tracking-[1.8px] text-white mb-s3">Treatments</h4>
+            <h4 className="text-[13px] font-bold uppercase tracking-[1.8px] text-white mb-s3">Services</h4>
             <ul className="space-y-[11px]">
               {TREATMENTS.map((t) => (
                 <li key={t.label}>
@@ -148,20 +148,23 @@ export default function Footer() {
                 <path d="M12 6v6l4 2" />
               </svg>
               <span className="text-[15px]">
-                <strong className="text-white">Open 24 hours</strong>
-                <br />
-                Monday to Sunday, all year
+                {settings.hoursRows.map((row) => (
+                  <span key={row.days} className="block">
+                    <strong className="text-white">{row.days}</strong> {row.hours}
+                  </span>
+                ))}
+                <span className="block">Closed on public holidays</span>
               </span>
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-s2 mt-s6 pt-s3 border-t border-white/10 text-[0.86rem]">
-          <p>&copy; {new Date().getFullYear()} Livora Dental Clinic. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Livora. All rights reserved.</p>
           <nav className="flex flex-wrap gap-s3" aria-label="Footer navigation">
             <Link to="/services" className="text-haze-600 hover:text-cyan">Services</Link>
             <Link to="/pricing" className="text-haze-600 hover:text-cyan">Pricing</Link>
-            <Link to="/emergency" className="text-haze-600 hover:text-cyan">Emergency</Link>
+            <Link to="/emergency" className="text-haze-600 hover:text-cyan">Urgent Care</Link>
             <Link to="/privacy" className="text-haze-600 hover:text-cyan">Privacy Policy</Link>
             <Link to="/contact" className="text-haze-600 hover:text-cyan">Contact</Link>
           </nav>

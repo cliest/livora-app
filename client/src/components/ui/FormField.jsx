@@ -18,7 +18,16 @@ export function TextField({ label, name, register, error, full, ...props }) {
   );
 }
 
-export function SelectField({ label, name, register, error, options, full, ...props }) {
+// `options` is a flat list of [value, label]; `groups` ({ label, options }[])
+// renders the same thing under <optgroup> headings instead.
+export function SelectField({ label, name, register, error, options, groups, full, ...props }) {
+  const renderOptions = (list) =>
+    list.map(([value, text]) => (
+      <option key={value} value={value}>
+        {text}
+      </option>
+    ));
+
   return (
     <div className={full ? 'col-span-2 max-[640px]:col-span-1' : ''}>
       <label htmlFor={name} className="block text-[0.85rem] font-bold text-ink mb-[7px]">
@@ -26,11 +35,13 @@ export function SelectField({ label, name, register, error, options, full, ...pr
       </label>
       <select id={name} className={`${fieldBase} cursor-pointer ${error ? 'border-coral-600 bg-coral-wash' : ''}`} {...register(name)} {...props}>
         <option value="">Please choose</option>
-        {options.map(([value, text]) => (
-          <option key={value} value={value}>
-            {text}
-          </option>
-        ))}
+        {groups
+          ? groups.map((g) => (
+              <optgroup key={g.label} label={g.label}>
+                {renderOptions(g.options)}
+              </optgroup>
+            ))
+          : renderOptions(options)}
       </select>
       {error && <p className="text-[0.82rem] font-semibold text-coral-600 mt-[6px]">{error.message}</p>}
     </div>

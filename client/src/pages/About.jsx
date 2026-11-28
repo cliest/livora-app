@@ -7,12 +7,13 @@ import ImageCard from '../components/ui/ImageCard.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
 import { LoadingRegion, TeamMemberSkeleton, BadgeSkeleton } from '../components/ui/Skeleton.jsx';
 import { api } from '../lib/api.js';
+import { IconStethoscope, IconPriceTag } from '../components/ui/icons.jsx';
 
 const PROMISES = [
-  ['/img/livora-reception-area.jpg', 'We will be open', 'Every hour of every day, including public holidays. If you are in pain, you do not wait for Monday.'],
-  ['/img/dentist-writing-quote.jpg', 'We will quote first', 'A written price before treatment starts. If anything changes, we pause and talk to you before continuing.'],
-  ['/img/digital-dental-xray.jpg', 'We will show you', 'Digital X-rays and an intraoral camera mean you see what we see, on a screen, before you decide anything.'],
-  ['/img/child-checkup-parent.jpg', 'We will not rush you', 'Appointments have room built in for questions. Nervous patients get longer slots and a stop signal they control.'],
+  { icon: IconStethoscope, title: 'We will keep your care together', body: 'Consultations, nursing, tests, a pharmacy and dentistry under one roof, with one set of records, so you are not sent from place to place.' },
+  { icon: IconPriceTag, title: 'We will tell you the price first', body: 'You know what treatment costs before it starts. If anything changes, we pause and talk to you before continuing.' },
+  { image: '/img/digital-dental-xray.jpg', alt: 'A dentist reviewing digital X-ray images', title: 'We will explain what we find', body: 'Test results, X-rays and what they mean, explained in plain language before you decide anything.' },
+  { image: '/img/child-checkup-parent.jpg', alt: 'A mother with her daughter during a check-up', title: 'We will not rush you', body: 'Appointments have room for your questions. Tell us if you are nervous and we will take more time and go at your pace.' },
 ];
 
 const TECH_IMAGES = [
@@ -23,12 +24,12 @@ const TECH_IMAGES = [
 ];
 
 const GALLERY = [
-  ['/img/livora-reception-area.jpg', 'Reception and waiting area at Livora Dental Clinic'],
-  ['/img/livora-consultation-room.jpg', 'Consultation room at Livora Dental Clinic'],
-  ['/img/livora-treatment-room.jpg', 'Treatment room and dental chair at Livora Dental Clinic'],
+  ['/img/livora-reception-area.jpg', 'A treatment room at Livora'],
+  ['/img/livora-consultation-room.jpg', 'A dental consultation room at Livora'],
+  ['/img/livora-treatment-room.jpg', 'Treatment room and dental chair at Livora'],
   ['/img/dentist-at-work.jpg', 'A Livora dentist treating a patient'],
   ['/img/dental-patient-consultation.jpg', 'A dentist talking a patient through their treatment'],
-  ['/img/livora-dental-suite.jpg', 'Dental suite with equipment at Livora Dental Clinic'],
+  ['/img/livora-dental-suite.jpg', 'Dental suite with equipment at Livora'],
 ];
 
 export default function About() {
@@ -44,36 +45,36 @@ export default function About() {
   return (
     <>
       <Seo
-        title="About Livora Dental Clinic | Trusted Dental Care in Livingstone, Zambia"
-        description="Meet the team behind Livora Dental Clinic in Livingstone. Registered dentists, modern technology, transparent pricing and a clinic that is genuinely open 24/7."
+        title="About Livora | Medical & Dental Clinic in Livingstone, Zambia"
+        description="Meet the team behind Livora in Livingstone: medical and dental care under one roof, transparent pricing, and appointments that leave time for your questions."
         path="/about"
       />
 
       <PageHero
         image="/img/livora-reception-area.jpg"
         crumb="About"
-        title="Dentistry without the dread"
-        lead="Livora Dental Clinic was built around a stubborn belief: good dental care should be available when you actually need it, explained in language you understand, and priced before it starts."
+        title="Care without the runaround"
+        lead="Livora is built around a simple belief: good care should be explained in language you understand, priced before it starts, and available under one roof."
       />
 
       {/* Our story */}
       <Section>
         <div className="flex flex-wrap items-center gap-s5">
           <div className="flex-1 min-w-[320px]">
-            <img src="/img/livora-treatment-room.jpg" alt="The main treatment room at Livora Dental Clinic in Livingstone" className="rounded-[28px] w-full" />
+            <img src="/img/livora-treatment-room.jpg" alt="A treatment room at Livora in Livingstone" className="rounded-[28px] w-full" />
           </div>
           <div className="flex-1 min-w-[320px]">
             <span className="eyebrow">Our story</span>
-            <h2>We opened the doors that stay shut everywhere else</h2>
+            <h2>From a dental clinic to a clinic for the whole family</h2>
             <p className="lead text-muted">
-              Ask anyone in Livingstone about their last dental emergency and you will hear the same story — the pain
-              started on a Friday night, and the waiting started with it.
+              Livora began as a dental clinic in Livingstone. Today it is a general clinic too, with dentistry still
+              at its heart.
             </p>
             <p>
-              Livora exists to end that. We are a full-service dental clinic staffed 24 hours a day, every day of
-              the year, offering everything from a routine scale-and-polish to implants and orthodontics. Nothing
-              here is a satellite service: the dentist who examines you is the dentist who treats you, in the same
-              building, with the same records in front of them.
+              Alongside everything from a routine scale-and-polish to implants, we now offer medical consultations,
+              nursing care, laboratory tests, antenatal and child health, care for long-term conditions such as
+              diabetes and high blood pressure, a pharmacy and visiting specialists. It all happens in the same
+              building, with the same records in front of the people looking after you.
             </p>
             <p>
               Just as importantly, we made a rule about money. Nobody at Livora begins a treatment you have not
@@ -87,8 +88,8 @@ export default function About() {
       <Section bg="sand">
         <SectionHead eyebrow="What we promise" title="Four things you can hold us to" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-s3">
-          {PROMISES.map(([img, title, body]) => (
-            <ImageCard key={title} image={img} alt={title} title={title} body={body} />
+          {PROMISES.map((p) => (
+            <ImageCard key={p.title} {...p} />
           ))}
         </div>
       </Section>
@@ -98,7 +99,7 @@ export default function About() {
         <SectionHead
           eyebrow="Our team"
           title="The people who will<br>be looking after you"
-          lead="Registered, experienced and genuinely good with anxious patients, because most of the people who walk through our door are exactly that."
+          lead="Registered, experienced and genuinely good with anxious patients, because many of the people who walk through our door feel exactly that."
         />
         {teamLoading && (
           <LoadingRegion label="Loading our team" className="grid sm:grid-cols-2 lg:grid-cols-4 gap-s3">
@@ -129,17 +130,16 @@ export default function About() {
         <div className="flex flex-wrap items-center gap-s5">
           <div className="flex-1 min-w-[320px]">
             <span className="eyebrow eyebrow--light">Technology &amp; facilities</span>
-            <h2 className="text-white">Equipment that makes treatment quicker and kinder</h2>
+            <h2 className="text-white">What lets us do more in one visit</h2>
             <p className="lead text-haze-500">
-              We would rather spend money on the machines that shorten your appointment than on the waiting-room
-              furniture.
+              We would rather spend money on what saves you a second trip than on the waiting-room furniture.
             </p>
             <ul className="checklist">
-              <li>Digital X-ray — up to 80% less radiation, instant images</li>
-              <li>Intraoral camera so you can see your own teeth on screen</li>
-              <li>Ultrasonic scaler for faster, gentler cleaning</li>
-              <li>Topical gel and slow-delivery injections — barely-felt anaesthetic</li>
-              <li>Autoclave sterilisation with logged cycles on every shift</li>
+              <li>Tests on site for malaria, blood glucose, urine, pregnancy and haemoglobin</li>
+              <li>A pharmacy, so you leave with your prescription</li>
+              <li>Digital dental X-ray, with lower radiation and instant images</li>
+              <li>Intraoral camera, so you can see your own teeth on screen</li>
+              <li>Autoclave sterilisation with logged cycles</li>
               <li>Backup power, so a load-shedding hour never stops a procedure</li>
             </ul>
           </div>

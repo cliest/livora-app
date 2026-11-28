@@ -2,13 +2,14 @@ import { Skeleton } from './Skeleton.jsx';
 
 const STATUS_TEXT = { available: 'Available', taken: 'Booked', past: 'Passed' };
 
-// Radio group of the day's 3-hour slots, greyed out when already booked or
-// passed. `slots` comes from GET /api/bookings/availability. Emergency
-// requests (`allowTaken`) may pick a booked slot, because the clinic sees
-// emergencies whatever else is booked.
-export default function SlotPicker({ name, register, error, date, slots, loading, allowTaken }) {
+// Radio group of the day's one-hour slots, greyed out when already booked
+// or passed. `slots` (and `closed`, for a day the clinic is shut) come from
+// GET /api/bookings/availability, which follows the opening hours set in the
+// dashboard. Urgent requests (`allowTaken`) may pick a booked slot, because
+// the clinic sees urgent cases whatever else is booked.
+export default function SlotPicker({ name, register, error, date, slots, closed, loading, allowTaken }) {
   const isSelectable = (slot) => slot.status === 'available' || (allowTaken && slot.status === 'taken');
-  const noneLeft = slots && !slots.some(isSelectable);
+  const noneLeft = !closed && slots && !slots.some(isSelectable);
 
   return (
     <fieldset className="col-span-2 max-[640px]:col-span-1 min-w-0">
@@ -50,17 +51,23 @@ export default function SlotPicker({ name, register, error, date, slots, loading
         </div>
       )}
 
+      {date && closed && (
+        <p className="text-[0.9rem] font-semibold text-ink">
+          We are closed on this day. Please choose another date.
+        </p>
+      )}
+
       {date && noneLeft && (
         <p className="text-[0.88rem] font-semibold text-ink mt-[10px]">
           Every time on this day is booked. Please choose another date, or call us.
         </p>
       )}
       {error && <p className="text-[0.82rem] font-semibold text-coral-600 mt-[6px]">{error.message}</p>}
-      {date && slots && (
+      {date && slots && !closed && (
         <p className="text-[0.8rem] text-muted mt-[10px]">
           {allowTaken
-            ? 'Emergencies can choose any time, even one already booked. Outside 08:00–17:00, or if you are in pain now, call us and come straight in.'
-            : 'Appointments are booked from 08:00 to 17:00, Zambian time. Each slot is a one-hour window; we will call to confirm your exact time. Outside those hours, call us for emergencies.'}
+            ? 'Urgent requests can choose any time, even one already booked. If you need to be seen right now, call us. For anything life-threatening, go to the nearest hospital.'
+            : 'Times are in Zambian time. Each slot is a one-hour window; we will call to confirm your exact time.'}
         </p>
       )}
     </fieldset>

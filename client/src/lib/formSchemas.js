@@ -25,24 +25,55 @@ export const contactFormSchema = z.object({
   consentGiven: z.boolean().refine((v) => v === true, 'Please tick this box so we can reply to you'),
 });
 
-export const SERVICE_OPTIONS = [
-  ['emergency', 'Emergency / I am in pain right now'],
-  ['checkup', 'Check-up & cleaning'],
-  ['filling', 'Filling or tooth repair'],
-  ['root-canal', 'Root canal treatment'],
-  ['crown-bridge', 'Crown or bridge'],
-  ['extraction', 'Extraction / wisdom tooth'],
-  ['implant', 'Dental implant'],
-  ['braces', 'Braces or clear aligners'],
-  ['whitening', 'Teeth whitening or veneers'],
-  ['children', "Children's dentistry"],
-  ['denture', 'Dentures'],
-  ['other', 'Something else / not sure'],
+// What a booking can be for, grouped for the form's dropdown. Keys must match
+// SERVICE_MAP in server/src/lib/services.js.
+export const SERVICE_GROUPS = [
+  {
+    label: 'Urgent',
+    options: [['emergency', 'Urgent: I need to be seen today']],
+  },
+  {
+    label: 'General medical',
+    options: [
+      ['general-consultation', 'General medical consultation'],
+      ['follow-up', 'Medical review or follow-up'],
+      ['nursing-care', 'Nursing care (wound dressing, injection, BP check)'],
+      ['lab-test', 'Laboratory test (malaria, glucose, urine, pregnancy, Hb)'],
+      ['maternal-care', 'Antenatal or postnatal visit'],
+      ['child-health', 'Child wellness or paediatric visit'],
+      ['chronic-care', 'Diabetes or blood pressure check'],
+      ['health-screening', 'Health screening'],
+      ['medical-exam', 'Medical examination (employment, fitness to work)'],
+      ['medical-report', 'Medical report'],
+      ['specialist', 'Visiting specialist consultation'],
+    ],
+  },
+  {
+    label: 'Dental',
+    options: [
+      ['checkup', 'Dental check-up & cleaning'],
+      ['filling', 'Filling or tooth repair'],
+      ['root-canal', 'Root canal treatment'],
+      ['crown-bridge', 'Crown or bridge'],
+      ['extraction', 'Tooth extraction / wisdom tooth'],
+      ['implant', 'Dental implant'],
+      ['braces', 'Braces or clear aligners'],
+      ['whitening', 'Teeth whitening or veneers'],
+      ['children', "Children's dentistry"],
+      ['denture', 'Dentures'],
+    ],
+  },
+  {
+    label: 'Other',
+    options: [['other', 'Something else / not sure']],
+  },
 ];
+
+export const SERVICE_OPTIONS = SERVICE_GROUPS.flatMap((g) => g.options);
 
 export const SUBJECT_OPTIONS = [
   ['appointment', 'Booking an appointment'],
-  ['treatment', 'A question about treatment'],
+  ['treatment', 'A question about a service or treatment'],
   ['prices', 'Prices or payment'],
   ['records', 'Records or a previous visit'],
   ['feedback', 'Feedback or a complaint'],
@@ -86,17 +117,21 @@ export const testimonialSchema = z.object({
 });
 
 export const PRICE_ICON_OPTIONS = [
-  ['SHIELD', 'Shield (general & preventive)'],
-  ['TOOTH', 'Tooth (restorative)'],
-  ['SPARKLE', 'Sparkle (cosmetic)'],
+  ['STETHOSCOPE', 'Stethoscope (consultations)'],
+  ['LAB', 'Test tube (laboratory tests)'],
+  ['HEART', 'Heart (screening & chronic care)'],
+  ['PILL', 'Pill (pharmacy & medication)'],
+  ['BOLT', 'Bolt (urgent care)'],
+  ['SHIELD', 'Shield (dental check-ups & prevention)'],
+  ['TOOTH', 'Tooth (dental repairs)'],
+  ['SPARKLE', 'Sparkle (cosmetic dentistry)'],
   ['BRACES', 'Braces (orthodontics)'],
   ['CROWN', 'Crown (implants & dentures)'],
-  ['BOLT', 'Bolt (children & emergency)'],
 ];
 
 export const priceCategorySchema = z.object({
   title: z.string().trim().min(1, 'Please enter a title'),
-  icon: z.enum(['SHIELD', 'TOOTH', 'SPARKLE', 'BRACES', 'CROWN', 'BOLT']),
+  icon: z.enum(PRICE_ICON_OPTIONS.map(([value]) => value)),
   note: z.string().trim().optional().or(z.literal('')),
 });
 

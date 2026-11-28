@@ -1,21 +1,7 @@
 import { z } from 'zod';
-import { SLOT_HOURS } from './slots.js';
+import { SERVICE_MAP } from './services.js';
 
-// Keys the frontend sends (lowercase, hyphenated) mapped to Prisma enum values.
-export const SERVICE_MAP = {
-  emergency: 'EMERGENCY',
-  checkup: 'CHECKUP',
-  filling: 'FILLING',
-  'root-canal': 'ROOT_CANAL',
-  'crown-bridge': 'CROWN_BRIDGE',
-  extraction: 'EXTRACTION',
-  implant: 'IMPLANT',
-  braces: 'BRACES',
-  whitening: 'WHITENING',
-  children: 'CHILDREN',
-  denture: 'DENTURE',
-  other: 'OTHER',
-};
+export { SERVICE_MAP };
 
 export const PATIENT_MAP = { new: 'NEW', returning: 'RETURNING' };
 
@@ -45,14 +31,16 @@ export const bookingSchema = z.object({
   phone: z.string().trim().regex(phoneRegex, 'Please enter a valid phone number'),
   email: z.string().trim().email('Please enter a valid email address').optional().or(z.literal('')),
   patientType: z.enum(Object.keys(PATIENT_MAP)).optional().or(z.literal('')),
-  service: z.enum(Object.keys(SERVICE_MAP), { errorMap: () => ({ message: 'Please choose a treatment' }) }),
+  service: z.enum(Object.keys(SERVICE_MAP), { errorMap: () => ({ message: 'Please choose what you need' }) }),
   preferredDate: isoDate,
   // Not z.coerce: that turns '' and null into 0, which is a real slot.
   slotHour: z.preprocess(
     (v) => (v === '' || v == null ? undefined : Number(v)),
     z
       .number({ required_error: 'Please choose a time', invalid_type_error: 'Please choose a time' })
-      .refine((h) => SLOT_HOURS.includes(h), 'Please choose a time')
+      .int('Please choose a time')
+      .min(0, 'Please choose a time')
+      .max(23, 'Please choose a time')
   ),
   message: z.string().trim().max(2000).optional().or(z.literal('')),
   consentGiven: z.coerce.boolean().refine((v) => v === true, 'Please agree so we can contact you'),

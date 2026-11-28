@@ -12,7 +12,7 @@ const DEFAULT_IMAGE = `${SITE}/img/hero-confident-smile.jpg`;
  * react-helmet-async's peer dependency, which only supports React ≤18.
  */
 export default function Seo({ title, description, path = '/', image = DEFAULT_IMAGE, noindex = false }) {
-  const fullTitle = title.includes('Livora') ? title : `${title} | Livora Dental Clinic`;
+  const fullTitle = title.includes('Livora') ? title : `${title} | Livora`;
   const url = `${SITE}${path}`;
 
   return (

@@ -8,7 +8,7 @@ export default function NotFound() {
 
   return (
     <>
-      <Seo title="Page Not Found | Livora Dental Clinic" description="This page could not be found." path="/404" noindex />
+      <Seo title="Page Not Found | Livora" description="This page could not be found." path="/404" noindex />
       <Section>
         <div className="max-w-[560px] mx-auto text-center">
           <h1>Page not found</h1>

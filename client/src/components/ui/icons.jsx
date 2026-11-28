@@ -150,3 +150,56 @@ export const IconCheckCircle = (p) => (
     <path d="m22 4-10 10-3-3" />
   </svg>
 );
+
+// --- General clinic (added when Livora went medical + dental) -------------
+
+export const IconStethoscope = (p) => (
+  <svg {...base} {...p}>
+    <path d="M5 3v6a5 5 0 0 0 10 0V3" />
+    <path d="M10 14v2a5 5 0 0 0 10 0v-1" />
+    <circle cx="20" cy="13" r="2" />
+  </svg>
+);
+
+export const IconLab = (p) => (
+  <svg {...base} {...p}>
+    <path d="M9 2h6M10 2v6.5L4.6 18.2A2.5 2.5 0 0 0 6.8 22h10.4a2.5 2.5 0 0 0 2.2-3.8L14 8.5V2" />
+    <path d="M7 15h10" />
+  </svg>
+);
+
+export const IconHeart = (p) => (
+  <svg {...base} {...p}>
+    <path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6Z" />
+    <path d="M3.5 12h4l1.5-3 3 6 1.5-3h7" />
+  </svg>
+);
+
+export const IconPill = (p) => (
+  <svg {...base} {...p}>
+    <path d="m10.5 20.5-7-7a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z" />
+    <path d="m8.5 8.5 7 7" />
+  </svg>
+);
+
+export const IconFirstAid = (p) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="6" width="18" height="15" rx="2" />
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M12 10v7M8.5 13.5h7" />
+  </svg>
+);
+
+export const IconUsers = (p) => (
+  <svg {...base} {...p}>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+    <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6" />
+  </svg>
+);
+
+export const IconDocument = (p) => (
+  <svg {...base} {...p}>
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+    <path d="M14 2v6h6M8 13h8M8 17h5" />
+  </svg>
+);

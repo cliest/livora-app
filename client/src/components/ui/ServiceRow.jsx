@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom';
+import IconPanel from './IconPanel.jsx';
 
-export default function ServiceRow({ id, eyebrow, title, lead, items, image, alt, reverse = false, sand = false }) {
+// One service section. `icon` stands in for `image` where there's no
+// suitable photo yet.
+export default function ServiceRow({ id, eyebrow, title, lead, items, image, icon, alt, reverse = false, sand = false, bookLabel = 'Book an appointment' }) {
   const media = (
     <div className="flex-1 min-w-[320px]">
-      <img src={image} alt={alt} className="rounded-[18px] w-full aspect-[4/3] object-cover" loading="lazy" />
+      {image ? (
+        <img src={image} alt={alt} className="rounded-[18px] w-full aspect-[4/3] object-cover" loading="lazy" />
+      ) : (
+        <IconPanel icon={icon} className={`rounded-[18px] w-full aspect-[4/3] ${sand ? '!bg-white' : ''}`} />
+      )}
     </div>
   );
   const copy = (
@@ -18,7 +25,7 @@ export default function ServiceRow({ id, eyebrow, title, lead, items, image, alt
       </ul>
       <div className="flex flex-wrap gap-s2 mt-s4">
         <Link to="/book" className="btn btn--primary">
-          Book this treatment
+          {bookLabel}
         </Link>
         <Link to="/pricing" className="btn btn--outline">
           See prices

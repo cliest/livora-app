@@ -12,8 +12,8 @@ export default function Privacy() {
   return (
     <>
       <Seo
-        title="Privacy Policy | Livora Dental Clinic"
-        description="How Livora Dental Clinic collects, uses and protects the personal information you share with us through our website."
+        title="Privacy Policy | Livora"
+        description="How Livora collects, uses and protects the personal information you share with us through our website."
         path="/privacy"
       />
 
@@ -23,8 +23,8 @@ export default function Privacy() {
         <div className="max-w-[780px] mx-auto legal-content">
           <h2>Who we are</h2>
           <p>
-            Livora Dental Clinic (&ldquo;Livora&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates this website
-            and the dental clinic it describes, based at {settings.addressLine1}, {settings.addressLine2}. This
+            Livora (&ldquo;we&rdquo;, &ldquo;us&rdquo;) operates this website
+            and the medical and dental clinic it describes, based at {settings.addressLine1}, {settings.addressLine2}. This
             policy covers the website at livoradentalclinic.com — it does not cover information we collect from
             you in person at reception, which is handled under our in-clinic patient records process.
           </p>
@@ -75,7 +75,7 @@ export default function Privacy() {
             Booking requests and messages are visible only to Livora staff with an admin login, through a
             password-protected dashboard. If email notifications are configured, a copy of each new submission is
             also sent to the clinic&rsquo;s notification inbox via our email provider, solely so a new request
-            isn&rsquo;t missed overnight.
+            isn&rsquo;t missed.
           </p>
           <p>
             We use a third-party hosting provider to run this website and store this data securely; they do not

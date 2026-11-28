@@ -10,40 +10,45 @@ import PriceBlock from '../components/ui/PriceBlock.jsx';
 import Accordion from '../components/ui/Accordion.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
 import PhoneIcon from '../components/layout/PhoneIcon.jsx';
-import { IconBolt } from '../components/ui/icons.jsx';
+import { IconBolt, IconLab, IconFirstAid, IconStethoscope, IconHeart, IconKid } from '../components/ui/icons.jsx';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
 import { api } from '../lib/api.js';
 
-const SYMPTOMS = [
-  ['/img/toothache-jaw-pain.jpg', 'Severe toothache', 'Pain that keeps you awake, throbs constantly, or does not respond to normal painkillers. This almost always means infection.'],
-  ['/img/dental-checkup-patient.jpg', 'Knocked-out tooth', 'An adult tooth knocked out can often be re-implanted, but only within about an hour. Call while you are on your way.'],
-  ['/img/facial-swelling-pain.jpg', 'Facial swelling', 'Swelling of the face, jaw or under the eye means the infection is spreading. This is urgent, even without much pain.'],
-  ['/img/braces-close-up.jpg', 'Broken or cracked tooth', 'A fractured tooth exposes the nerve and gets worse quickly. We can usually stabilise it the same day.'],
-  ['/img/crowns-and-bridges.jpg', 'Lost filling or crown', 'The tooth underneath is unprotected and will become sensitive fast. Bring the crown with you if you still have it.'],
-  ['/img/gloved-hand-detail.jpg', 'Bleeding that will not stop', 'Persistent bleeding from the gums or from an extraction site needs to be looked at rather than waited out.'],
+// Kept at /emergency so existing links keep working; the page is now about
+// same-day urgent care at the clinic, not out-of-hours emergencies.
+
+const HOSPITAL_SIGNS = [
+  'Chest pain or pressure',
+  'Severe difficulty breathing',
+  'Signs of a stroke: face drooping, arm weakness, slurred speech',
+  'Collapse, unconsciousness or a fit (seizure)',
+  'Heavy bleeding that will not stop',
+  'Severe burns or a serious injury',
+  'In pregnancy: heavy bleeding, severe pain in the abdomen, or fits',
 ];
 
-const TONIGHT_STEPS = [
+const SAME_DAY = [
+  { icon: IconLab, title: 'Fever or suspected malaria', body: 'We can test for malaria here, and the result can often be discussed in the same visit. Malaria can become serious quickly, so do not wait it out.' },
+  { icon: IconFirstAid, title: 'Cuts, wounds and minor injuries', body: 'Cleaning and dressing wounds, first aid for minor injuries, and checking whether anything needs more than that.' },
+  { icon: IconStethoscope, title: 'Feeling unwell', body: 'Coughs, sore throats, stomach upsets and other common illnesses that are making you miserable and are not getting better.' },
+  { icon: IconKid, title: 'A child who is unwell', body: 'Tell us your child’s age and what is wrong when you call, so we can see them as soon as possible.' },
+  { icon: IconHeart, title: 'Blood pressure or blood sugar worries', body: 'A reading that worries you, or symptoms you think are linked to diabetes or high blood pressure. We check, explain and advise.' },
+  { image: '/img/toothache-jaw-pain.jpg', alt: 'A man holding his jaw in pain from a toothache', title: 'Toothache or a dental injury', body: 'Severe toothache, a broken or knocked-out tooth, a lost filling or facial swelling. Our dentists keep time for urgent cases.' },
+];
+
+const TOOTHACHE_STEPS = [
   ['Rinse with warm salt water', 'Half a teaspoon of salt in a cup of warm water. It cleans the area and eases inflamed gum tissue.'],
-  ['Take your usual painkiller', 'Whatever you would normally take for pain, at the normal dose. Anti-inflammatories tend to work best on dental pain.'],
+  ['Take your usual painkiller', 'Whatever you would normally take for pain, at the normal dose, swallowed as usual.'],
   ['Cold compress on the outside', 'Against the cheek, twenty minutes on and twenty off. This helps most with swelling and throbbing.'],
   ['Keep your head raised', 'Lying flat increases pressure in the tooth. Prop yourself up on an extra pillow.'],
   ['Do not put aspirin on the gum', 'It burns the soft tissue and makes things worse. Swallow painkillers, never place them against the tooth.'],
 ];
 
 const ARRIVAL_STEPS = [
-  ['You are seen, not queued', 'Emergency patients are assessed on arrival, at any hour. You will not sit in a waiting room for three hours in pain.'],
-  ['We find the cause', 'An examination and, where needed, a digital X-ray, on screen in seconds, so we can show you exactly what is happening.'],
-  ['We stop the pain today', 'Draining an abscess, starting a root canal, a temporary filling or an extraction. Whatever it takes to end it tonight.'],
-  ['We plan the repair', 'Once you are comfortable, we quote the permanent fix in writing and book it for whenever suits you.'],
-];
-
-const FAQS = [
-  { q: 'Do I need an appointment for an emergency?', a: 'No. If you are in significant pain, come in. Calling first on <a href="tel:+260760737805" class="underline">+260 76 073 7805</a> helps us prepare for you and cuts your waiting time, but you will never be turned away for arriving unannounced.' },
-  { q: 'Are you really open at night and on Sundays?', a: 'Yes, 24 hours a day, 7 days a week, 365 days a year, public holidays included. There is always a qualified dentist on duty, not just a receptionist taking messages.' },
-  { q: 'My tooth was knocked out. What do I do?', a: 'Pick it up by the crown, never the root. If it is dirty, rinse it briefly in milk or saline, not tap water, and do not scrub it. If you can, push it gently back into the socket and bite on a clean cloth. If not, keep it in a cup of milk and get to us within the hour.' },
-  { q: 'Is after-hours treatment more expensive?', a: 'The emergency examination fee is slightly higher outside normal hours, because of the on-call staffing. The treatment itself is charged at the same rate as it would be at midday. You will always be told the total before we begin.' },
-  { q: 'My child has a dental emergency. Will you see them?', a: "Absolutely, at any hour. Tell us their age when you call so the right clinician is ready. Knocked-out baby teeth are handled differently from adult teeth, so do not try to reinsert a child's tooth, bring them straight in." },
+  ['Tell us it is urgent', 'Call ahead if you can, so we are ready for you. If you arrive without calling, tell reception it is urgent.'],
+  ['We assess you', 'Urgent patients are seen as soon as possible, in order of how unwell they are rather than when they arrived.'],
+  ['We find the cause', 'An examination and, where useful, a test done here, such as malaria, blood glucose or a urine test.'],
+  ['We treat you, or refer you', 'Most problems are treated the same day. If you need hospital care, we tell you straight away and help arrange it.'],
 ];
 
 export default function Emergency() {
@@ -52,17 +57,45 @@ export default function Emergency() {
     queryKey: ['prices'],
     queryFn: async () => (await api.getPrices()).categories,
   });
-  const emergencyItems = priceCategories.flatMap((c) => c.items.filter((i) => i.isEmergency));
+  const urgentItems = priceCategories.flatMap((c) => c.items.filter((i) => i.isEmergency));
+
+  const faqs = [
+    {
+      q: 'Do I need an appointment for urgent care?',
+      a: `No, but please call ${settings.phoneDisplay} first if you can. It lets us prepare for you and tell you the earliest time we can see you. If you come in without calling, we will see you as soon as we can.`,
+    },
+    {
+      q: 'What if it happens when you are closed?',
+      a: 'If it is serious, or you are worried it might be, go to the nearest hospital emergency department. For something that can safely wait, such as a toothache, use the steps on this page and call us as soon as we open.',
+    },
+    {
+      q: 'I think I have malaria. What should I do?',
+      a: 'Come in or call during opening hours, and we can test you here. Go straight to a hospital instead if the person is very drowsy or confused, has fits, has trouble breathing, or cannot keep fluids down.',
+    },
+    {
+      q: 'Will you see my child the same day?',
+      a: 'If your child is unwell and it cannot wait, call us and we will see them as soon as we can. If a child is struggling to breathe, will not wake properly or has a fit, go to a hospital emergency department immediately.',
+    },
+    {
+      q: 'How much does an urgent visit cost?',
+      a: 'You are told the price before any treatment starts. Some typical prices are shown on this page, and the full list is on our pricing page. We take cash, card and mobile money.',
+    },
+  ];
 
   return (
     <>
       <Seo
-        title="24/7 Emergency Dentist in Livingstone | Toothache & Dental Pain | Livora"
-        description="Emergency dentist near you in Livingstone, open 24 hours. Severe toothache, knocked-out teeth, abscess, swelling and broken fillings treated the same day."
+        title="Urgent Care in Livingstone | Same-Day Medical & Dental Care | Livora"
+        description="Same-day care at Livora in Livingstone for fevers and suspected malaria, wounds, minor injuries, unwell children and toothache. Call during opening hours."
         path="/emergency"
       />
 
-      <PageHero image="/img/dental-checkup-patient.jpg" crumb="24/7 Emergency" title="Emergency dentist,<br>open right now" lead="If you are searching for an emergency dentist near you in Livingstone at two in the morning, stop reading and call. There is a dentist on duty at Livora every hour of every day.">
+      <PageHero
+        image="/img/patient-smiling-portrait.jpg"
+        crumb="Urgent care"
+        title="Need to be seen<br>today?"
+        lead={`If you are unwell or hurt and it cannot wait for a routine appointment, call us during opening hours (${settings.hoursSummary}) and we will tell you the earliest time we can see you.`}
+      >
         <div className="flex flex-wrap gap-s2 mt-s4">
           <a href={settings.telHref} className="btn btn--coral btn--lg">
             <PhoneIcon />
@@ -74,54 +107,63 @@ export default function Emergency() {
         </div>
       </PageHero>
 
-      {/* urgency strip */}
-      <div className="bg-coral py-s4 max-[767px]:py-9">
+      {/* Life-threatening: hospital, not the clinic */}
+      <div className="bg-coral py-s5 max-[767px]:py-s4">
         <div className="container">
-          <div className="flex flex-wrap items-center gap-s3">
-            <div className="flex-1 min-w-[260px]">
-              <h2 className="text-white mb-1">Do not sit through the night in pain</h2>
-              <p className="text-white/[.93] m-0">Untreated dental infection spreads. What is a filling tonight can be an extraction by the weekend.</p>
+          <div className="flex flex-wrap gap-s4 items-start">
+            <div className="flex-1 min-w-[280px]">
+              <h2 className="text-white mb-s2">Life-threatening? Go to hospital now</h2>
+              <p className="text-white/[.93] m-0">
+                Livora is a clinic, not a hospital emergency department. For any of these, go to the nearest hospital
+                or call an ambulance straight away. Do not wait to call us first.
+              </p>
             </div>
-            <div className="flex-none w-full sm:w-auto">
-              <a href={settings.telHref} className="btn btn--white btn--lg btn--block">
-                Call {settings.phoneDisplay} now
-              </a>
-            </div>
+            <ul className="flex-1 min-w-[280px] text-white font-semibold space-y-1.5 list-disc pl-5 m-0">
+              {HOSPITAL_SIGNS.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
 
-      {/* six symptom cards */}
+      {/* what we can help with today */}
       <Section>
-        <SectionHead eyebrow="When to call us immediately" title="What counts as a<br>dental emergency" lead="If any of these describe you right now, do not wait for a scheduled appointment." />
+        <SectionHead
+          eyebrow="What we can help with today"
+          title="Same-day care for<br>things that can’t wait"
+          lead="If one of these describes you, call us during opening hours rather than waiting for a routine appointment."
+        />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-s3">
-          {SYMPTOMS.map(([image, title, body]) => (
-            <ImageCard key={title} image={image} alt={title} title={title} body={body} />
+          {SAME_DAY.map((c) => (
+            <ImageCard key={c.title} {...c} />
           ))}
         </div>
       </Section>
 
-      {/* what to do tonight */}
+      {/* toothache when closed */}
       <Section bg="sand">
         <div className="flex flex-wrap gap-s5">
           <div className="flex-1 min-w-[320px]">
-            <span className="eyebrow">Right now, before you get here</span>
-            <h2>What to do about a toothache tonight</h2>
-            <p className="lead text-muted mb-s4">These will not fix the problem, but they will make the next hour bearable.</p>
+            <span className="eyebrow">When we are closed</span>
+            <h2>What to do about a toothache until we open</h2>
+            <p className="lead text-muted mb-s4">These will not fix the problem, but they will make the wait more bearable.</p>
             <div className="flex flex-col gap-s3">
-              {TONIGHT_STEPS.map(([t, b], i) => (
+              {TOOTHACHE_STEPS.map(([t, b], i) => (
                 <Step key={t} n={i + 1} title={t} body={b} />
               ))}
             </div>
           </div>
           <div className="flex-1 min-w-[320px]">
-            <img src="/img/tooth-decay-examination.jpg" alt="Close-up of a decayed tooth being examined during an emergency dental appointment" className="rounded-[18px] w-full mb-s4" />
+            <img src="/img/tooth-decay-examination.jpg" alt="A tooth being examined with a dental mirror" className="rounded-[18px] w-full mb-s4" />
             <div className="bg-ink-800 rounded-[18px] p-s4">
-              <h3 className="text-white">And then call us</h3>
+              <h3 className="text-white">Then call us when we open</h3>
               <p className="text-haze-600">
-                None of the above treats the cause. Dental pain that lasts more than a day is a problem that will
-                not resolve on its own, and it is far cheaper and simpler to treat early.
+                Dental pain that lasts more than a day will not go away on its own, and it is simpler and cheaper to
+                treat early. If your face or jaw is swelling, or you have a fever with it, do not wait: go to a
+                hospital if we are closed.
               </p>
+              <p className="text-haze-500 text-[0.9rem] mb-0">Opening hours: {settings.hoursSummary}</p>
               <a href={settings.telHref} className="btn btn--coral mt-s3">
                 <PhoneIcon />
                 Call {settings.phoneDisplay}
@@ -133,7 +175,7 @@ export default function Emergency() {
 
       {/* four arrival steps */}
       <Section>
-        <SectionHead eyebrow="What happens when you arrive" title="Four steps, and you<br>are out of pain" />
+        <SectionHead eyebrow="What happens when you arrive" title="From arrival to<br>a plan, in four steps" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-s3">
           {ARRIVAL_STEPS.map(([t, b], i) => (
             <Step key={t} n={i + 1} title={t} body={b} />
@@ -141,15 +183,14 @@ export default function Emergency() {
         </div>
       </Section>
 
-      {/* emergency pricing */}
+      {/* urgent pricing */}
       <Section bg="sand">
         <div className="flex flex-wrap gap-s5">
           <div className="flex-1 min-w-[320px]">
-            <span className="eyebrow">Emergency costs</span>
-            <h2>What an emergency visit costs</h2>
+            <span className="eyebrow">Urgent care costs</span>
+            <h2>What an urgent visit costs</h2>
             <p className="lead text-muted">
-              You get the price before we touch anything, even at 3am. We take cash, card and mobile money, at
-              any hour.
+              You get the price before we treat you, even when it is urgent. We take cash, card and mobile money.
             </p>
             <div className="flex flex-wrap gap-s2 mt-s4">
               <Link to="/pricing" className="btn btn--primary">
@@ -163,10 +204,10 @@ export default function Emergency() {
           <div className="flex-1 min-w-[320px]">
             <PriceBlock
               icon={IconBolt}
-              title="Emergency treatment"
-              rows={emergencyItems.map((item) => [item.name, item.price])}
+              title="Urgent care"
+              rows={urgentItems.map((item) => [item.name, item.price])}
               loading={pricesLoading}
-              note="Prices in Zambian Kwacha and indicative only. Your exact quote is confirmed after examination, before any treatment starts."
+              note="Prices in Zambian Kwacha and indicative only. Your exact price is confirmed after examination, before any treatment starts."
             />
           </div>
         </div>
@@ -175,8 +216,8 @@ export default function Emergency() {
       {/* FAQ */}
       <Section>
         <div className="max-w-[860px] mx-auto">
-          <SectionHead eyebrow="Emergency questions" title="Frequently asked" />
-          <Accordion items={FAQS} />
+          <SectionHead eyebrow="Urgent care questions" title="Frequently asked" />
+          <Accordion items={faqs} />
         </div>
       </Section>
 

@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { createRouter } from '../lib/router.js';
 import { prisma, isNotFoundError } from '../lib/prisma.js';
 import { ACTIVE_STATUSES, slotLabel } from '../lib/slots.js';
+import { SERVICE_LABEL } from '../lib/services.js';
 
 // The clinic's Livora system collects website bookings from here, every minute, from the clinic's main computer.
 // It reaches out to the website (so nothing at the clinic is open to the internet), with a private key that both
@@ -15,21 +16,6 @@ import { ACTIVE_STATUSES, slotLabel } from '../lib/slots.js';
 export const livoraRouter = createRouter();
 
 const KEY = process.env.LIVORA_SYNC_KEY || '';
-
-const SERVICE_LABEL = {
-  EMERGENCY: 'Emergency / in pain right now',
-  CHECKUP: 'Check-up & cleaning',
-  FILLING: 'Filling or tooth repair',
-  ROOT_CANAL: 'Root canal treatment',
-  CROWN_BRIDGE: 'Crown or bridge',
-  EXTRACTION: 'Extraction / wisdom tooth',
-  IMPLANT: 'Dental implant',
-  BRACES: 'Braces or clear aligners',
-  WHITENING: 'Teeth whitening or veneers',
-  CHILDREN: "Children's dentistry",
-  DENTURE: 'Dentures',
-  OTHER: 'Something else / not sure',
-};
 
 livoraRouter.use((req, res, next) => {
   if (!KEY) return res.status(404).json({ ok: false, error: 'Not found' });

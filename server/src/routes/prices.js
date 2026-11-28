@@ -10,7 +10,7 @@ export const pricesRouter = createRouter();
 // public GET; this router only needs the write endpoints.
 export const pricesAdminRouter = createRouter();
 
-const ICONS = ['SHIELD', 'TOOTH', 'SPARKLE', 'BRACES', 'CROWN', 'BOLT'];
+const ICONS = ['SHIELD', 'TOOTH', 'SPARKLE', 'BRACES', 'CROWN', 'BOLT', 'STETHOSCOPE', 'LAB', 'HEART', 'PILL'];
 
 const categorySchema = z.object({
   title: z.string().trim().min(1, 'Please enter a title'),

@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 
 const STEP_SECONDS = 30;
 const DIGITS = 6;
-const ISSUER = 'Livora Dental Clinic';
+const ISSUER = 'Livora';
 const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 function base32Encode(buf) {

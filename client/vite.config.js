@@ -1,6 +1,12 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import { fileURLToPath } from 'node:url';
+
+// Where /api and /uploads are proxied in dev and `vite preview`. Defaults to
+// the API's usual port; override with API_PROXY_TARGET in client/.env.local
+// when 4000 is taken locally (e.g. by the clinic's Livora system) and the
+// API runs on another PORT.
+const apiTarget = (mode) => loadEnv(mode, process.cwd(), '').API_PROXY_TARGET || 'http://localhost:4000';
 
 // The staff dashboard is its own entry (admin.html), so none of its code or
 // routes are in the bundle public visitors download. In production Nginx
@@ -26,7 +32,7 @@ function adminEntryLocally() {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react(), adminEntryLocally()],
   build: {
     rollupOptions: {
@@ -42,12 +48,12 @@ export default defineConfig({
     // origin — avoids needing CORS credential quirks in local development.
     proxy: {
       '/api': {
-        target: 'http://localhost:4000',
+        target: apiTarget(mode),
         changeOrigin: true,
       },
       // Admin-uploaded team/testimonial photos are served from the API.
       '/uploads': {
-        target: 'http://localhost:4000',
+        target: apiTarget(mode),
         changeOrigin: true,
       },
     },
@@ -61,13 +67,13 @@ export default defineConfig({
     port: 4174,
     proxy: {
       '/api': {
-        target: 'http://localhost:4000',
+        target: apiTarget(mode),
         changeOrigin: true,
       },
       '/uploads': {
-        target: 'http://localhost:4000',
+        target: apiTarget(mode),
         changeOrigin: true,
       },
     },
   },
-});
+}));

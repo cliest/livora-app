@@ -1,12 +1,22 @@
-// Bookable appointment windows. Appointments are booked from 08:00 to 17:00, in
-// one-hour slots identified by their start hour (8, 9, … 16); emergencies and
-// calls are taken at any time, outside those hours too. One booking per slot;
-// a slot counts as taken while a booking in it is PENDING or CONFIRMED
-// (cancelling frees it again). Emergency requests never take a slot and are
-// never turned away for one.
+import { hoursForDate } from './hours.js';
+
+// Bookable appointment windows: one-hour slots, identified by their start
+// hour, covering the clinic's opening hours for that day (SiteSettings
+// .openingHours, edited in the dashboard), so none on closed days. One
+// booking per slot; a slot counts as taken while a booking in it is PENDING
+// or CONFIRMED (cancelling frees it again). Urgent requests (EMERGENCY) may
+// pick a taken slot and never take one themselves.
 export const SLOT_LENGTH_HOURS = 1;
-export const SLOT_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
 export const ACTIVE_STATUSES = ['PENDING', 'CONFIRMED'];
+
+// Start hours of the slots on a YYYY-MM-DD date; [] when the clinic is closed.
+export function slotHoursForDate(openingHours, date) {
+  const day = hoursForDate(openingHours, date);
+  if (!day) return [];
+  const hours = [];
+  for (let h = day.open; h + SLOT_LENGTH_HOURS <= day.close; h += SLOT_LENGTH_HOURS) hours.push(h);
+  return hours;
+}
 
 // Always judge "today" and "already passed" in clinic time, never the
 // server's own time zone (the VPS runs on UTC).
@@ -34,7 +44,7 @@ export function clinicNow() {
   return { date: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
 }
 
-// A slot stays bookable until it ends, so at 14:30 the 12:00–15:00 slot can
+// A slot stays bookable until it ends, so at 14:30 the 14:00–15:00 slot can
 // still be requested.
 export function isPastSlot(date, hour, now = clinicNow()) {
   if (date !== now.date) return date < now.date;

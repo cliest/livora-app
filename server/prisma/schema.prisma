@@ -37,8 +37,24 @@ enum RequestStatus {
   COMPLETED
 }
 
+// What a booking is for. Labels live in src/lib/services.js. The dental
+// values are the original list; the medical ones were added in November 2026
+// when Livora became a general clinic. EMERGENCY is "urgent: seen today".
 enum ServiceType {
   EMERGENCY
+  // General medical
+  GENERAL_CONSULTATION
+  FOLLOW_UP
+  NURSING_CARE
+  LAB_TEST
+  MATERNAL_CARE
+  CHILD_HEALTH
+  CHRONIC_CARE
+  HEALTH_SCREENING
+  MEDICAL_EXAM
+  MEDICAL_REPORT
+  SPECIALIST
+  // Dental
   CHECKUP
   FILLING
   ROOT_CANAL
@@ -165,6 +181,10 @@ model SiteSettings {
   facebookUrl  String?
   instagramUrl String?
   tiktokUrl    String?
+  // Weekly opening hours, Sunday first: 7 entries, each { "open": 8,
+  // "close": 17 } (whole hours, clinic time) or null for closed. Drives the
+  // hours shown on the site and which booking slots are offered.
+  openingHours Json     @default("[null,{\"open\":8,\"close\":17},{\"open\":8,\"close\":17},{\"open\":8,\"close\":17},{\"open\":8,\"close\":17},{\"open\":8,\"close\":17},{\"open\":8,\"close\":13}]")
   updatedAt    DateTime @updatedAt
 
   @@map("site_settings")
@@ -207,6 +227,10 @@ enum PriceCategoryIcon {
   BRACES
   CROWN
   BOLT
+  STETHOSCOPE
+  LAB
+  HEART
+  PILL
 }
 
 model PriceCategory {

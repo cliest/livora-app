@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
-  { to: "/emergency", label: "24/7 Emergency" },
+  { to: "/emergency", label: "Urgent Care" },
   { to: "/pricing", label: "Pricing" },
   { to: "/contact", label: "Contact" },
 ];
@@ -47,11 +47,11 @@ export default function Header() {
         <Link
           to="/"
           className="flex-none"
-          aria-label="Livora Dental Clinic home"
+          aria-label="Livora home"
         >
           <img
             src="/logo/livora-logo.svg"
-            alt="Livora Dental Clinic logo"
+            alt="Livora logo"
             className="h-[46px] w-auto"
             width={128}
             height={46}
@@ -80,7 +80,7 @@ export default function Header() {
             className="hidden lg:flex flex-col items-end text-right w-[150px]"
           >
             <span className="text-[11.2px] font-semibold uppercase tracking-[1.12px] text-muted leading-[14px]">
-              Call us anytime
+              Call us
             </span>
             <strong className="text-base font-extrabold text-ink leading-5">
               {settings.phoneDisplay}

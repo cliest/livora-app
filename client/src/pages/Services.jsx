@@ -3,112 +3,193 @@ import PageHero from '../components/ui/PageHero.jsx';
 import ServiceRow from '../components/ui/ServiceRow.jsx';
 import EmergencyBand from '../components/ui/EmergencyBand.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
+import {
+  IconStethoscope,
+  IconFirstAid,
+  IconLab,
+  IconKid,
+  IconHeart,
+  IconShield,
+  IconPill,
+  IconUsers,
+  IconDocument,
+} from '../components/ui/icons.jsx';
 
 const JUMP_LINKS = [
-  ['#general', 'Check-ups', 'white'],
-  ['#restorative', 'Restorative', 'ghost'],
-  ['#cosmetic', 'Cosmetic', 'ghost'],
-  ['#orthodontics', 'Braces', 'ghost'],
-  ['#implants', 'Implants', 'ghost'],
-  ['#children', 'Children', 'ghost'],
+  ['#general-medical', 'General medical'],
+  ['#nursing', 'Nursing'],
+  ['#laboratory', 'Laboratory'],
+  ['#maternal-child', 'Mother & child'],
+  ['#chronic-care', 'Chronic care'],
+  ['#preventive', 'Medicals & screening'],
+  ['#pharmacy', 'Pharmacy'],
+  ['#specialists', 'Specialists'],
+  ['#dental', 'Dental'],
 ];
 
+// The medical sections follow the clinic's own service list. They use icon
+// panels rather than photos until the clinic has photos of its medical
+// services: the existing photo library is all dentistry.
 const SERVICES = [
   {
-    id: 'general',
-    eyebrow: 'General & preventive',
-    title: 'Check-ups, cleaning and keeping problems small',
-    lead: 'The cheapest dentistry you will ever pay for is the appointment that catches a problem early. A Livora check-up is a full examination, not a glance and a goodbye.',
+    id: 'general-medical',
+    eyebrow: 'General medical practice',
+    title: 'Consultations for everyday health',
+    lead: 'For illnesses and health worries that need a proper look: an examination, a diagnosis and a treatment plan explained in plain language before you leave.',
     items: [
-      '<strong>Full dental examination</strong> — teeth, gums, bite and soft tissue, with digital X-rays where needed',
-      '<strong>Scaling and polishing</strong> to remove the hardened plaque a toothbrush cannot reach',
-      '<strong>Gum disease treatment</strong>, including deep cleaning below the gum line',
-      '<strong>Fluoride application and fissure sealants</strong> to protect at-risk teeth',
-      '<strong>A written report</strong> in plain language, telling you what needs doing now and what can wait',
+      '<strong>General medical consultations</strong> and examinations',
+      '<strong>Diagnosis and treatment</strong> of common illnesses',
+      '<strong>Management of minor ailments</strong>',
+      '<strong>Medical reviews</strong> and follow-up consultations',
+    ],
+    icon: IconStethoscope,
+  },
+  {
+    id: 'nursing',
+    eyebrow: 'Nursing & clinical services',
+    title: 'Hands-on care from our nursing team',
+    lead: 'The everyday clinical care that is better done properly: cleaned and dressed wounds, checked blood pressure, and prescribed injections given safely.',
+    items: [
+      '<strong>Wound dressing</strong> and wound care',
+      '<strong>First aid</strong> and minor injury management',
+      '<strong>Blood pressure</strong> monitoring',
+      '<strong>Prescribed injections and medications</strong> given by our nurses',
+      '<strong>Vital signs</strong> monitoring',
+    ],
+    icon: IconFirstAid,
+    reverse: true,
+    sand: true,
+  },
+  {
+    id: 'laboratory',
+    eyebrow: 'Laboratory & diagnostic services',
+    title: 'Common tests, done here',
+    lead: 'Many everyday tests are done on site, so your results can often be discussed in the same visit. Where a more advanced test is needed, we take the sample here and arrange the rest.',
+    items: [
+      '<strong>Malaria</strong> testing',
+      '<strong>Blood glucose</strong> testing',
+      '<strong>Urinalysis</strong>',
+      '<strong>Pregnancy</strong> testing',
+      '<strong>Haemoglobin</strong> testing',
+      '<strong>Specimen collection</strong> for advanced laboratory investigations',
+    ],
+    icon: IconLab,
+  },
+  {
+    id: 'maternal-child',
+    eyebrow: 'Maternal & child healthcare',
+    title: 'Care for mothers, babies and children',
+    lead: 'Support through pregnancy and after birth, and regular checks that keep track of how your child is growing and developing.',
+    items: [
+      '<strong>Antenatal and postnatal</strong> consultations',
+      '<strong>Child wellness</strong> assessments',
+      '<strong>Growth monitoring</strong>',
+      '<strong>General paediatric</strong> consultations',
+    ],
+    icon: IconKid,
+    reverse: true,
+    sand: true,
+  },
+  {
+    id: 'chronic-care',
+    eyebrow: 'Chronic disease screening & management',
+    title: 'Keeping long-term conditions under control',
+    lead: 'Diabetes and high blood pressure often have no symptoms until they cause harm. Regular screening finds them early, and regular monitoring keeps them in check.',
+    items: [
+      '<strong>Diabetes</strong> screening and monitoring',
+      '<strong>Hypertension</strong> (high blood pressure) screening and monitoring',
+      '<strong>Weight and BMI</strong> assessments',
+      '<strong>General health assessments</strong> and follow-ups',
+    ],
+    icon: IconHeart,
+  },
+  {
+    id: 'preventive',
+    eyebrow: 'Preventive & occupational healthcare',
+    title: 'Medicals, screening and staying well',
+    lead: 'Medical examinations for work and everyday life, and the screening and advice that help you stay healthy rather than wait to become unwell.',
+    items: [
+      '<strong>General medical examinations</strong>',
+      '<strong>Employee medical assessments</strong>',
+      '<strong>Fitness-to-work assessments</strong>, where authorised',
+      '<strong>Preventive health screening</strong>',
+      '<strong>Health education</strong> and counselling',
+    ],
+    icon: IconShield,
+    reverse: true,
+    sand: true,
+  },
+  {
+    id: 'pharmacy',
+    eyebrow: 'Pharmacy & medication services',
+    title: 'Your medicine, and how to take it',
+    lead: 'Collect your prescription before you leave, with a clear explanation of what it is for and how to take it.',
+    items: [
+      '<strong>Prescription dispensing</strong>',
+      '<strong>Medication counselling</strong>',
+      '<strong>Prescription processing and medication reviews</strong>, where authorised',
+    ],
+    icon: IconPill,
+  },
+  {
+    id: 'specialists',
+    eyebrow: 'Specialist consultation services',
+    title: 'Specialists, closer to home',
+    lead: 'Visiting specialists hold clinics at Livora, and where you need care we do not provide, we refer you to the right place.',
+    items: [
+      '<strong>Visiting medical specialists</strong>',
+      '<strong>Specialist referrals</strong> and consultations',
+      '<strong>Visiting orthodontic</strong> and other dental specialists',
+    ],
+    icon: IconUsers,
+    reverse: true,
+    sand: true,
+  },
+  {
+    id: 'reports-corporate',
+    eyebrow: 'Other medical services',
+    title: 'Reports, packages and services for employers',
+    lead: 'Paperwork and arrangements for individuals, employers and institutions, handled by the same team that looks after your care.',
+    items: [
+      '<strong>Medical reports</strong> and assessments',
+      '<strong>Health screening packages</strong>',
+      '<strong>Corporate and institutional</strong> medical services',
+      '<strong>Referral services</strong> for specialised investigations and treatment',
+    ],
+    icon: IconDocument,
+  },
+  {
+    id: 'dental',
+    eyebrow: 'Dental care',
+    title: 'Check-ups, fillings and children’s dentistry',
+    lead: 'Dentistry has always been at the heart of Livora. A check-up here is a full examination, not a glance and a goodbye, and it is the appointment that keeps problems small.',
+    items: [
+      '<strong>Full dental examinations</strong>, with digital X-rays where needed',
+      '<strong>Scaling and polishing</strong>, and treatment for gum disease',
+      '<strong>Tooth-coloured fillings</strong>, usually done in one visit',
+      '<strong>Root canal treatment</strong> to save an infected tooth',
+      '<strong>Extractions</strong>, including wisdom teeth',
+      '<strong>Children’s dentistry</strong>, from the first teeth onwards',
     ],
     image: '/img/dental-cleaning-treatment.jpg',
     alt: 'A dental hygienist performing a professional scaling and polishing',
-  },
-  {
-    id: 'restorative',
-    eyebrow: 'Restorative dentistry',
-    title: 'Repairing damage, saving teeth',
-    lead: 'A tooth that hurts can almost always be saved if you reach us in time. These are the treatments that get you out of pain and back to chewing normally.',
-    items: [
-      '<strong>Composite fillings</strong> matched to your tooth colour, usually completed in one visit',
-      '<strong>Root canal treatment</strong> to save a badly infected tooth instead of extracting it',
-      '<strong>Crowns</strong> that rebuild a cracked or heavily filled tooth to full strength',
-      '<strong>Bridges and dentures</strong> to replace missing teeth and restore your bite',
-      '<strong>Extractions</strong>, including surgical removal of wisdom teeth, under proper anaesthetic',
-    ],
-    image: '/img/tooth-decay-examination.jpg',
-    alt: 'Close-up of a tooth being examined before a composite filling',
     reverse: true,
     sand: true,
   },
   {
-    id: 'cosmetic',
-    eyebrow: 'Cosmetic dentistry',
-    title: 'The smile you stop hiding',
-    lead: 'Cosmetic work at Livora starts with a healthy mouth — we will not whiten over decay. Once the foundation is right, the aesthetic results are dramatic.',
+    id: 'dental-advanced',
+    eyebrow: 'Restorative, cosmetic & orthodontic dentistry',
+    title: 'Repairing, replacing and straightening teeth',
+    lead: 'When a tooth is damaged or missing, or you want to change how your smile looks. Every plan is priced in writing before any work begins.',
     items: [
-      '<strong>Professional teeth whitening</strong>, safe on enamel and far stronger than anything over the counter',
-      '<strong>Porcelain veneers</strong> for chipped, stained, gapped or uneven front teeth',
-      '<strong>Composite bonding</strong> to reshape a single tooth in one appointment',
-      '<strong>Smile makeover planning</strong>, where we map the full result before any work begins',
-      '<strong>Gum contouring</strong> to even out a gummy or uneven smile line',
-    ],
-    image: '/img/patient-smiling-portrait.jpg',
-    alt: 'A patient smiling confidently after cosmetic dental treatment',
-  },
-  {
-    id: 'orthodontics',
-    eyebrow: 'Orthodontics',
-    title: 'Straightening teeth, at any age',
-    lead: 'Crowded, gapped or crooked teeth are harder to clean, which makes them more likely to decay. Straightening them is a health decision as much as a cosmetic one.',
-    items: [
-      '<strong>Traditional metal braces</strong> — the most reliable option for complex cases',
-      '<strong>Ceramic braces</strong> that blend into the tooth for a far less visible look',
-      '<strong>Clear aligners</strong>, removable and near-invisible, for suitable cases',
-      '<strong>Retainers</strong> to hold the result once the braces come off',
-      '<strong>A full timeline and total cost</strong> agreed at your first orthodontic consultation',
+      '<strong>Crowns and bridges</strong> to rebuild damaged teeth and fill gaps',
+      '<strong>Dentures</strong>, including implant-retained dentures',
+      '<strong>Dental implants</strong> to replace missing teeth',
+      '<strong>Braces and clear aligners</strong>, with our visiting orthodontic specialist',
+      '<strong>Teeth whitening and veneers</strong>',
     ],
     image: '/img/orthodontics-braces-treatment.jpg',
     alt: "Orthodontic braces fitted to straighten a patient's teeth",
-    reverse: true,
-    sand: true,
-  },
-  {
-    id: 'implants',
-    eyebrow: 'Dental implants',
-    title: 'A replacement tooth that behaves like a real one',
-    lead: 'A bridge sits on top of your gum. An implant is anchored into the jawbone, so it bites, brushes and lasts like the tooth it replaced, and it stops the bone shrinking where the tooth was lost.',
-    items: [
-      '<strong>Single tooth implants</strong> with a crown matched to your natural shade',
-      '<strong>Multiple implants</strong> and implant-supported bridges for larger gaps',
-      '<strong>Implant-retained dentures</strong> that clip firmly into place instead of slipping',
-      '<strong>Bone grafting</strong> where the jaw needs building up first',
-      '<strong>A staged plan with staged payments</strong> — you are never asked for it all at once',
-    ],
-    image: '/img/dentist-at-work.jpg',
-    alt: 'A Livora dentist carrying out implant treatment',
-  },
-  {
-    id: 'children',
-    eyebrow: "Children's dentistry",
-    title: 'Their first dentist should not be a bad memory',
-    lead: 'How a child feels about their first few visits usually decides whether they look after their teeth as an adult. We take that seriously, and we take our time.',
-    items: [
-      '<strong>First visits from the age of one</strong>, or as soon as the first teeth appear',
-      '<strong>Check-ups, fluoride and sealants</strong> to prevent decay before it starts',
-      '<strong>Gentle fillings and extractions</strong> for baby teeth, explained at their level',
-      '<strong>Brushing coaching</strong> for children and parents together',
-      '<strong>Early orthodontic assessment</strong> to catch bite problems while they are simple to fix',
-    ],
-    image: '/img/child-dental-visit.jpg',
-    alt: 'A young girl sitting comfortably in the chair for a dental check-up',
-    reverse: true,
-    sand: true,
   },
 ];
 
@@ -116,20 +197,20 @@ export default function Services() {
   return (
     <>
       <Seo
-        title="Dental Services in Livingstone | Check-ups, Implants, Braces | Livora"
-        description="Complete dental care in Livingstone: check-ups and cleaning, fillings, root canals, crowns, implants, braces, clear aligners, whitening and children's dentistry. Open 24/7."
+        title="Medical & Dental Services in Livingstone | Livora"
+        description="General medical consultations, nursing care, laboratory tests, maternal and child health, chronic disease care, medicals, pharmacy, visiting specialists and dentistry at Livora in Livingstone."
         path="/services"
       />
 
       <PageHero
-        image="/img/dental-checkup-patient.jpg"
+        image="/img/patient-smiling-portrait.jpg"
         crumb="Services"
-        title="Every treatment,<br>under one roof"
-        lead="From a six-month check-up to a full smile rebuild. Whatever you need, it happens here, with the same team and the same records, and you will never be sent across town mid-treatment."
+        title="Medical and dental care,<br>under one roof"
+        lead="Consultations, nursing, laboratory tests, a pharmacy, visiting specialists and dentistry, all in one place, with one team and one set of records."
       >
         <div className="flex flex-wrap gap-2 mt-s4">
-          {JUMP_LINKS.map(([href, label, style]) => (
-            <a key={href} href={href} className={`btn btn--sm ${style === 'white' ? 'btn--white' : 'btn--ghost-light'}`}>
+          {JUMP_LINKS.map(([href, label], i) => (
+            <a key={href} href={href} className={`btn btn--sm ${i === 0 ? 'btn--white' : 'btn--ghost-light'}`}>
               {label}
             </a>
           ))}
@@ -143,10 +224,10 @@ export default function Services() {
       <section className="py-s6">
         <div className="container">
           <EmergencyBand
-            eyebrow="Emergency dentistry"
-            title="Pain does not wait,<br>and neither do we"
-            body="Severe toothache, a knocked-out or broken tooth, an abscess, facial swelling, a lost filling or crown, bleeding that will not stop. Call us at any hour and we will see you the same day."
-            secondaryLabel="Emergency dental care"
+            eyebrow="Urgent care"
+            title="Need to be seen today?"
+            body="A fever that may be malaria, a wound that needs dressing, a minor injury or a painful tooth. Call us during opening hours and we will tell you the earliest time we can see you. For anything life-threatening, go straight to the nearest hospital."
+            secondaryLabel="Urgent care"
             secondaryHref="/emergency"
             wrap={false}
           />

@@ -9,7 +9,7 @@ export function buildBookingWhatsAppMessage(data) {
   const timeLabel = slotLabel(data.slotHour);
 
   const lines = [
-    'Hi Livora Dental Clinic, I just requested an appointment on your website.',
+    'Hi Livora, I just requested an appointment on your website.',
     '',
     `Name: ${data.fullName}`,
     `Phone: ${data.phone}`,

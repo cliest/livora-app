@@ -12,7 +12,7 @@ export default function MobileCallbar() {
         href={settings.telHref}
         className="btn btn--coral flex-1 !py-[15px] !px-[10px] text-[0.86rem]"
       >
-        Call 24/7
+        Call Us
       </a>
       <Link
         to="/book"

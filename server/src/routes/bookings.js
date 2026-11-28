@@ -9,7 +9,9 @@ import {
   SERVICE_MAP,
   PATIENT_MAP,
 } from '../lib/validation.js';
-import { SLOT_HOURS, ACTIVE_STATUSES, slotLabel, clinicNow, isPastSlot, slotLockKey } from '../lib/slots.js';
+import { ACTIVE_STATUSES, slotHoursForDate, slotLabel, clinicNow, isPastSlot, slotLockKey } from '../lib/slots.js';
+import { SERVICE_LABEL } from '../lib/services.js';
+import { getOrCreateSettings } from '../lib/settings.js';
 
 export const bookingsRouter = createRouter();
 
@@ -17,8 +19,8 @@ const SLOT_TAKEN_MESSAGE = 'Sorry, someone has just booked that time. Please cho
 
 class SlotTakenError extends Error {}
 
-// Bookings that hold a slot: active, and not an emergency (those never
-// block anyone, see lib/slots.js).
+// Bookings that hold a slot: active, and not urgent (those never block
+// anyone, see lib/slots.js).
 const slotHoldersWhere = (date) => ({
   preferredDate: new Date(date),
   slotHour: { not: null },
@@ -26,27 +28,16 @@ const slotHoldersWhere = (date) => ({
   service: { not: 'EMERGENCY' },
 });
 
-const SERVICE_LABEL = {
-  EMERGENCY: 'Emergency / in pain right now',
-  CHECKUP: 'Check-up & cleaning',
-  FILLING: 'Filling or tooth repair',
-  ROOT_CANAL: 'Root canal treatment',
-  CROWN_BRIDGE: 'Crown or bridge',
-  EXTRACTION: 'Extraction / wisdom tooth',
-  IMPLANT: 'Dental implant',
-  BRACES: 'Braces or clear aligners',
-  WHITENING: 'Teeth whitening or veneers',
-  CHILDREN: "Children's dentistry",
-  DENTURE: 'Dentures',
-  OTHER: 'Something else / not sure',
-};
-
 // GET /api/bookings/availability?date=YYYY-MM-DD — public. Says only
 // whether each slot is free; never who booked it.
 bookingsRouter.get('/availability', async (req, res) => {
   const parsed = isoDate.safeParse(req.query.date);
   if (!parsed.success) return res.status(422).json({ ok: false, error: 'Please choose a valid date.' });
   const date = parsed.data;
+
+  const { openingHours } = await getOrCreateSettings();
+  const hours = slotHoursForDate(openingHours, date);
+  if (hours.length === 0) return res.json({ ok: true, date, closed: true, slots: [] });
 
   const holders = await prisma.bookingRequest.findMany({
     where: slotHoldersWhere(date),
@@ -58,7 +49,8 @@ bookingsRouter.get('/availability', async (req, res) => {
   res.json({
     ok: true,
     date,
-    slots: SLOT_HOURS.map((hour) => {
+    closed: false,
+    slots: hours.map((hour) => {
       const status = isPastSlot(date, hour, now) ? 'past' : taken.has(hour) ? 'taken' : 'available';
       return { hour, label: slotLabel(hour), status };
     }),
@@ -74,6 +66,14 @@ bookingsRouter.post('/', async (req, res) => {
   const d = parsed.data;
   const urgent = d.service === 'emergency';
 
+  const { openingHours } = await getOrCreateSettings();
+  const dayHours = slotHoursForDate(openingHours, d.preferredDate);
+  if (dayHours.length === 0) {
+    return res.status(422).json({ ok: false, errors: { preferredDate: 'We are closed on that day. Please choose another date.' } });
+  }
+  if (!dayHours.includes(d.slotHour)) {
+    return res.status(422).json({ ok: false, errors: { slotHour: 'Please choose one of the times shown.' } });
+  }
   if (isPastSlot(d.preferredDate, d.slotHour)) {
     return res.status(422).json({ ok: false, errors: { slotHour: 'That time has already passed. Please choose a later one.' } });
   }
@@ -109,7 +109,7 @@ bookingsRouter.post('/', async (req, res) => {
     });
 
     notifyClinic({
-      subject: `${urgent ? '🚨 EMERGENCY ' : ''}New booking request — ${d.fullName}`,
+      subject: `${urgent ? '🚨 URGENT ' : ''}New booking request — ${d.fullName}`,
       replyTo: d.email || undefined,
       text: [
         `New appointment request from the website.`,
