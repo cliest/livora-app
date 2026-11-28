@@ -37,7 +37,12 @@ const BASE_URL = `http://localhost:${PORT}`;
 // moment it's overwritten with Home's rendered content, every route visited
 // afterwards would inherit Home's <title> as a stale duplicate on top of its
 // own (this actually happened during development of this script).
-const ROUTES = ['/about', '/services', '/emergency', '/pricing', '/book', '/contact', '/thank-you', '/privacy', '/'];
+//
+// NOT_FOUND_ROUTE isn't a real page: visiting it renders the 404 page, which
+// is saved as dist/404.html. Nginx serves that, with a real 404 status, for
+// any address that isn't a page (deploy/nginx.conf), instead of Home's HTML.
+const NOT_FOUND_ROUTE = '/__not-found__';
+const ROUTES = ['/about', '/services', '/emergency', '/pricing', '/book', '/contact', '/thank-you', '/privacy', NOT_FOUND_ROUTE, '/'];
 
 async function main() {
   console.log('Starting preview server...');
@@ -58,6 +63,11 @@ async function main() {
       await page.waitForTimeout(200);
 
       const html = await page.content();
+      if (route === NOT_FOUND_ROUTE) {
+        await writeFile(path.join(DIST_DIR, '404.html'), html);
+        console.log('Prerendered the 404 page -> 404.html');
+        continue;
+      }
       const outDir = route === '/' ? DIST_DIR : path.join(DIST_DIR, route.slice(1));
       await mkdir(outDir, { recursive: true });
       await writeFile(path.join(outDir, 'index.html'), html);

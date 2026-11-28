@@ -1,0 +1,6 @@
+# Search engines may index the public site. The API isn't pages. (The staff
+# dashboard's address is deliberately not listed anywhere here.)
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://livoradentalclinic.com/sitemap.xml

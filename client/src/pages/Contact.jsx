@@ -52,7 +52,7 @@ export default function Contact() {
     <>
       <Seo
         title={`Contact Livora | Livingstone | ${settings.phoneDisplay}`}
-        description={`Contact Livora, a medical and dental clinic in Livingstone, Zambia. Open ${settings.hoursSummary}. Call ${settings.phoneDisplay}, WhatsApp us or email ${settings.email}.`}
+        description={`Contact Livora, a medical and dental clinic in Livingstone. Open ${settings.hoursSummary}. Call or WhatsApp ${settings.phoneDisplay}.`}
         path="/contact"
       />
 

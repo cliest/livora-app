@@ -93,8 +93,8 @@ export default function Emergency() {
   return (
     <>
       <Seo
-        title="Urgent Care in Livingstone | Same-Day Medical & Dental Care | Livora"
-        description="Same-day care at Livora in Livingstone for fevers and suspected malaria, wounds, minor injuries, unwell children and toothache. Call during opening hours."
+        title="Urgent Care in Livingstone | Same-Day Visits | Livora"
+        description="Same-day care at Livora in Livingstone for fevers and suspected malaria, wounds, minor injuries, unwell children and toothache. Call in opening hours."
         path="/emergency"
       />
 

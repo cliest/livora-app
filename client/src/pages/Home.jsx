@@ -173,7 +173,7 @@ export default function Home() {
     <>
       <Seo
         title="Livora | Medical & Dental Clinic in Livingstone, Zambia"
-        description="Livora is a medical and dental clinic in Livingstone, Zambia: general consultations, nursing care, laboratory tests, maternal and child health, a pharmacy and full dentistry, under one roof."
+        description="Medical and dental clinic in Livingstone, Zambia: doctor consultations, lab tests, nursing care, child health, a pharmacy and dentistry under one roof."
         path="/"
       />
 

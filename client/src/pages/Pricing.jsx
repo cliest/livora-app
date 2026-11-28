@@ -83,7 +83,7 @@ export default function Pricing() {
     <>
       <Seo
         title="Prices | Medical & Dental Care in Livingstone | Livora"
-        description="Clear prices in Kwacha for medical and dental care at Livora in Livingstone, told to you before treatment starts. Cash, card, mobile money and payment plans."
+        description="Clear prices in Kwacha for medical and dental care at Livora in Livingstone, given before treatment starts. Cash, card, mobile money and payment plans."
         path="/pricing"
       />
 

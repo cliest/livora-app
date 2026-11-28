@@ -2,12 +2,16 @@
 // HTML strings: they must be written in code, or escaped with lib/html.js if
 // they include anything from the database.
 import { useState, useRef, useLayoutEffect } from 'react';
+import JsonLd, { faqSchema } from '../JsonLd.jsx';
 
-export default function Accordion({ items }) {
+// faq: also publish the questions as FAQPage structured data for search
+// engines. Use it for at most one list per page.
+export default function Accordion({ items, faq = true }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
     <div className="border-t border-line">
+      {faq && items.length > 0 && <JsonLd data={faqSchema(items)} />}
       {items.map((item, i) => (
         <AccordionItem
           key={item.q}

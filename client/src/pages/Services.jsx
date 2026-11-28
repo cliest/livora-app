@@ -240,7 +240,7 @@ export default function Services() {
     <>
       <Seo
         title="Medical & Dental Services in Livingstone | Livora"
-        description="General medical consultations, nursing care, laboratory tests, maternal and child health, chronic disease care, medicals, pharmacy, visiting specialists and dentistry at Livora in Livingstone."
+        description="Doctor consultations, lab tests, nursing, maternal and child health, chronic care, medicals, a pharmacy, specialists and dentistry at Livora, Livingstone."
         path="/services"
       />
 

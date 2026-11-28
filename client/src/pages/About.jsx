@@ -57,8 +57,8 @@ export default function About() {
   return (
     <>
       <Seo
-        title="About Livora | Medical & Dental Clinic in Livingstone, Zambia"
-        description="Meet the team behind Livora in Livingstone: medical and dental care under one roof, transparent pricing, and appointments that leave time for your questions."
+        title="About Livora | Medical & Dental Clinic, Livingstone"
+        description="Meet the team behind Livora in Livingstone: medical and dental care under one roof, clear prices, and appointments with time for your questions."
         path="/about"
       />
 
