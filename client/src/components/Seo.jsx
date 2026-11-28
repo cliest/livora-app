@@ -1,5 +1,6 @@
 const SITE = 'https://livoradentalclinic.com';
-const DEFAULT_IMAGE = `${SITE}/img/hero-confident-smile.jpg`;
+// The picture shown when a page is shared (WhatsApp, Facebook…): the care team, medical and dental alike.
+const DEFAULT_IMAGE = `${SITE}/img/hero-care-team.jpg`;
 
 /**
  * Per-route SEO. Every page component renders this once with its own

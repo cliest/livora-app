@@ -183,9 +183,9 @@ export default function Home() {
       <section className="relative overflow-hidden isolate bg-ink">
         <div
           className="absolute inset-0 bg-cover bg-[72%_center] animate-kenburns"
-          style={{ backgroundImage: "url('/img/hero-confident-smile.jpg')" }}
+          style={{ backgroundImage: "url('/img/hero-care-team.jpg')" }}
           role="img"
-          aria-label="A smiling patient at Livora"
+          aria-label="A doctor and a nurse at Livora working together"
         />
         <div
           className="absolute inset-0 z-[1]"
