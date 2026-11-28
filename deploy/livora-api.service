@@ -7,7 +7,7 @@
 # the deploy user isn't called `livora` (see deploy/SETUP.md for creating it).
 
 [Unit]
-Description=Livora Dental Clinic API
+Description=Livora website API
 After=network.target postgresql.service
 
 [Service]
@@ -26,6 +26,26 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ReadWritePaths=/var/www/livora-app/server/uploads
+# Further sandboxing: no access to home directories, devices, kernel settings
+# or other users' processes; only IPv4/IPv6/Unix sockets; no new privileges
+# via capabilities. (Not MemoryDenyWriteExecute: Node's JIT needs it.)
+ProtectHome=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+UMask=0027
 
 [Install]
 WantedBy=multi-user.target

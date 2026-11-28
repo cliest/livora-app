@@ -5,6 +5,8 @@
 # self-hosted on the VPS; a managed Postgres service usually handles this
 # for you already.
 set -euo pipefail
+# Backups hold patient data: readable by their owner only.
+umask 077
 
 DB_NAME="livora"
 DB_USER="livora"
@@ -12,6 +14,7 @@ BACKUP_DIR="/var/backups/livora-db"
 RETENTION_DAYS=14
 
 mkdir -p "$BACKUP_DIR"
+chmod 700 "$BACKUP_DIR"
 
 TIMESTAMP="$(date +%Y-%m-%d_%H%M%S)"
 FILE="$BACKUP_DIR/livora_${TIMESTAMP}.sql.gz"
