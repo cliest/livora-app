@@ -4,12 +4,16 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Seo from '../../components/Seo.jsx';
 import { TextField, SelectField, TextAreaField } from '../../components/ui/FormField.jsx';
-import { priceCategorySchema, priceItemSchema, PRICE_ICON_OPTIONS } from '../../lib/formSchemas.js';
+import { priceCategorySchema, priceItemSchema, PRICE_ICON_OPTIONS, PRICE_DEPARTMENT_OPTIONS } from '../../lib/formSchemas.js';
+import DepartmentPill from '../../components/admin/DepartmentPill.jsx';
 import { api, inlineErrorMessage } from '../../admin/api.js';
 import { CardListSkeleton } from '../../components/ui/Skeleton.jsx';
 import { PRICE_ICON_MAP } from '../../lib/priceIcons.js';
 
-const EMPTY_CATEGORY = { title: '', icon: 'SHIELD', note: '' };
+// New categories default to medical: the dental list already exists.
+const EMPTY_CATEGORY = { title: '', department: 'MEDICAL', icon: 'STETHOSCOPE', note: '' };
+
+const DEPARTMENT_HEADINGS = { MEDICAL: 'Medical prices', DENTAL: 'Dental prices' };
 const EMPTY_ITEM = { name: '', price: '', isPopular: false, isEmergency: false };
 
 function CategoryForm({ initial, onCancel, onSubmit, submitting, error }) {
@@ -21,7 +25,8 @@ function CategoryForm({ initial, onCancel, onSubmit, submitting, error }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="bg-sand rounded-xl p-s3 flex flex-col gap-s2 mb-s3">
-      <TextField label="Category title" name="title" register={register} error={errors.title} required />
+      <TextField label="Category title" name="title" register={register} error={errors.title} required placeholder="e.g. Consultations, Laboratory tests" />
+      <SelectField label="Department" name="department" register={register} error={errors.department} options={PRICE_DEPARTMENT_OPTIONS} required />
       <SelectField label="Icon" name="icon" register={register} error={errors.icon} options={PRICE_ICON_OPTIONS} required />
       <TextAreaField label="Note (optional)" name="note" register={register} error={errors.note} />
       {error && <p className="text-[0.82rem] font-semibold text-coral-600">{error}</p>}
@@ -137,14 +142,25 @@ export default function AdminPrices() {
 
       {isLoading && <CardListSkeleton />}
 
+      {!isLoading && !categories.some((c) => c.department === 'MEDICAL') && (
+        <div className="bg-coral-wash border border-coral-600/30 rounded-xl px-4 py-3 mb-s3 text-[0.9rem] text-ink">
+          <strong>No medical prices yet.</strong> The public Pricing page shows a &ldquo;call us for a price&rdquo;
+          message in their place. Add a category with the department set to Medical to list them.
+        </div>
+      )}
+
       <div className="flex flex-col gap-s3">
-        {categories.map((cat) => {
+        {categories.map((cat, i) => {
           const Icon = PRICE_ICON_MAP[cat.icon];
+          const department = cat.department ?? 'DENTAL';
+          const startsGroup = i === 0 || (categories[i - 1].department ?? 'DENTAL') !== department;
           return (
-            <div key={cat.id} className="bg-white border border-line rounded-[18px] p-s4">
+            <div key={cat.id}>
+            {startsGroup && <h2 className="text-[1.05rem] uppercase tracking-[0.08em] text-muted mt-s2 mb-s2">{DEPARTMENT_HEADINGS[department]}</h2>}
+            <div className="bg-white border border-line rounded-[18px] p-s4">
               {editingCategoryId === cat.id ? (
                 <CategoryForm
-                  initial={{ title: cat.title, icon: cat.icon, note: cat.note || '' }}
+                  initial={{ title: cat.title, department: cat.department ?? 'DENTAL', icon: cat.icon, note: cat.note || '' }}
                   submitting={updateCategory.isPending}
                   error={error}
                   onCancel={() => {
@@ -166,6 +182,7 @@ export default function AdminPrices() {
                   <h3 className="flex items-center gap-2 mb-0">
                     <Icon className="w-[20px] h-[20px] text-cyan flex-none" />
                     {cat.title}
+                    <DepartmentPill department={(cat.department ?? 'DENTAL').toLowerCase()} />
                   </h3>
                   <div className="flex gap-2">
                     <button type="button" onClick={() => setEditingCategoryId(cat.id)} className="btn btn--outline btn--sm">
@@ -248,6 +265,7 @@ export default function AdminPrices() {
                   + Add price item
                 </button>
               )}
+            </div>
             </div>
           );
         })}

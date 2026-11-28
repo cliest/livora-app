@@ -234,10 +234,18 @@ enum PriceCategoryIcon {
   PILL
 }
 
+// Which half of the price list a category belongs to. Categories that
+// existed before the general clinic were all dental, hence the default.
+enum PriceDepartment {
+  MEDICAL
+  DENTAL
+}
+
 model PriceCategory {
-  id        String            @id @default(cuid())
-  title     String
-  icon      PriceCategoryIcon
+  id         String            @id @default(cuid())
+  title      String
+  icon       PriceCategoryIcon
+  department PriceDepartment   @default(DENTAL)
   note      String?
   sortOrder Int               @default(0)
   items     PriceItem[]

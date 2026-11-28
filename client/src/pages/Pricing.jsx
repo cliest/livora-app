@@ -10,13 +10,13 @@ import CtaBand from '../components/ui/CtaBand.jsx';
 import { api } from '../lib/api.js';
 import { PRICE_ICON_MAP } from '../lib/priceIcons.js';
 import EmptyState from '../components/ui/EmptyState.jsx';
-import { IconPriceTag } from '../components/ui/icons.jsx';
+import { IconStethoscope, IconTooth } from '../components/ui/icons.jsx';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
 
 const FAQS = [
   { q: 'Why are some prices “from”?', a: 'Because no two patients need exactly the same thing. A small filling and a deep one, or a single test and a full screening, take different amounts of time and material. The starting price tells you the realistic floor; the price confirmed after your examination tells you the actual number, and that number does not move.' },
   { q: 'Will you tell me the price before you start?', a: 'Always. Nobody at Livora starts a test, procedure or treatment you have not been told the price of and agreed to. If we discover something mid-treatment that changes the plan, we stop, explain it, and let you decide before continuing.' },
-  { q: 'Can I pay in instalments?', a: 'For larger treatments, such as braces, implants or major dental work, yes. We will agree a schedule with you before treatment begins. Ask at reception or mention it when you book.' },
+  { q: 'Can I pay in instalments?', a: 'For larger treatments, such as braces, implants or other major dental work, yes. We will agree a schedule with you before treatment begins. Ask at reception or mention it when you book.' },
   { q: 'Do you still accept NHIMA?', a: 'No. Livora no longer accepts NHIMA, including for urgent visits. Every treatment is paid for directly by cash, card or mobile money, and larger treatments can be split into instalments. Your written quote shows the full amount you will pay before anything begins.' },
   { q: 'Can I pay in US dollars?', a: 'Our prices are set in Kwacha. If you need a USD equivalent for an insurer or employer, ask and we will provide one at the prevailing rate on the day of your quote.' },
 ];
@@ -28,12 +28,54 @@ const PAYMENTS = [
   ['Payment plans', 'Larger treatments can be split into instalments.'],
 ];
 
+// One half of the price list (medical or dental): a heading, then its
+// categories, or an empty state that tells people how to get a price.
+function PriceGroup({ id, icon: Icon, title, lead, categories, emptyTitle, emptyBody, settings }) {
+  return (
+    <div id={id} className="scroll-mt-[20px] mt-s6 first:mt-0">
+      <div className="flex items-center gap-3 mb-s3 pb-s2 border-b border-line">
+        <span className="inline-flex items-center justify-center w-[46px] h-[46px] bg-sand-deep text-cyan-700 flex-none" aria-hidden="true">
+          <Icon className="w-[24px] h-[24px]" />
+        </span>
+        <div>
+          <h3 className="text-[1.5rem] m-0">{title}</h3>
+          <p className="text-[0.92rem] text-muted m-0">{lead}</p>
+        </div>
+      </div>
+      {categories.length > 0 ? (
+        <div className="grid md:grid-cols-2 gap-s3">
+          {categories.map((c) => (
+            <PriceBlock
+              key={c.id}
+              icon={PRICE_ICON_MAP[c.icon]}
+              title={c.title}
+              note={c.note}
+              rows={c.items.map((item) => [item.name, item.price])}
+            />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          icon={Icon}
+          title={emptyTitle}
+          body={emptyBody}
+          actionLabel={`Call ${settings.phoneDisplay}`}
+          actionHref={settings.telHref}
+        />
+      )}
+    </div>
+  );
+}
+
 export default function Pricing() {
   const settings = useSiteSettings();
   const { data: categories = [], isLoading } = useQuery({
     queryKey: ['prices'],
     queryFn: async () => (await api.getPrices()).categories,
   });
+  // Categories from before the general clinic have no department: dental.
+  const medical = categories.filter((c) => c.department === 'MEDICAL');
+  const dental = categories.filter((c) => c.department !== 'MEDICAL');
 
   return (
     <>
@@ -47,33 +89,43 @@ export default function Pricing() {
 
       <Section>
         <SectionHead eyebrow="Prices" title="What care costs<br>at Livora" lead="Medical and dental prices in Kwacha. If what you need is not listed, call or message us and we will tell you before you come in." />
+        <div className="flex flex-wrap justify-center gap-s2 -mt-s3 mb-s5">
+          <a href="#medical-prices" className="btn btn--outline btn--sm">
+            Medical prices
+          </a>
+          <a href="#dental-prices" className="btn btn--outline btn--sm">
+            Dental prices
+          </a>
+        </div>
         {isLoading ? (
           <LoadingRegion label="Loading prices" className="grid md:grid-cols-2 gap-s3">
             {[0, 1, 2, 3].map((i) => (
               <PriceBlockSkeleton key={i} />
             ))}
           </LoadingRegion>
-        ) : categories.length === 0 ? (
-          <EmptyState
-            icon={IconPriceTag}
-            title="Our price list is being updated"
-            body="Call or message us and we will tell you what your visit will cost before you come in."
-            actionLabel={`Call ${settings.phoneDisplay}`}
-            actionHref={settings.telHref}
-            className="max-w-[640px] mx-auto"
-          />
         ) : (
-          <div className="grid md:grid-cols-2 gap-s3">
-            {categories.map((c) => (
-              <PriceBlock
-                key={c.id}
-                icon={PRICE_ICON_MAP[c.icon]}
-                title={c.title}
-                note={c.note}
-                rows={c.items.map((item) => [item.name, item.price])}
-              />
-            ))}
-          </div>
+          <>
+            <PriceGroup
+              id="medical-prices"
+              icon={IconStethoscope}
+              title="Medical"
+              lead="Consultations, tests, nursing care and medicals."
+              categories={medical}
+              emptyTitle="Medical prices are being added"
+              emptyBody="Consultations, tests and nursing care are priced individually for now. Call or message us and we will tell you the cost before you come in."
+              settings={settings}
+            />
+            <PriceGroup
+              id="dental-prices"
+              icon={IconTooth}
+              title="Dental"
+              lead="Check-ups, fillings, crowns, implants, braces and more."
+              categories={dental}
+              emptyTitle="Dental prices are being updated"
+              emptyBody="Call or message us and we will tell you what your treatment will cost before you come in."
+              settings={settings}
+            />
+          </>
         )}
         <p className="text-center text-[0.85rem] text-muted mt-s5 max-w-[780px] mx-auto">
           All prices are in Zambian Kwacha (ZMW) and many are starting prices, shown as a guide only. What you

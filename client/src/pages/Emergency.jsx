@@ -10,7 +10,7 @@ import PriceBlock from '../components/ui/PriceBlock.jsx';
 import Accordion from '../components/ui/Accordion.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
 import PhoneIcon from '../components/layout/PhoneIcon.jsx';
-import { IconBolt, IconLab, IconFirstAid, IconStethoscope, IconHeart, IconKid, IconTooth } from '../components/ui/icons.jsx';
+import { IconLab, IconFirstAid, IconStethoscope, IconHeart, IconKid, IconTooth } from '../components/ui/icons.jsx';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
 import { api } from '../lib/api.js';
 
@@ -57,7 +57,14 @@ export default function Emergency() {
     queryKey: ['prices'],
     queryFn: async () => (await api.getPrices()).categories,
   });
-  const urgentItems = priceCategories.flatMap((c) => c.items.filter((i) => i.isEmergency));
+  // Urgent-flagged prices, split by the department of their category, so a
+  // dental emergency fee is never presented as the price of urgent medical care.
+  const urgentItemsFor = (department) =>
+    priceCategories
+      .filter((c) => (c.department ?? 'DENTAL') === department)
+      .flatMap((c) => c.items.filter((i) => i.isEmergency));
+  const urgentMedical = urgentItemsFor('MEDICAL');
+  const urgentDental = urgentItemsFor('DENTAL');
 
   const faqs = [
     {
@@ -201,14 +208,33 @@ export default function Emergency() {
               </Link>
             </div>
           </div>
-          <div className="flex-1 min-w-[320px]">
+          <div className="flex-1 min-w-[320px] flex flex-col gap-s3">
             <PriceBlock
-              icon={IconBolt}
-              title="Urgent care"
-              rows={urgentItems.map((item) => [item.name, item.price])}
+              icon={IconStethoscope}
+              title="Urgent medical care"
+              rows={urgentMedical.map((item) => [item.name, item.price])}
               loading={pricesLoading}
-              note="Prices in Zambian Kwacha and indicative only. Your exact price is confirmed after examination, before any treatment starts."
+              note={
+                !pricesLoading && urgentMedical.length === 0
+                  ? 'Urgent medical visits are priced individually for now. Call us and we will tell you the cost before you come in.'
+                  : undefined
+              }
             />
+            <PriceBlock
+              icon={IconTooth}
+              title="Urgent dental care"
+              rows={urgentDental.map((item) => [item.name, item.price])}
+              loading={pricesLoading}
+              note={
+                !pricesLoading && urgentDental.length === 0
+                  ? 'Call us and we will tell you the cost before you come in.'
+                  : undefined
+              }
+            />
+            <p className="text-[0.85rem] text-muted m-0">
+              Prices in Zambian Kwacha and indicative only. Your exact price is confirmed after examination, before
+              any treatment starts.
+            </p>
           </div>
         </div>
       </Section>

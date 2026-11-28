@@ -134,8 +134,14 @@ export const PRICE_ICON_OPTIONS = [
   ['CROWN', 'Crown (implants & dentures)'],
 ];
 
+export const PRICE_DEPARTMENT_OPTIONS = [
+  ['MEDICAL', 'Medical'],
+  ['DENTAL', 'Dental'],
+];
+
 export const priceCategorySchema = z.object({
   title: z.string().trim().min(1, 'Please enter a title'),
+  department: z.enum(['MEDICAL', 'DENTAL'], { errorMap: () => ({ message: 'Please choose medical or dental' }) }),
   icon: z.enum(PRICE_ICON_OPTIONS.map(([value]) => value)),
   note: z.string().trim().optional().or(z.literal('')),
 });

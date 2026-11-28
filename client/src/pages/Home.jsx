@@ -157,8 +157,12 @@ export default function Home() {
       "Public holidays: Closed",
     ].join("<br>"),
   };
+  // Each popular item carries its category's department, so the homepage can
+  // say whether it is a medical or dental price.
   const popularPrices = priceCategories.flatMap((c) =>
-    c.items.filter((i) => i.isPopular),
+    c.items
+      .filter((i) => i.isPopular)
+      .map((i) => ({ ...i, department: c.department === "MEDICAL" ? "Medical" : "Dental" })),
   );
 
   return (
@@ -500,6 +504,9 @@ export default function Home() {
                 >
                   <span className="text-[0.97rem] font-semibold text-ink">
                     {item.name}
+                    <span className="ml-2 text-[0.66rem] font-bold uppercase tracking-[0.08em] text-muted align-middle">
+                      {item.department}
+                    </span>
                   </span>
                   <span className="flex-1 border-b border-dotted border-line-deep -translate-y-1" />
                   <span className="text-[0.97rem] font-extrabold text-cyan-700 whitespace-nowrap flex-none">

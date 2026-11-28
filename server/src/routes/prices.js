@@ -15,6 +15,7 @@ const ICONS = ['SHIELD', 'TOOTH', 'SPARKLE', 'BRACES', 'CROWN', 'BOLT', 'STETHOS
 const categorySchema = z.object({
   title: z.string().trim().min(1, 'Please enter a title'),
   icon: z.enum(ICONS),
+  department: z.enum(['MEDICAL', 'DENTAL']).optional(),
   note: z.string().trim().optional().or(z.literal('')),
   sortOrder: z.coerce.number().int().optional(),
 });
@@ -30,7 +31,8 @@ const itemSchema = z.object({
 
 async function listCategories() {
   return prisma.priceCategory.findMany({
-    orderBy: [{ sortOrder: 'asc' }],
+    // Medical first, then dental (enum declaration order), then the admin's order.
+    orderBy: [{ department: 'asc' }, { sortOrder: 'asc' }],
     include: { items: { orderBy: [{ sortOrder: 'asc' }] } },
   });
 }
