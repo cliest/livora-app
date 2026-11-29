@@ -3,4 +3,4 @@
 User-agent: *
 Disallow: /api/
 
-Sitemap: https://livoradentalclinic.com/sitemap.xml
+Sitemap: https://livora.co.zm/sitemap.xml

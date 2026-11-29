@@ -44,7 +44,7 @@ export function faqSchema(items) {
   };
 }
 
-const SITE = 'https://livoradentalclinic.com';
+const SITE = 'https://livora.co.zm';
 const DAY_URLS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map(
   (d) => `https://schema.org/${d}`
 );

@@ -102,7 +102,7 @@ only ever talks to `localhost:5173`.
 
 Full first-time server setup (Postgres, Nginx, systemd, SSL, cron backups)
 is in **[`deploy/SETUP.md`](deploy/SETUP.md)** — written for the actual
-target (Hostinger VPS, `livoradentalclinic.com`), and this has been run for
+target (Hostinger VPS, `livora.co.zm`, formerly `livoradentalclinic.com`), and this has been run for
 real — the site is live. For shipping an update, run `deploy/redeploy.sh`
 by hand over SSH. There's also a GitHub Actions workflow
 (`.github/workflows/deploy.yml`) that runs the same script automatically,

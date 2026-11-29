@@ -1,4 +1,4 @@
-# Production deployment — Hostinger VPS + livoradentalclinic.com
+# Production deployment — Hostinger VPS + livora.co.zm (formerly livoradentalclinic.com)
 
 One-time setup. For shipping updates afterwards, use `deploy/redeploy.sh`
 instead of repeating this.
@@ -10,7 +10,7 @@ cross-site cookie complications for the admin login. See `deploy/nginx.conf`.
 
 ## 0. Before you start
 
-- DNS: point `livoradentalclinic.com` and `www.livoradentalclinic.com`
+- DNS: point `livora.co.zm` and `www.livora.co.zm` (and the old `livoradentalclinic.com` names)
   A records at the VPS's IP address. Do this first — it can take a while to
   propagate, and certbot (step 8) needs it to already resolve.
 - You'll need root or sudo SSH access to the VPS.
@@ -143,7 +143,7 @@ sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 
 sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d livoradentalclinic.com -d www.livoradentalclinic.com
+sudo certbot --nginx -d livora.co.zm -d www.livora.co.zm -d livoradentalclinic.com -d www.livoradentalclinic.com
 ```
 
 Certbot rewrites the Nginx config to add HTTPS and an HTTP→HTTPS redirect.
@@ -253,16 +253,16 @@ list files well over 20 bytes (a 20-byte file is an empty dump).
 
 ## 11. Smoke test
 
-- Visit `https://livoradentalclinic.com` — confirm padlock/HTTPS and the
+- Visit `https://livora.co.zm` — confirm padlock/HTTPS and the
   homepage loads.
 - Open the private dashboard address: the browser should ask for the gate
   login, then show the staff sign-in. Sign in and set up the authenticator
   app when prompted.
 - Submit a test booking, confirm it appears under Bookings in the dashboard.
-- `curl -s -o /dev/null -w "%{http_code}\n" https://livoradentalclinic.com/api/admin/me`
+- `curl -s -o /dev/null -w "%{http_code}\n" https://livora.co.zm/api/admin/me`
   should print `401` (stopped by the gate), and `/admin` should show the
   site's normal "page not found".
-- `curl -s https://livoradentalclinic.com/about | grep '<title>'` — should
+- `curl -s https://livora.co.zm/about | grep '<title>'` — should
   show exactly one `<title>` tag with real content (confirms the
   prerendered build is being served, not just the SPA shell).
 

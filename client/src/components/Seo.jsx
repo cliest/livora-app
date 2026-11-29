@@ -1,4 +1,5 @@
-const SITE = 'https://livoradentalclinic.com';
+// The site's address since 30 November 2026 (the old livoradentalclinic.com redirects here).
+const SITE = 'https://livora.co.zm';
 // The picture shown when a page is shared (WhatsApp, Facebook…): the care team, medical and dental alike.
 const DEFAULT_IMAGE = `${SITE}/img/hero-care-team.jpg`;
 
