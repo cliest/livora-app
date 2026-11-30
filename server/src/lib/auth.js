@@ -73,6 +73,10 @@ const expired = (res) => res.status(401).json({ ok: false, error: 'Session expir
  * loses access straight away instead of when its token expires.
  */
 export async function requireAdmin(req, res, next) {
+  // The clinic's Livora program, which proved it holds LIVORA_SYNC_KEY (routes/livora.js), manages the
+  // site's content through /api/integrations/livora/manage. Only content routes are mounted there.
+  if (req.viaLivora === true) return next();
+
   const token = req.cookies?.[COOKIE_NAME];
   if (!token) return res.status(401).json({ ok: false, error: 'Not signed in' });
 
