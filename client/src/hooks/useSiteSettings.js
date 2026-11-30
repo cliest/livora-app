@@ -13,7 +13,7 @@ import { DEFAULT_OPENING_HOURS, hoursRows, hoursSummary, isOpen247, normaliseHou
 const DEFAULT_SETTINGS = {
   phoneDisplay: '+260 77 8037074',
   phoneDial: '+260778037074',
-  email: 'info@livoradentalclinic.com',
+  email: 'info@livora.co.zm',
   addressLine1: 'Plot 1140, Airport RD, Opposite Libala Grounds.',
   addressLine2: 'Livingstone, Zambia',
   facebookUrl: null,
